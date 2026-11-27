@@ -39,6 +39,13 @@
                 <span class="ticket">{{ s }}</span>
               }
             </div>
+            <!-- Les réservations faites avant l'ajout du paiement n'ont pas cette information -->
+            @if (r.paiement; as paiement) {
+              <p class="statut-paiement">
+                <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                Payé en ligne · {{ paiement.montant | currency: 'EUR' }}
+              </p>
+            }
           </div>
         </div>
 

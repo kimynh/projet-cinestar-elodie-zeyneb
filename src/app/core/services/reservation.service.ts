@@ -1,12 +1,15 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { catchError, forkJoin, map, of, switchMap, throwError } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, switchMap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Cinema } from '../models/cinema.model';
-import { Reservation } from '../models/reservation.model';
+import { CarteBancaire, Paiement } from '../models/paiement.model';
+import { PlaceReservee, Reservation } from '../models/reservation.model';
 import { Salle } from '../models/salle.model';
 import { Seance } from '../models/seance.model';
+import { additionner } from '../models/tarif.model';
 import { AuthService } from './auth.service';
+import { PaiementService } from './paiement.service';
 import { SeanceService } from './seance.service';
 
 // Erreur levée quand quelqu'un a pris un des sièges entre-temps
@@ -19,6 +22,13 @@ export class SiegesDejaPrisError extends Error {
   }
 }
 
+// Ce que la personne a choisi : ses places (avec leur tarif) et la carte pour les payer
+export interface CommandeReservation {
+  places: PlaceReservee[];
+  // Sert uniquement au paiement : elle n'est jamais enregistrée.
+  carte: CarteBancaire;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -26,12 +36,18 @@ export class ReservationService {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
   private seances = inject(SeanceService);
+  private paiement = inject(PaiementService);
 
-  // Réserve des sièges en 3 étapes :
+  // Réserve des places en 4 étapes :
   // 1. on relit la séance pour être sûr que les sièges sont encore libres
-  // 2. on marque les sièges comme pris dans la séance
-  // 3. on enregistre la réservation de l'utilisateur
-  reserver(seanceId: number, sieges: string[]) {
+  // 2. on marque les sièges comme pris dans la séance (personne d'autre ne peut plus les choisir)
+  // 3. on paie en ligne
+  // 4. on enregistre la réservation de l'utilisateur
+  // Si l'étape 3 ou 4 échoue, les sièges bloqués à l'étape 2 sont libérés.
+  reserver(seanceId: number, commande: CommandeReservation): Observable<Reservation> {
+    const sieges = commande.places.map((p) => p.siege);
+    const total = additionner(commande.places.map((p) => p.prix));
+
     return this.seances.getById(seanceId).pipe(
       switchMap((seance) => {
         const dejaPris = sieges.filter((s) => seance.siegesPris.includes(s));
@@ -40,8 +56,16 @@ export class ReservationService {
         }
 
         return this.seances.majSiegesPris(seanceId, [...seance.siegesPris, ...sieges]).pipe(
-          switchMap(() => this.creer(seanceId, sieges)),
-          // Si la réservation échoue, on libère les sièges qu'on venait de prendre
+          switchMap(() => this.paiement.payer(commande.carte, total)),
+          switchMap((paiement) =>
+            this.creer(seanceId, commande.places, total, paiement).pipe(
+              // Carte débitée mais réservation impossible : on rembourse avant de signaler l'erreur
+              catchError((err) =>
+                this.rembourser(paiement).pipe(switchMap(() => throwError(() => err))),
+              ),
+            ),
+          ),
+          // Paiement refusé ou réservation impossible : on libère les sièges qu'on venait de prendre
           catchError((err) =>
             this.seances.majSiegesPris(seanceId, seance.siegesPris).pipe(
               catchError(() => of(null)),
@@ -102,11 +126,19 @@ export class ReservationService {
     );
   }
 
-  private creer(seanceId: number, sieges: string[]) {
+  private rembourser(paiement: Paiement): Observable<unknown> {
+    // Si le remboursement échoue lui aussi, on garde l'erreur d'origine : il faudra le faire à la main
+    return this.paiement.rembourser(paiement).pipe(catchError(() => of(null)));
+  }
+
+  private creer(seanceId: number, places: PlaceReservee[], total: number, paiement: Paiement) {
     const reservation: Omit<Reservation, 'id'> = {
       userId: this.auth.currentUser()!.id,
       seanceId,
-      sieges,
+      sieges: places.map((p) => p.siege),
+      places,
+      total,
+      paiement,
       createdAt: new Date().toISOString(),
     };
     return this.http.post<Reservation>(`${environment.apiUrl}/reservations`, reservation);

@@ -85,6 +85,15 @@ describe('MyBookings', () => {
     expect(dialog.querySelectorAll('.code-barres rect').length).toBeGreaterThan(10);
   });
 
+  it('indique qu’une réservation est payée en ligne', async () => {
+    const payee = { ...reservation, paiement: { montant: 23, carte: { marque: 'Visa', derniersChiffres: '4242' } } };
+    await creer([payee]);
+    httpMock.expectOne((r) => r.url.endsWith('/movie/99')).flush({ id: 99, title: 'Dune', poster_path: null });
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.statut-paiement').textContent).toContain('Payé en ligne');
+  });
+
   it('invite à réserver quand il n’y a aucune réservation', async () => {
     await creer([]);
     await fixture.whenStable();

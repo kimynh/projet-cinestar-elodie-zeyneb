@@ -87,6 +87,22 @@
   font-size: 0.9rem;
 }
 
+.remboursement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 20px;
+  color: var(--cs-or-clair);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  .material-symbols-outlined {
+    color: var(--cs-or);
+    font-size: 20px;
+  }
+}
+
 .erreur {
   margin: 0 0 16px;
   padding: 10px 14px;

@@ -1,4 +1,5 @@
 import { Component, ElementRef, afterNextRender, input, output, viewChild } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Movie } from '../../../core/models/movie.model';
 import { Reservation } from '../../../core/models/reservation.model';
@@ -8,7 +9,7 @@ import { Billet } from '../../../shared/components/billet/billet';
 // Fenêtre affichée après une réservation réussie : un billet doré sous une pluie de confettis
 @Component({
   selector: 'app-booking-confirmation',
-  imports: [Billet, RouterLink],
+  imports: [Billet, CurrencyPipe, RouterLink],
   templateUrl: './booking-confirmation.html',
   styleUrl: './booking-confirmation.scss',
 })

@@ -28,6 +28,16 @@
       définitive.
     </p>
 
+    @if (r.paiement; as paiement) {
+      <p class="remboursement">
+        <span class="material-symbols-outlined" aria-hidden="true">undo</span>
+        Vos {{ paiement.montant | currency: 'EUR' }} seront remboursés
+        @if (paiement.carte; as carte) {
+          sur la carte •••• {{ carte.derniersChiffres }}
+        }
+      </p>
+    }
+
     @if (erreur()) {
       <p class="erreur" role="alert">L’annulation n’a pas pu aboutir. Réessayez dans un instant.</p>
     }

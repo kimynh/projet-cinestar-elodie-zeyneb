@@ -115,19 +115,121 @@ dl {
   }
 }
 
-.sieges__liste {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-height: 30px;
+// ---------- Tarifs (sous le plan de salle) ----------
+
+.tarifs__titre {
+  margin: 36px 0 14px;
+  color: var(--cs-or);
+  font-size: 1.1rem;
+  font-style: italic;
 }
 
-.erreur {
-  margin: 0 0 16px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(255, 107, 107, 0.1);
-  border: 1px solid rgba(255, 107, 107, 0.35);
-  color: var(--cs-rouge);
+.tarifs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 8px;
+    border: 1px dashed var(--cs-bordure);
+    border-radius: 12px;
+    background: var(--cs-noir-3);
+  }
+
+  small {
+    color: var(--cs-texte-doux);
+    font-size: 0.75rem;
+  }
+}
+
+.tarifs__nom {
   font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tarifs__prix {
+  color: var(--cs-or);
+  font: italic 800 1.3rem/1.2 var(--cs-police-titre);
+}
+
+.plan .tarifs__note {
+  margin: 12px 0 0;
+  color: var(--cs-texte-doux);
+  font-size: 0.8rem;
+}
+
+// ---------- Places choisies : un tarif par siège ----------
+
+.places {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.places__tarif {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1.5px solid var(--cs-bordure);
+  border-radius: 10px;
+  background: var(--cs-noir-3);
+  color: var(--cs-texte);
+  font: 500 0.85rem var(--cs-police);
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--cs-or-fonce);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-or);
+    outline-offset: 1px;
+  }
+
+  option {
+    background: var(--cs-noir-3);
+    color: var(--cs-texte);
+  }
+}
+
+.places__prix {
+  flex: 0 0 auto;
+  min-width: 60px;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sieges .total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--cs-bordure);
+
+  strong {
+    color: var(--cs-or);
+    font: italic 800 1.5rem/1 var(--cs-police-titre);
+  }
 }

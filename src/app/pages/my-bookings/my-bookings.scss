@@ -92,6 +92,21 @@
   margin-top: 12px;
 }
 
+// Pastille « Payé en ligne » ou « À régler au cinéma » sous les sièges
+.billet__infos .statut-paiement {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0 0;
+  color: var(--cs-or-clair);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  .material-symbols-outlined {
+    color: var(--cs-or);
+  }
+}
+
 // Talon détachable, séparé par des pointillés et deux encoches
 .billet__talon {
   position: relative;

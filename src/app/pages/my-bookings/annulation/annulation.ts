@@ -1,5 +1,5 @@
 import { Component, ElementRef, afterNextRender, inject, input, output, signal, viewChild } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Movie } from '../../../core/models/movie.model';
 import { Reservation } from '../../../core/models/reservation.model';
 import { ReservationService } from '../../../core/services/reservation.service';
@@ -7,7 +7,7 @@ import { ReservationService } from '../../../core/services/reservation.service';
 // Fenêtre « Annuler ce billet ? » : demande confirmation puis annule la réservation
 @Component({
   selector: 'app-annulation',
-  imports: [DatePipe],
+  imports: [CurrencyPipe, DatePipe],
   templateUrl: './annulation.html',
   styleUrl: './annulation.scss',
 })

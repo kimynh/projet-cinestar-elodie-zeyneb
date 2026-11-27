@@ -24,9 +24,22 @@
             [rangees]="salle.rangees"
             [siegesParRangee]="salle.siegesParRangee"
             [siegesPris]="s.siegesPris"
-            [(selection)]="siegesChoisis"
+            [selection]="siegesChoisis()"
+            (selectionChange)="choisirSieges($event)"
           />
         }
+
+        <h2 class="tarifs__titre">Nos tarifs</h2>
+        <ul class="tarifs">
+          @for (t of tarifs; track t.id) {
+            <li>
+              <span class="tarifs__nom">{{ t.libelle }}</span>
+              <strong class="tarifs__prix">{{ t.prix | currency: 'EUR' }}</strong>
+              <small>{{ t.description }}</small>
+            </li>
+          }
+        </ul>
+        <p class="tarifs__note">Un justificatif peut vous être demandé à l’entrée pour les tarifs réduits.</p>
       </section>
 
       <aside class="carte recap">
@@ -53,39 +66,62 @@
         </dl>
 
         <div class="sieges">
-          <p class="texte-doux">Sièges ({{ siegesChoisis().length }})</p>
-          <div class="sieges__liste">
-            @for (siege of siegesChoisis(); track siege) {
-              <span class="ticket">{{ siege }}</span>
-            } @empty {
-              <span class="texte-doux">Cliquez sur un siège pour le choisir 👆</span>
-            }
-          </div>
+          <p class="texte-doux">Vos places ({{ places().length }})</p>
+          @if (places().length) {
+            <ul class="places">
+              @for (p of places(); track p.siege) {
+                <li>
+                  <span class="ticket">{{ p.siege }}</span>
+                  <select
+                    #choix
+                    class="places__tarif"
+                    [attr.aria-label]="'Tarif du siège ' + p.siege"
+                    (change)="changerTarif(p.siege, choix.value)"
+                  >
+                    @for (t of tarifs; track t.id) {
+                      <option [value]="t.id" [selected]="t.id === p.tarifId">{{ t.libelle }}</option>
+                    }
+                  </select>
+                  <span class="places__prix">{{ p.prix | currency: 'EUR' }}</span>
+                </li>
+              }
+            </ul>
+            <p class="total">
+              <span>Total</span>
+              <strong>{{ total() | currency: 'EUR' }}</strong>
+            </p>
+          } @else {
+            <span class="texte-doux">Cliquez sur un siège pour le choisir 👆</span>
+          }
         </div>
 
         @if (erreur()) {
           <p class="erreur" role="alert">{{ erreur() }}</p>
         }
 
-        <button
-          type="button"
-          class="bouton-or"
-          [disabled]="!siegesChoisis().length || enCours()"
-          (click)="reserver()"
-        >
-          <span class="material-symbols-outlined">local_activity</span>
+        <button type="button" class="bouton-or" [disabled]="!places().length || enCours()" (click)="valider()">
           @if (enCours()) {
-            Réservation en cours…
-          } @else if (siegesChoisis().length) {
-            Réserver {{ siegesChoisis().length }} place{{ siegesChoisis().length > 1 ? 's' : '' }}
+            <span class="material-symbols-outlined">hourglass_top</span> Réservation en cours…
+          } @else if (!places().length) {
+            <span class="material-symbols-outlined">local_activity</span> Réserver
           } @else {
-            Réserver
+            <span class="material-symbols-outlined">lock</span> Payer {{ total() | currency: 'EUR' }}
           }
         </button>
       </aside>
     </div>
   }
 </div>
+
+@if (paiementOuvert()) {
+  <app-paiement-carte
+    [montant]="total()"
+    [enCours]="enCours()"
+    [erreur]="erreurPaiement()"
+    (payer)="reserver($event)"
+    (fermer)="paiementOuvert.set(false)"
+  />
+}
 
 @if (confirmation(); as resa) {
   <app-booking-confirmation

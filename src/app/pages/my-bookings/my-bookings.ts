@@ -1,5 +1,5 @@
 import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { catchError, forkJoin, of } from 'rxjs';
 import { Movie } from '../../core/models/movie.model';
@@ -13,7 +13,7 @@ import { Annulation } from './annulation/annulation';
 
 @Component({
   selector: 'app-my-bookings',
-  imports: [Billet, Annulation, Loader, DatePipe, RouterLink],
+  imports: [Billet, Annulation, Loader, CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './my-bookings.html',
   styleUrl: './my-bookings.scss',
 })

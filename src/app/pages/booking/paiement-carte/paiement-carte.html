@@ -1,0 +1,76 @@
+<dialog
+  #fenetre
+  class="paiement"
+  aria-labelledby="titre-paiement"
+  (close)="fermer.emit()"
+  (cancel)="bloquerEchap($event)"
+>
+  <form class="paiement__carte" [formGroup]="form" (ngSubmit)="valider()" novalidate>
+    <span class="paiement__emoji" aria-hidden="true">💳</span>
+    <h2 id="titre-paiement">Paiement par carte</h2>
+    <p class="montant">{{ montant() | currency: 'EUR' }}</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Titulaire de la carte</mat-label>
+      <input matInput formControlName="titulaire" autocomplete="cc-name" />
+      <mat-error>Le nom du titulaire est obligatoire</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Numéro de carte</mat-label>
+      <input
+        matInput
+        formControlName="numero"
+        inputmode="numeric"
+        autocomplete="cc-number"
+        placeholder="1234 5678 9012 3456"
+        (input)="mettreEnForme($event, 'numero')"
+      />
+      <span class="material-symbols-outlined" matSuffix aria-hidden="true">credit_card</span>
+      <mat-error>Numéro de carte invalide</mat-error>
+    </mat-form-field>
+
+    <div class="deux-colonnes">
+      <mat-form-field appearance="outline">
+        <mat-label>Expiration</mat-label>
+        <input
+          matInput
+          formControlName="expiration"
+          inputmode="numeric"
+          autocomplete="cc-exp"
+          placeholder="MM/AA"
+          (input)="mettreEnForme($event, 'expiration')"
+        />
+        <mat-error>Date invalide ou dépassée</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cryptogramme</mat-label>
+        <input
+          matInput
+          formControlName="cvc"
+          inputmode="numeric"
+          autocomplete="cc-csc"
+          placeholder="123"
+          (input)="mettreEnForme($event, 'cvc')"
+        />
+        <mat-error>3 chiffres au dos de la carte</mat-error>
+      </mat-form-field>
+    </div>
+
+    @if (erreur()) {
+      <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" class="bouton-or" [disabled]="form.invalid || enCours()">
+        @if (enCours()) {
+          <span class="material-symbols-outlined">hourglass_top</span> Paiement en cours…
+        } @else {
+          <span class="material-symbols-outlined">lock</span> Payer {{ montant() | currency: 'EUR' }}
+        }
+      </button>
+      <button type="button" class="bouton-contour" [disabled]="enCours()" (click)="fenetre.close()">Annuler</button>
+    </div>
+  </form>
+</dialog>

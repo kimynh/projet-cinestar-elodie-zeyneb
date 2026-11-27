@@ -113,6 +113,24 @@
   }
 }
 
+// État du paiement, sous le billet
+.paiement-recap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 8px 16px;
+  border: 1px solid var(--cs-or);
+  border-radius: 999px;
+  background: rgba(245, 197, 66, 0.1);
+  color: var(--cs-or-clair);
+  font-size: 0.9rem;
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
+}
+
 .confirmation__actions {
   display: flex;
   flex-wrap: wrap;
