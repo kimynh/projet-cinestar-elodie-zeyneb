@@ -47,3 +47,17 @@ Cartes de test :
 | `4000 0000 0000 0002` | Paiement refusé |
 
 Pour la date d'expiration, mettre une date future (ex. `12/40`) ; pour le cryptogramme, 3 chiffres au choix.
+## Packs de places
+
+Le catalogue (Noël, Étudiant, Duo Amoureux, Famille, Cinéphile) est défini dans `src/app/core/models/pack.model.ts`. Un pack est valable un an.
+
+- **Achat** depuis la page « Packs », par carte : « Pour moi » ou « À offrir ». Chaque pack reçoit un code (`CS-XXXX-XXXX`).
+- **Offrir** : la personne qui reçoit le code l'active dans « Mes packs », ou le saisit directement au paiement d'une réservation.
+- **Utilisation** : au paiement, une place de pack couvre un siège, quel que soit son tarif. S'il reste moins de places que de sièges, le pack couvre les plus chers et le reste se paie par carte. Si le pack couvre tout, aucune carte n'est demandée.
+- **Cohérence** : les places sont décomptées au moment de la réservation, et rendues au pack si la réservation échoue ou si le billet est annulé.
+
+⚠️ Pour que les codes cadeaux fonctionnent d'un compte à l'autre, la collection `packs` est lisible et modifiable par tout utilisateur connecté (`660` dans `routes.json`). Une vraie application vérifierait les codes et décompterait les places côté serveur.
+
+## Mon carnet
+
+Sur chaque fiche film, l'utilisateur peut ranger le film dans son carnet : 🍿 À voir, 😍 Adoré, 🙂 Sympa ou 👎 À ne pas conseiller. La page « Carnet » les regroupe par catégorie, et un badge apparaît sur l'affiche des films classés.
