@@ -1,3 +1,60 @@
+// La page passe devant la bannière du film
+:host {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+
+// Bannière du film en fond, qui se fond dans le noir vers le bas
+.fond-film {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(75vh, 680px);
+  overflow: hidden;
+  pointer-events: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    opacity: 0.4;
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+    animation: apparition-fond 1.2s ease both;
+  }
+
+  // Bords assombris et reflet doré, pour garder le texte lisible
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(245, 197, 66, 0.12), transparent 60%),
+      linear-gradient(90deg, rgba(9, 8, 10, 0.75), transparent 30%, transparent 70%, rgba(9, 8, 10, 0.75));
+  }
+}
+
+// Cartes en verre dépoli : la bannière se devine derrière le plan et le récapitulatif
+.plan,
+.recap {
+  background: rgba(20, 18, 21, 0.5);
+  backdrop-filter: blur(14px);
+}
+
+// Le plan laisse voir un peu plus la bannière (flou plus léger), sans gêner la lecture des sièges
+.plan {
+  background: rgba(20, 18, 21, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes apparition-fond {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
 .retour {
   display: inline-flex;
   align-items: center;

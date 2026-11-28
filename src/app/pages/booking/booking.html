@@ -1,3 +1,9 @@
+@if (fond(); as src) {
+  <div class="fond-film" aria-hidden="true">
+    <img [src]="src" alt="" />
+  </div>
+}
+
 <div class="container page">
   @if (chargement()) {
     <app-loader message="On prépare la salle…" />

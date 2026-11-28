@@ -16,6 +16,7 @@ import {
 import { SeanceService } from '../../core/services/seance.service';
 import { TmdbService } from '../../core/services/tmdb.service';
 import { seanceCommencee } from '../../core/utils/seance';
+import { tmdbImage } from '../../shared/tmdb-image';
 import { Loader } from '../../shared/components/loader/loader';
 import { SeatMap } from '../../shared/components/seat-map/seat-map';
 import { BookingConfirmation } from './booking-confirmation/booking-confirmation';
@@ -37,6 +38,8 @@ export class Booking {
 
   protected seance = signal<Seance | null>(null);
   protected film = signal<Movie | null>(null);
+  // Bannière du film, affichée en fondu derrière la page
+  protected fond = computed(() => tmdbImage(this.film()?.backdrop_path, 'w1280'));
   protected chargement = signal(true);
   protected erreurChargement = signal(false);
   // Séance déjà commencée : on ne peut plus la réserver (ancien lien, page restée ouverte…)
