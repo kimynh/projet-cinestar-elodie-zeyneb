@@ -4,7 +4,17 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { MovieCard } from './movie-card';
-import { MOCK_FILMS } from '../../mock-data';
+import { Movie } from '../../../core/models/movie.model';
+
+const film: Movie = {
+  id: 1,
+  title: 'Dune',
+  overview: '',
+  poster_path: null,
+  backdrop_path: null,
+  release_date: '2021-09-15',
+  vote_average: 7.8,
+};
 
 describe('MovieCard', () => {
   let component: MovieCard;
@@ -19,7 +29,7 @@ describe('MovieCard', () => {
 
     fixture = TestBed.createComponent(MovieCard);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('movie', MOCK_FILMS[0]);
+    fixture.componentRef.setInput('movie', film);
     await fixture.whenStable();
   });
 
