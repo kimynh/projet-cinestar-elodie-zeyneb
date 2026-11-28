@@ -18,28 +18,6 @@ export function formaterExpiration(texte: string): string {
   return c.length > 2 ? `${c.slice(0, 2)}/${c.slice(2)}` : c;
 }
 
-// Clé de Luhn : toutes les cartes bancaires respectent cette règle,
-// ce qui permet de repérer une faute de frappe avant d'envoyer le paiement
-export function luhnValide(numero: string): boolean {
-  const c = chiffres(numero);
-  if (!c.length) {
-    return false;
-  }
-  let somme = 0;
-  for (let i = 0; i < c.length; i++) {
-    // On part de la droite : un chiffre sur deux est doublé
-    let n = Number(c[c.length - 1 - i]);
-    if (i % 2 === 1) {
-      n *= 2;
-      if (n > 9) {
-        n -= 9;
-      }
-    }
-    somme += n;
-  }
-  return somme % 10 === 0;
-}
-
 export function detecterMarque(numero: string): string {
   const c = chiffres(numero);
   if (c.startsWith('4')) {

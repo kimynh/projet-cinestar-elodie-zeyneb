@@ -166,11 +166,12 @@ describe('Booking', () => {
       cliquerBouton();
 
       expect(boutonPayer().disabled).toBe(true);
-      // Une faute de frappe dans le numéro (clé de Luhn incorrecte)
-      remplirCarte('4242424242424241');
+      // Il manque un chiffre au numéro
+      remplirCarte('424242424242424');
       expect(boutonPayer().disabled).toBe(true);
 
-      saisir('numero', '4242424242424242');
+      // Paiement simulé : n'importe quels 16 chiffres conviennent
+      saisir('numero', '1234567812345678');
       expect(boutonPayer().disabled).toBe(false);
     });
 

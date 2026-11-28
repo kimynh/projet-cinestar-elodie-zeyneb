@@ -9,13 +9,12 @@ import {
   expirationValide,
   formaterExpiration,
   formaterNumero,
-  luhnValide,
 } from '../../../core/utils/carte-bancaire';
 
-// 16 chiffres qui respectent la clé de Luhn (sinon, c'est sûrement une faute de frappe)
+// Paiement simulé : n'importe quel numéro de 16 chiffres est accepté
 function numeroCarteValide(champ: AbstractControl): ValidationErrors | null {
   const numero = chiffres(champ.value ?? '');
-  return !numero || (numero.length === 16 && luhnValide(numero)) ? null : { numeroInvalide: true };
+  return !numero || numero.length === 16 ? null : { numeroInvalide: true };
 }
 
 function expirationFuture(champ: AbstractControl): ValidationErrors | null {

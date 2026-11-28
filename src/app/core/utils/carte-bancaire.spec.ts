@@ -4,7 +4,6 @@ import {
   expirationValide,
   formaterExpiration,
   formaterNumero,
-  luhnValide,
 } from './carte-bancaire';
 
 describe('carte-bancaire', () => {
@@ -23,13 +22,6 @@ describe('carte-bancaire', () => {
     expect(formaterExpiration('12')).toBe('12');
     expect(formaterExpiration('1228')).toBe('12/28');
     expect(formaterExpiration('12/28')).toBe('12/28');
-  });
-
-  it('vérifie la clé de Luhn', () => {
-    expect(luhnValide('4242 4242 4242 4242')).toBe(true);
-    expect(luhnValide('5555555555554444')).toBe(true);
-    expect(luhnValide('4242424242424241')).toBe(false);
-    expect(luhnValide('')).toBe(false);
   });
 
   it('reconnaît Visa et Mastercard', () => {
