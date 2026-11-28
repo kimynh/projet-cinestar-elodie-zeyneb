@@ -85,7 +85,7 @@
   <h2 class="titre-section">Films à l'affiche</h2>
 
   @if (chargement()) {
-    <app-loader message="Chargement des films…" />
+    <app-squelette-films message="Chargement des films…" />
   } @else if (erreur()) {
     <div class="etat-vide">
       <span class="emoji">📡</span>

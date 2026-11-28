@@ -1,0 +1,44 @@
+.squelette {
+  animation: apparaitre 0.4s ease both;
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
+}
+
+// Reflet doré qui balaie chaque bloc de gauche à droite
+.squelette__affiche,
+.squelette__ligne {
+  border-radius: var(--cs-rayon);
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(245, 197, 66, 0.1) 50%, transparent 70%) 0 0 / 250% 100%,
+    var(--cs-noir-2);
+  animation: reflet 1.6s ease-in-out infinite;
+}
+
+.squelette__affiche {
+  aspect-ratio: 2 / 3;
+  border: 1.5px solid var(--cs-bordure);
+}
+
+.squelette__ligne {
+  height: 14px;
+  margin-top: 14px;
+  border-radius: 999px;
+
+  &--courte {
+    width: 40%;
+    margin-top: 8px;
+  }
+}
+
+@keyframes reflet {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+  to {
+    background-position: -150% 0, 0 0;
+  }
+}

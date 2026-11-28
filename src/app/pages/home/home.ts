@@ -3,14 +3,14 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { catchError, forkJoin, of } from 'rxjs';
 import { MovieCard } from '../../shared/components/movie-card/movie-card';
-import { Loader } from '../../shared/components/loader/loader';
+import { SqueletteFilms } from '../../shared/components/squelette-films/squelette-films';
 import { TmdbService } from '../../core/services/tmdb.service';
 import { Genre, Movie } from '../../core/models/movie.model';
 import { tmdbImage } from '../../shared/tmdb-image';
 
 @Component({
   selector: 'app-home',
-  imports: [MovieCard, Loader, RouterLink, DatePipe, DecimalPipe],
+  imports: [MovieCard, SqueletteFilms, RouterLink, DatePipe, DecimalPipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

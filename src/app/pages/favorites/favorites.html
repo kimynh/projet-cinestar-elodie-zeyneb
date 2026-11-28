@@ -2,7 +2,7 @@
   <h1 class="titre-section">Mes favoris</h1>
 
   @if (chargement()) {
-    <app-loader message="On retrouve vos coups de cœur…" />
+    <app-squelette-films [nombre]="5" message="On retrouve vos coups de cœur…" />
   } @else if (erreur()) {
     <div class="etat-vide">
       <span class="emoji">📡</span>

@@ -4,12 +4,12 @@ import { catchError, forkJoin, of } from 'rxjs';
 import { Movie } from '../../core/models/movie.model';
 import { FavoriService } from '../../core/services/favori.service';
 import { TmdbService } from '../../core/services/tmdb.service';
-import { Loader } from '../../shared/components/loader/loader';
+import { SqueletteFilms } from '../../shared/components/squelette-films/squelette-films';
 import { MovieCard } from '../../shared/components/movie-card/movie-card';
 
 @Component({
   selector: 'app-favorites',
-  imports: [MovieCard, Loader, RouterLink],
+  imports: [MovieCard, SqueletteFilms, RouterLink],
   templateUrl: './favorites.html',
   styleUrl: './favorites.scss',
 })

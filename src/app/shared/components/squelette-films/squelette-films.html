@@ -1,0 +1,9 @@
+<div class="grille-films" role="status" [attr.aria-label]="message()">
+  @for (i of cartes(); track i) {
+    <div class="squelette" aria-hidden="true" [style.animation-delay.ms]="i * 60">
+      <div class="squelette__affiche"></div>
+      <div class="squelette__ligne"></div>
+      <div class="squelette__ligne squelette__ligne--courte"></div>
+    </div>
+  }
+</div>

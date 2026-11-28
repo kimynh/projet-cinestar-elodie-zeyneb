@@ -8,7 +8,7 @@
   @let resultat = etat();
   @switch (resultat.statut) {
     @case ('chargement') {
-      <app-loader message="On fouille la cinémathèque…" />
+      <app-squelette-films [nombre]="5" message="On fouille la cinémathèque…" />
     }
     @case ('erreur') {
       <div class="etat-vide">

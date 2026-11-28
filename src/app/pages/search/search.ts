@@ -3,7 +3,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, distinctUntilChanged, map, of, startWith, switchMap } from 'rxjs';
 import { Movie } from '../../core/models/movie.model';
 import { TmdbService } from '../../core/services/tmdb.service';
-import { Loader } from '../../shared/components/loader/loader';
+import { SqueletteFilms } from '../../shared/components/squelette-films/squelette-films';
 import { MovieCard } from '../../shared/components/movie-card/movie-card';
 
 // Ce que la page affiche : les résultats, ou un état d'attente / d'erreur
@@ -15,7 +15,7 @@ type EtatRecherche =
 
 @Component({
   selector: 'app-search',
-  imports: [Loader, MovieCard],
+  imports: [SqueletteFilms, MovieCard],
   templateUrl: './search.html',
   styleUrl: './search.scss',
 })
