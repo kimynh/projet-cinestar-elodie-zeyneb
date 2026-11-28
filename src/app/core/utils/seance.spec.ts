@@ -1,5 +1,5 @@
 import { Seance } from '../models/seance.model';
-import { dateDuJour, delaiAvantSeance, seanceCommencee, seanceImminente } from './seance';
+import { dateDuJour, delaiAvantSeance, nomDuJour, seanceCommencee, seanceImminente } from './seance';
 
 describe('seanceCommencee', () => {
   const seance = { date: '2026-12-02', heure: '20:30' } as Seance;
@@ -43,5 +43,15 @@ describe('delaiAvantSeance', () => {
   it('signale une séance imminente', () => {
     expect(seanceImminente(seance('2026-12-01', '14:30'), maintenant)).toBe(true);
     expect(seanceImminente(seance('2026-12-01', '16:00'), maintenant)).toBe(false);
+  });
+});
+
+describe('nomDuJour', () => {
+  const maintenant = new Date(2026, 11, 31, 22, 0); // 31 décembre 2026, 22 h
+
+  it('nomme aujourd’hui et demain, même en changeant d’année', () => {
+    expect(nomDuJour('2026-12-31', maintenant)).toBe("Aujourd'hui");
+    expect(nomDuJour('2027-01-01', maintenant)).toBe('Demain');
+    expect(nomDuJour('2027-01-02', maintenant)).toBeNull();
   });
 });

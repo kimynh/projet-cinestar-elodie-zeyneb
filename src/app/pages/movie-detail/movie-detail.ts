@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -11,6 +11,7 @@ import { Review } from '../../core/models/review.model';
 import { Seance } from '../../core/models/seance.model';
 import { TmdbService } from '../../core/services/tmdb.service';
 import { SeanceService } from '../../core/services/seance.service';
+import { nomDuJour } from '../../core/utils/seance';
 import { FavoriButton } from '../../shared/components/favori-button/favori-button';
 import { BandeAnnonce } from './bande-annonce/bande-annonce';
 
@@ -49,10 +50,22 @@ export class MovieDetail {
   // Avis dont le texte est déplié (« Lire la suite »)
   protected avisOuverts = signal<string[]>([]);
 
-  // Séances regroupées par cinéma, puis par date
+  // Jours qui ont au moins une séance, du plus proche au plus lointain, avec leur nombre de séances
+  protected jours = computed(() => {
+    const parDate = new Map<string, number>();
+    for (const s of this.seances()) {
+      parDate.set(s.date, (parDate.get(s.date) ?? 0) + 1);
+    }
+    return [...parDate].map(([date, nombre]) => ({ date, nombre, nom: nomDuJour(date) }));
+  });
+
+  // Jour sélectionné : le plus proche par défaut, et de nouveau le plus proche quand on change de film
+  protected jourChoisi = linkedSignal(() => this.jours()[0]?.date ?? null);
+
+  // Séances du jour choisi, regroupées par cinéma
   protected groupes = computed<GroupeSeances[]>(() => {
     const parCinema = new Map<number, { nom: string; jours: Map<string, Seance[]> }>();
-    for (const s of this.seances()) {
+    for (const s of this.seances().filter((seance) => seance.date === this.jourChoisi())) {
       const groupe = parCinema.get(s.cinemaId) ?? {
         nom: s.cinema?.nom ?? 'Cinéma',
         jours: new Map<string, Seance[]>(),

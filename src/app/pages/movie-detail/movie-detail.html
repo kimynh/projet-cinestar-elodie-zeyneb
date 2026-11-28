@@ -56,6 +56,22 @@
   <!-- Séances -->
   <section id="seances" class="bloc">
     <h2 class="titre-section">Séances</h2>
+    @if (jours().length > 1) {
+      <div class="jours" role="group" aria-label="Choisir le jour de la séance">
+        @for (jour of jours(); track jour.date) {
+          <button
+            type="button"
+            class="pastille"
+            [class.active]="jour.date === jourChoisi()"
+            [attr.aria-pressed]="jour.date === jourChoisi()"
+            (click)="jourChoisi.set(jour.date)"
+          >
+            <span class="capitale">{{ jour.nom ?? (jour.date | date: 'EEE d MMM') }}</span>
+            <small class="jours__nombre">{{ jour.nombre }}</small>
+          </button>
+        }
+      </div>
+    }
     @for (groupe of groupes(); track groupe.cinema) {
       <div class="cinema carte">
         <h3><span class="material-symbols-outlined">location_on</span> {{ groupe.cinema }}</h3>

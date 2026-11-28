@@ -109,6 +109,34 @@ h1 {
   margin-bottom: 56px;
 }
 
+// Pastilles des jours : défilent horizontalement sur mobile
+.jours {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  .capitale::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+// Nombre de séances du jour, en petit à côté du nom
+.jours__nombre {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.72rem;
+  text-align: center;
+
+  .active & {
+    background: rgba(9, 8, 10, 0.2);
+  }
+}
+
 .cinema {
   padding: 20px;
   margin-bottom: 16px;

@@ -46,3 +46,13 @@ export function seanceImminente(seance: Seance, maintenant = new Date()): boolea
   const minutes = (new Date(`${seance.date}T${seance.heure}`).getTime() - maintenant.getTime()) / 60000;
   return minutes > 0 && minutes < 60;
 }
+
+// Nom court d'un jour de séance : « Aujourd'hui », « Demain », sinon null (la date sera affichée)
+export function nomDuJour(date: string, maintenant = new Date()): string | null {
+  if (date === dateDuJour(maintenant)) {
+    return "Aujourd'hui";
+  }
+  const demain = new Date(maintenant);
+  demain.setDate(demain.getDate() + 1);
+  return date === dateDuJour(demain) ? 'Demain' : null;
+}
