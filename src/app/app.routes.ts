@@ -37,6 +37,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/favorites/favorites').then((m) => m.Favorites),
   },
   {
+    path: 'packs',
+    title: 'Ciné Star · Packs',
+    loadComponent: () => import('./pages/packs/packs').then((m) => m.Packs),
+  },
+  {
     path: 'mon-carnet',
     title: 'Ciné Star · Mon carnet',
     canActivate: [authGuard],

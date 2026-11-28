@@ -61,6 +61,7 @@
 
 .recherche {
   flex: 1;
+  min-width: 180px;
   max-width: 380px;
   display: flex;
   align-items: center;
@@ -98,7 +99,8 @@
   margin-left: auto;
 
   > a:not(.bouton-or) {
-    padding: 8px 14px;
+    padding: 8px 12px;
+    white-space: nowrap;
     border-radius: 999px;
     color: var(--cs-texte-doux);
     font-size: 0.92rem;
@@ -133,7 +135,8 @@
   cursor: pointer;
 }
 
-@media (max-width: 860px) {
+// Sous 1100 px, les liens ne tiennent plus à côté de la recherche : menu burger
+@media (max-width: 1100px) {
   .navbar__contenu {
     flex-wrap: wrap;
     height: auto;

@@ -1,0 +1,114 @@
+<div class="container page">
+  <header class="entete">
+    <p class="entete__surtitre">✦ Cartes & packs ✦</p>
+    <h1>Le cinéma en plusieurs fois</h1>
+    <p class="texte-doux">
+      Des places à prix doux, valables un an sur toutes les séances. Gardez-les pour vous, ou offrez-les : un code suffit.
+    </p>
+  </header>
+
+  <div class="catalogue">
+    @for (p of catalogue; track p.id) {
+      <article class="pack" [attr.data-theme]="p.theme">
+        <span class="pack__emoji" aria-hidden="true">{{ p.emoji }}</span>
+        <p class="pack__places">{{ p.places }} places</p>
+        <h2>{{ p.nom }}</h2>
+        <p class="pack__accroche">{{ p.accroche }}</p>
+
+        <p class="pack__prix">{{ p.prix | currency: 'EUR' }}</p>
+        <p class="pack__detail">soit {{ prixParPlace(p) | currency: 'EUR' }} la place</p>
+        <span class="pack__economie">− {{ economie(p) | currency: 'EUR' }} vs plein tarif</span>
+        @if (p.condition) {
+          <small class="pack__condition">{{ p.condition }}</small>
+        }
+
+        <div class="pack__actions">
+          <button type="button" class="bouton-or" (click)="acheter(p, false)">Pour moi</button>
+          <button type="button" class="bouton-contour" (click)="acheter(p, true)">🎁 À offrir</button>
+        </div>
+      </article>
+    }
+  </div>
+
+  <section class="mes-packs">
+    <h2 class="titre-section">Mes packs</h2>
+
+    @if (connecte()) {
+      <form class="activation" (submit)="$event.preventDefault(); activer(code)">
+        <label for="code-cadeau">🎁 On vous a offert un pack ? Ajoutez-le à votre compte :</label>
+        <div class="activation__champ">
+          <input
+            #code
+            id="code-cadeau"
+            type="text"
+            placeholder="CS-XXXX-XXXX"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="bouton-or" [disabled]="activationEnCours()">
+            {{ activationEnCours() ? 'Activation…' : 'Activer' }}
+          </button>
+        </div>
+        @if (erreurCode()) {
+          <p class="erreur" role="alert">{{ erreurCode() }}</p>
+        }
+      </form>
+
+      @if (mesPacks().length) {
+        <div class="grille-packs">
+          @for (p of mesPacks(); track p.id) {
+            <app-carte-cadeau [pack]="p" />
+          }
+        </div>
+      } @else {
+        <div class="etat-vide">
+          <span class="emoji">🎟️</span>
+          <p>Vous n’avez pas encore de pack. Choisissez-en un ci-dessus !</p>
+        </div>
+      }
+    } @else {
+      <div class="etat-vide">
+        <span class="emoji">🔒</span>
+        <p>Connectez-vous pour voir vos packs et activer un code cadeau.</p>
+        <a routerLink="/connexion" [queryParams]="{ retour: '/packs' }" class="bouton-or">Se connecter</a>
+      </div>
+    }
+  </section>
+</div>
+
+@if (achat(); as a) {
+  <app-paiement-carte
+    [montant]="a.pack.prix"
+    [enCours]="paiementEnCours()"
+    [erreur]="erreurPaiement()"
+    (payer)="payer($event)"
+    (fermer)="achat.set(null)"
+  />
+}
+
+<!-- Pack acheté : la carte cadeau et son code -->
+<dialog #fenetre class="achete" aria-labelledby="titre-achete" (close)="nouveauPack.set(null)">
+  @if (nouveauPack(); as p) {
+    <div class="achete__contenu">
+      <p class="achete__emoji" aria-hidden="true">{{ infosNouveauPack()?.emoji }}</p>
+      <h2 id="titre-achete">{{ p.aOffrir ? 'Un beau cadeau !' : 'Bonnes séances !' }}</h2>
+      <app-carte-cadeau class="achete__carte" [pack]="p" />
+      <p class="texte-doux">
+        @if (p.aOffrir) {
+          Donnez le code <strong>{{ p.code }}</strong> à la personne de votre choix : elle l’active dans « Mes packs »,
+          ou le saisit directement au moment de payer sa réservation.
+        } @else {
+          Vos places sont prêtes : choisissez une séance, puis sélectionnez ce pack au moment de payer.
+        }
+      </p>
+      <div class="achete__actions">
+        <a routerLink="/" class="bouton-or" (click)="fenetre.close()">Choisir un film</a>
+        <button type="button" class="bouton-contour" (click)="fenetre.close()" autofocus>Fermer</button>
+      </div>
+    </div>
+  }
+</dialog>
+
+@if (message(); as texte) {
+  <p class="toast" role="status">{{ texte }}</p>
+}

@@ -1,0 +1,158 @@
+:host {
+  --fond: linear-gradient(135deg, #3a2c0c, #151109 70%);
+  display: block;
+}
+
+:host([data-theme='rouge']) {
+  --fond: linear-gradient(135deg, #a3202d, #4a0b12 75%);
+}
+
+:host([data-theme='bleu']) {
+  --fond: linear-gradient(135deg, #2350a8, #0b1f4a 75%);
+}
+
+:host([data-theme='rose']) {
+  --fond: linear-gradient(135deg, #b83a72, #4d1030 75%);
+}
+
+:host([data-theme='vert']) {
+  --fond: linear-gradient(135deg, #1f7a4d, #0a3320 75%);
+}
+
+// Carte au format carte bancaire, avec un reflet doré
+.carte {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 231, 160, 0.25), transparent 45%),
+    var(--fond);
+  box-shadow:
+    0 0 0 1.5px rgba(245, 197, 66, 0.55),
+    0 18px 40px rgba(0, 0, 0, 0.5);
+  color: #fff;
+
+  &.inactive {
+    filter: grayscale(0.8) brightness(0.7);
+  }
+}
+
+.carte__haut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+}
+
+.carte__emoji {
+  font-size: 2rem;
+}
+
+.carte__marque {
+  margin: 0;
+  color: var(--cs-or-clair);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.badge {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cs-degrade-or);
+  color: var(--cs-noir);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &--gris {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 1.15rem;
+}
+
+.place.utilisee {
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+
+.compteur {
+  margin: -4px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+
+  strong {
+    color: var(--cs-or-clair);
+    font-size: 1.05rem;
+  }
+}
+
+.carte__bas {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(255, 231, 160, 0.35);
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.code__label {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.code__valeur {
+  font: 700 1.1rem ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.12em;
+  color: var(--cs-or-clair);
+}
+
+.code__copier {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  padding: 6px;
+  border: 1px solid rgba(255, 231, 160, 0.4);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--cs-or-clair);
+  cursor: pointer;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.45);
+  }
+}
+
+.expiration {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.78rem;
+}

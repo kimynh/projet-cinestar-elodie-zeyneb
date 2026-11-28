@@ -1,0 +1,37 @@
+<article class="carte" [class.inactive]="expire() || epuise()">
+  <header class="carte__haut">
+    <span class="carte__emoji" aria-hidden="true">{{ infos().emoji }}</span>
+    <div>
+      <p class="carte__marque">★ Ciné Star</p>
+      <h3>{{ infos().nom }}</h3>
+    </div>
+    @if (pack().aOffrir) {
+      <span class="badge">🎁 À offrir</span>
+    } @else if (expire()) {
+      <span class="badge badge--gris">Expiré</span>
+    } @else if (epuise()) {
+      <span class="badge badge--gris">Épuisé</span>
+    }
+  </header>
+
+  <div class="places" [attr.aria-label]="pack().placesRestantes + ' places restantes sur ' + pack().places">
+    @for (reste of cases(); track $index) {
+      <span class="place" [class.utilisee]="!reste" aria-hidden="true">🎟️</span>
+    }
+  </div>
+  <p class="compteur">
+    <strong>{{ pack().placesRestantes }}</strong> / {{ pack().places }} place{{ pack().places > 1 ? 's' : '' }}
+    restante{{ pack().placesRestantes > 1 ? 's' : '' }}
+  </p>
+
+  <footer class="carte__bas">
+    <div class="code">
+      <span class="code__label">Code</span>
+      <span class="code__valeur">{{ pack().code }}</span>
+      <button type="button" class="code__copier" (click)="copier()" [attr.aria-label]="'Copier le code ' + pack().code">
+        <span class="material-symbols-outlined">{{ copie() ? 'check' : 'content_copy' }}</span>
+      </button>
+    </div>
+    <p class="expiration">Valable jusqu’au {{ pack().expireLe | date: 'd MMMM y' }}</p>
+  </footer>
+</article>

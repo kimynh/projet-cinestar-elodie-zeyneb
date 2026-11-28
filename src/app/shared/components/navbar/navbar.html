@@ -22,9 +22,10 @@
 
     <nav class="liens" [class.ouvert]="menuOuvert()" (click)="menuOuvert.set(false)">
       <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">À l'affiche</a>
-      <a routerLink="/mes-reservations" routerLinkActive="actif">Mes réservations</a>
-      <a routerLink="/mon-carnet" routerLinkActive="actif">Mon carnet</a>
-      <a routerLink="/mes-favoris" routerLinkActive="actif">Mes favoris</a>
+      <a routerLink="/packs" routerLinkActive="actif">Packs 🎁</a>
+      <a routerLink="/mes-reservations" routerLinkActive="actif">Réservations</a>
+      <a routerLink="/mon-carnet" routerLinkActive="actif">Carnet</a>
+      <a routerLink="/mes-favoris" routerLinkActive="actif">Favoris</a>
       @if (connecte()) {
         <button type="button" class="bouton-contour" (click)="deconnexion()">
           <span class="material-symbols-outlined">logout</span> Déconnexion
