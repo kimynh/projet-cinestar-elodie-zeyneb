@@ -23,6 +23,16 @@
 
     <app-billet class="billet-imprime" [reservation]="reservation()" [seance]="seance()" [film]="film()" />
 
+    @if (reservation().paiement; as paiement) {
+      <p class="paiement-recap">
+        <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+        Payé en ligne · {{ paiement.montant | currency: 'EUR' }}
+        @if (paiement.carte; as carte) {
+          · {{ carte.marque }} •••• {{ carte.derniersChiffres }}
+        }
+      </p>
+    }
+
     <div class="confirmation__actions">
       <a class="bouton-or" routerLink="/mes-reservations" (click)="fenetre.close()" autofocus>
         <span class="material-symbols-outlined">confirmation_number</span> Voir mes réservations
