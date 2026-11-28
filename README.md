@@ -17,6 +17,18 @@ npm start
 
 Pour lancer séparément : `npm run api` (API seule) ou `npm run app` (Angular seul).
 
+Le token TMDB (lecture seule) est déjà renseigné dans `src/environments/environment.ts` : rien à configurer.
+
+## Séances
+
+`db.json` contient des séances du 1er au 14 décembre 2026, sans aucun compte ni réservation : créez un compte depuis l'application (« Inscription »).
+
+Pour regénérer des séances à partir des films à l'affiche sur TMDB (arrêter `npm start` avant) :
+
+```bash
+npm run seances -- --debut 2026-12-01 --jours 14 --vider-reservations
+```
+
 ## Tarifs et paiement
 
 Les tarifs (plein tarif, étudiant, senior, moins de 14 ans) sont définis dans `src/app/core/models/tarif.model.ts` : c'est le seul endroit à modifier pour changer un prix.
@@ -31,7 +43,7 @@ Cartes de test :
 
 | Carte | Résultat |
 |---|---|
-| `4242 4242 4242 4242` | Paiement accepté |
+| N'importe quel numéro à 16 chiffres (ex. `4242 4242 4242 4242`) | Paiement accepté |
 | `4000 0000 0000 0002` | Paiement refusé |
 
 Pour la date d'expiration, mettre une date future (ex. `12/40`) ; pour le cryptogramme, 3 chiffres au choix.
