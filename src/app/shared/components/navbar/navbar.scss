@@ -1,4 +1,6 @@
 .navbar {
+  // Capturée à part pendant les changements de page : elle reste immobile
+  view-transition-name: barre-navigation;
   position: sticky;
   top: 0;
   z-index: 100;
