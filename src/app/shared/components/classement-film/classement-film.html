@@ -1,0 +1,21 @@
+<div class="classement">
+  <p class="classement__titre">Mon carnet</p>
+  <div class="classement__choix" role="group" aria-label="Classer ce film dans mon carnet">
+    @for (c of categories; track c.id) {
+      <button
+        type="button"
+        class="choix"
+        [class.actif]="statut() === c.id"
+        [attr.aria-pressed]="statut() === c.id"
+        [title]="statut() === c.id ? 'Retirer du carnet' : 'Classer dans « ' + c.libelle + ' »'"
+        (click)="classer(c.id)"
+      >
+        <span class="choix__emoji" aria-hidden="true">{{ c.emoji }}</span>
+        {{ c.libelle }}
+      </button>
+    }
+  </div>
+  @if (erreur()) {
+    <p class="classement__erreur" role="alert">Impossible d’enregistrer pour le moment. Réessayez.</p>
+  }
+</div>

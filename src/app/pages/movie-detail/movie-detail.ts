@@ -14,6 +14,7 @@ import { SeanceService } from '../../core/services/seance.service';
 import { nomDuJour } from '../../core/utils/seance';
 import { FavoriButton } from '../../shared/components/favori-button/favori-button';
 import { BandeAnnonce } from './bande-annonce/bande-annonce';
+import { ClassementFilm } from '../../shared/components/classement-film/classement-film';
 
 interface GroupeSeances {
   cinema: string;
@@ -22,7 +23,7 @@ interface GroupeSeances {
 
 @Component({
   selector: 'app-movie-detail',
-  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, Loader, FavoriButton, BandeAnnonce],
+  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, Loader, FavoriButton, BandeAnnonce, ClassementFilm],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
 })

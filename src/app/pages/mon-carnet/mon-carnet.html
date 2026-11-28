@@ -1,0 +1,48 @@
+<div class="container page">
+  <h1 class="titre-section">Mon carnet</h1>
+  <p class="intro texte-doux">
+    Votre cinémathèque personnelle : classez chaque film depuis sa fiche, rien que pour vous.
+  </p>
+
+  <div class="onglets" role="tablist" aria-label="Catégories du carnet">
+    @for (c of categories; track c.id) {
+      <button
+        type="button"
+        role="tab"
+        class="pastille"
+        [id]="'onglet-' + c.id"
+        aria-controls="panneau-carnet"
+        [class.active]="onglet() === c.id"
+        [attr.aria-selected]="onglet() === c.id"
+        (click)="onglet.set(c.id)"
+      >
+        <span aria-hidden="true">{{ c.emoji }}</span> {{ c.libelle }}
+        <small class="compteur">{{ compteurs()[c.id] ?? 0 }}</small>
+      </button>
+    }
+  </div>
+
+  <div id="panneau-carnet" role="tabpanel" [attr.aria-labelledby]="'onglet-' + onglet()">
+    @if (chargement()) {
+      <app-squelette-films [nombre]="5" message="On ouvre votre carnet…" />
+    } @else if (erreur()) {
+      <div class="etat-vide">
+        <span class="emoji">📡</span>
+        <p>Impossible de charger votre carnet. Vérifiez que l’application est lancée avec « npm start ».</p>
+        <button type="button" class="bouton-contour" (click)="charger()">Réessayer</button>
+      </div>
+    } @else if (filmsOnglet().length) {
+      <div class="grille-films">
+        @for (film of filmsOnglet(); track film.id) {
+          <app-movie-card [movie]="film" />
+        }
+      </div>
+    } @else {
+      <div class="etat-vide">
+        <span class="emoji">{{ categorieActive().emoji }}</span>
+        <p>{{ categorieActive().vide }}</p>
+        <a routerLink="/" class="bouton-or">Parcourir les films</a>
+      </div>
+    }
+  </div>
+</div>

@@ -348,6 +348,16 @@ h3 {
   }
 }
 
+// Texte lu par les lecteurs d'écran mais invisible à l'écran
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 // Petit billet doré (numéro de siège)
 .ticket {
   display: inline-flex;

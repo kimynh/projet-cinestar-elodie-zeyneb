@@ -10,6 +10,12 @@
           <span>{{ movie().title }}</span>
         </div>
       }
+      @if (categorie(); as c) {
+        <span class="carnet" [title]="'Mon carnet : ' + c.libelle">
+          <span aria-hidden="true">{{ c.emoji }}</span>
+          <span class="visuellement-cache">Mon carnet : {{ c.libelle }}</span>
+        </span>
+      }
       @if (movie().vote_average) {
         <span class="note">
           <span class="material-symbols-outlined">star</span>

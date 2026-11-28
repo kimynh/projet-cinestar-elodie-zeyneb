@@ -138,3 +138,20 @@
   color: var(--cs-texte-doux);
   font-size: 0.84rem;
 }
+
+// Badge du carnet (🍿 😍 🙂 👎), en bas à gauche de l'affiche
+.carnet {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(9, 8, 10, 0.8);
+  box-shadow: 0 0 0 1.5px var(--cs-or);
+  font-size: 1.05rem;
+  backdrop-filter: blur(4px);
+}
