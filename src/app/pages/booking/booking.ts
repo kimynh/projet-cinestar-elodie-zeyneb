@@ -20,7 +20,7 @@ import { tmdbImage } from '../../shared/tmdb-image';
 import { Loader } from '../../shared/components/loader/loader';
 import { SeatMap } from '../../shared/components/seat-map/seat-map';
 import { BookingConfirmation } from './booking-confirmation/booking-confirmation';
-import { PaiementCarte } from './paiement-carte/paiement-carte';
+import { PaiementCarte } from '../../shared/components/paiement-carte/paiement-carte';
 
 @Component({
   selector: 'app-booking',
