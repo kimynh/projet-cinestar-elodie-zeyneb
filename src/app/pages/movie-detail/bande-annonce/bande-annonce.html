@@ -1,0 +1,21 @@
+<dialog
+  #fenetre
+  class="bande-annonce"
+  [attr.aria-label]="'Bande-annonce de ' + titre()"
+  (close)="fermer.emit()"
+  (click)="$event.target === fenetre && fenetre.close()"
+>
+  <div class="ecran">
+    <button type="button" class="fermer" (click)="fenetre.close()" aria-label="Fermer la bande-annonce">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <div class="video">
+      <iframe
+        [src]="adresse()"
+        [title]="'Bande-annonce de ' + titre()"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</dialog>

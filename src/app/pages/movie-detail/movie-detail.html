@@ -10,6 +10,10 @@
   </div>
 } @else {
 @if (film(); as f) {
+@if (bandeAnnonceOuverte() && bandeAnnonce(); as cle) {
+  <app-bande-annonce [cle]="cle" [titre]="f.title" (fermer)="bandeAnnonceOuverte.set(false)" />
+}
+
 <section class="bandeau" [style.--fond]="fond() ? 'url(' + fond() + ')' : null">
   <div class="container bandeau__contenu">
     <div class="affiche">
@@ -36,6 +40,11 @@
       </div>
       <p class="resume">{{ f.overview || 'Résumé non disponible.' }}</p>
       <div class="actions">
+        @if (bandeAnnonce()) {
+          <button type="button" class="bouton-or" (click)="bandeAnnonceOuverte.set(true)">
+            <span class="material-symbols-outlined">play_circle</span> Bande-annonce
+          </button>
+        }
         <app-favori-button [tmdbId]="f.id" variante="texte" />
       </div>
     </div>

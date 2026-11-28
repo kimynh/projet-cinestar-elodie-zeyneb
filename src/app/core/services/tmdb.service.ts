@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { map } from 'rxjs';
+import { map, of, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { CastMember, Genre, Movie } from '../models/movie.model';
+import { CastMember, Genre, Movie, Video } from '../models/movie.model';
 import { Review } from '../models/review.model';
 
 @Injectable({
@@ -57,4 +57,27 @@ export class TmdbService {
       })
       .pipe(map((rep) => rep.results));
   }
+
+  // Identifiant YouTube de la bande-annonce : en français si possible, sinon en version originale
+  getBandeAnnonce(id: number) {
+    return this.videos(id).pipe(
+      switchMap((cle) => (cle ? of(cle) : this.videos(id, 'en-US'))),
+    );
+  }
+
+  private videos(id: number, language?: string) {
+    return this.http
+      .get<{ results: Video[] }>(`${environment.tmdbUrl}/movie/${id}/videos`, {
+        params: language ? { language } : {},
+      })
+      .pipe(map((rep) => choisirBandeAnnonce(rep.results)));
+  }
+}
+
+// Une bande-annonce YouTube, de préférence officielle ; à défaut un teaser
+function choisirBandeAnnonce(videos: Video[]): string | null {
+  const youtube = videos.filter((v) => v.site === 'YouTube');
+  const ordre = (v: Video) => (v.type === 'Trailer' ? 0 : v.type === 'Teaser' ? 2 : 4) + (v.official ? 0 : 1);
+  const meilleure = youtube.filter((v) => v.type === 'Trailer' || v.type === 'Teaser').sort((a, b) => ordre(a) - ordre(b))[0];
+  return meilleure?.key ?? null;
 }

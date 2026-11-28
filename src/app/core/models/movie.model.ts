@@ -24,3 +24,11 @@ export interface CastMember {
   character: string;
   profile_path: string | null;
 }
+
+// Vidéo d'un film (bande-annonce, teaser…), hébergée sur YouTube la plupart du temps
+export interface Video {
+  key: string;
+  site: string;
+  type: string;
+  official: boolean;
+}

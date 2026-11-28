@@ -12,6 +12,7 @@ import { Seance } from '../../core/models/seance.model';
 import { TmdbService } from '../../core/services/tmdb.service';
 import { SeanceService } from '../../core/services/seance.service';
 import { FavoriButton } from '../../shared/components/favori-button/favori-button';
+import { BandeAnnonce } from './bande-annonce/bande-annonce';
 
 interface GroupeSeances {
   cinema: string;
@@ -20,7 +21,7 @@ interface GroupeSeances {
 
 @Component({
   selector: 'app-movie-detail',
-  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, Loader, FavoriButton],
+  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, Loader, FavoriButton, BandeAnnonce],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
 })
@@ -35,6 +36,9 @@ export class MovieDetail {
   protected casting = signal<CastMember[]>([]);
   protected avis = signal<Review[]>([]);
   protected seances = signal<Seance[]>([]);
+  // Identifiant YouTube de la bande-annonce (null si le film n'en a pas)
+  protected bandeAnnonce = signal<string | null>(null);
+  protected bandeAnnonceOuverte = signal(false);
   protected chargement = signal(true);
   protected erreur = signal(false);
 
@@ -70,16 +74,18 @@ export class MovieDetail {
           this.chargement.set(true);
           this.erreur.set(false);
           this.avisOuverts.set([]);
+          this.bandeAnnonceOuverte.set(false);
         }),
         switchMap((id) => {
           const filmId = +id;
-          // forkJoin lance les 4 appels en même temps et attend qu'ils soient tous finis.
-          // Si le casting, les avis ou les séances échouent, on affiche simplement une liste vide.
+          // forkJoin lance les 5 appels en même temps et attend qu'ils soient tous finis.
+          // Si le casting, les avis, les séances ou la bande-annonce échouent, la fiche s'affiche sans.
           return forkJoin({
             film: this.tmdb.getMovie(filmId),
             casting: this.tmdb.getCredits(filmId).pipe(catchError(() => of([] as CastMember[]))),
             avis: this.tmdb.getReviews(filmId).pipe(catchError(() => of([] as Review[]))),
             seances: this.seanceService.getByFilm(filmId).pipe(catchError(() => of([] as Seance[]))),
+            bandeAnnonce: this.tmdb.getBandeAnnonce(filmId).pipe(catchError(() => of(null))),
           }).pipe(catchError(() => of(null)));
         }),
         takeUntilDestroyed(),
@@ -90,6 +96,7 @@ export class MovieDetail {
           this.casting.set(donnees.casting);
           this.avis.set(donnees.avis);
           this.seances.set(donnees.seances);
+          this.bandeAnnonce.set(donnees.bandeAnnonce);
         } else {
           this.film.set(null);
           this.erreur.set(true);
