@@ -7,6 +7,12 @@
       <p>Cette séance est introuvable ou le serveur ne répond pas.</p>
       <button type="button" class="bouton-contour" (click)="charger(+seanceId())">Réessayer</button>
     </div>
+  } @else if (commencee()) {
+    <div class="etat-vide">
+      <span class="emoji">⏰</span>
+      <p>Trop tard, cette séance a déjà commencé. Choisissez un autre horaire !</p>
+      <a class="bouton-or" [routerLink]="['/film', seance()!.tmdbId]" fragment="seances">Voir les prochaines séances</a>
+    </div>
   } @else {
     @let s = seance()!;
     <a class="retour" [routerLink]="['/film', s.tmdbId]">

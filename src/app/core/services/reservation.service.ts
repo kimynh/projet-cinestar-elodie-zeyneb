@@ -8,11 +8,19 @@ import { PlaceReservee, Reservation } from '../models/reservation.model';
 import { Salle } from '../models/salle.model';
 import { Seance } from '../models/seance.model';
 import { additionner } from '../models/tarif.model';
+import { seanceCommencee } from '../utils/seance';
 import { AuthService } from './auth.service';
 import { PaiementService } from './paiement.service';
 import { SeanceService } from './seance.service';
 
 // Erreur levée quand quelqu'un a pris un des sièges entre-temps
+// Erreur levée quand la séance a commencé avant la fin de la réservation
+export class SeanceCommenceeError extends Error {
+  constructor() {
+    super('La séance a déjà commencé');
+  }
+}
+
 export class SiegesDejaPrisError extends Error {
   constructor(
     readonly sieges: string[],
@@ -50,6 +58,9 @@ export class ReservationService {
 
     return this.seances.getById(seanceId).pipe(
       switchMap((seance) => {
+        if (seanceCommencee(seance)) {
+          return throwError(() => new SeanceCommenceeError());
+        }
         const dejaPris = sieges.filter((s) => seance.siegesPris.includes(s));
         if (dejaPris.length) {
           return throwError(() => new SiegesDejaPrisError(dejaPris, seance));

@@ -8,9 +8,14 @@ import { PlaceReservee, Reservation } from '../../core/models/reservation.model'
 import { Seance } from '../../core/models/seance.model';
 import { TARIFS, TarifId, additionner, trouverTarif } from '../../core/models/tarif.model';
 import { PaiementRefuseError } from '../../core/services/paiement.service';
-import { ReservationService, SiegesDejaPrisError } from '../../core/services/reservation.service';
+import {
+  ReservationService,
+  SeanceCommenceeError,
+  SiegesDejaPrisError,
+} from '../../core/services/reservation.service';
 import { SeanceService } from '../../core/services/seance.service';
 import { TmdbService } from '../../core/services/tmdb.service';
+import { seanceCommencee } from '../../core/utils/seance';
 import { Loader } from '../../shared/components/loader/loader';
 import { SeatMap } from '../../shared/components/seat-map/seat-map';
 import { BookingConfirmation } from './booking-confirmation/booking-confirmation';
@@ -34,6 +39,8 @@ export class Booking {
   protected film = signal<Movie | null>(null);
   protected chargement = signal(true);
   protected erreurChargement = signal(false);
+  // Séance déjà commencée : on ne peut plus la réserver (ancien lien, page restée ouverte…)
+  protected commencee = signal(false);
 
   protected siegesChoisis = signal<string[]>([]);
   protected enCours = signal(false);
@@ -74,6 +81,7 @@ export class Booking {
     this.seances.getById(id).subscribe({
       next: (seance) => {
         this.seance.set(seance);
+        this.commencee.set(seanceCommencee(seance));
         this.chargement.set(false);
         // Sans TMDB, on peut quand même réserver (le titre manquera juste)
         this.tmdb
@@ -131,7 +139,10 @@ export class Booking {
         this.enCours.set(false);
       },
       error: (err) => {
-        if (err instanceof PaiementRefuseError) {
+        if (err instanceof SeanceCommenceeError) {
+          this.paiementOuvert.set(false);
+          this.commencee.set(true);
+        } else if (err instanceof PaiementRefuseError) {
           // La fenêtre reste ouverte pour essayer une autre carte (les sièges ont été libérés puis seront repris)
           this.erreurPaiement.set(
             'Paiement refusé par la banque. Vérifiez vos informations ou essayez une autre carte.',

@@ -9,7 +9,12 @@ import { Seance } from '../models/seance.model';
 import { AuthService } from './auth.service';
 import { PaiementRefuseError, PaiementService } from './paiement.service';
 
-import { CommandeReservation, ReservationService, SiegesDejaPrisError } from './reservation.service';
+import {
+  CommandeReservation,
+  ReservationService,
+  SeanceCommenceeError,
+  SiegesDejaPrisError,
+} from './reservation.service';
 
 describe('ReservationService', () => {
   let service: ReservationService;
@@ -21,7 +26,7 @@ describe('ReservationService', () => {
     tmdbId: 1,
     cinemaId: 1,
     salleId: 1,
-    date: '2026-12-02',
+    date: '2030-12-02',
     heure: '20:30',
     version: 'VF',
     siegesPris: ['A1'],
@@ -88,6 +93,16 @@ describe('ReservationService', () => {
 
     expect(erreur).toBeInstanceOf(SiegesDejaPrisError);
     expect((erreur as SiegesDejaPrisError).sieges).toEqual(['A1']);
+  });
+
+  it('refuse une séance déjà commencée, sans prendre de siège ni payer', () => {
+    let erreur: unknown;
+    service.reserver(7, commande(place('C4'))).subscribe({ error: (e) => (erreur = e) });
+
+    httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush({ ...seance, date: '2020-01-01' });
+
+    expect(erreur).toBeInstanceOf(SeanceCommenceeError);
+    expect(payer).not.toHaveBeenCalled();
   });
 
   it('libère les sièges si la réservation ne peut pas être enregistrée', () => {

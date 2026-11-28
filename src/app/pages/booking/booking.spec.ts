@@ -19,7 +19,7 @@ describe('Booking', () => {
     tmdbId: 1,
     cinemaId: 1,
     salleId: 1,
-    date: '2026-12-02',
+    date: '2030-12-02',
     heure: '20:30',
     version: 'VF',
     siegesPris: ['A1'],
@@ -218,5 +218,19 @@ describe('Booking', () => {
       expect(page().querySelector('.confirmation')).toBeNull();
       expect(page().querySelectorAll('.places li').length).toBe(1);
     });
+  });
+
+  it('refuse une séance déjà commencée et propose les prochaines', async () => {
+    fixture.componentRef.setInput('seanceId', '3');
+    fixture.detectChanges();
+    httpMock
+      .expectOne((r) => r.url.endsWith('/seances/3'))
+      .flush({ ...seance, id: 3, date: '2020-01-01' });
+    httpMock.expectOne((r) => r.url.endsWith('/movie/1')).flush({ id: 1, title: 'Dune' });
+    await fixture.whenStable();
+
+    const page: HTMLElement = fixture.nativeElement;
+    expect(page.textContent).toContain('cette séance a déjà commencé');
+    expect(page.querySelector('app-seat-map')).toBeNull();
   });
 });
