@@ -1,0 +1,57 @@
+@let r = reservation();
+@let seance = r.seance!;
+<!-- Chaque réservation a la forme d'un billet de cinéma, avec son talon -->
+<article class="billet" [class.passee]="passee()">
+  <div class="billet__corps">
+    <a class="billet__film" [routerLink]="['/film', seance.tmdbId]">
+      @if (image(film()?.poster_path, 'w185'); as src) {
+        <img [src]="src" [alt]="'Affiche de ' + film()?.title" loading="lazy" />
+      } @else {
+        <span>★</span>
+      }
+      @if (passee()) {
+        <!-- Tampon « Vu » comme sur un billet composté -->
+        <span class="tampon" aria-hidden="true">Vu</span>
+      }
+    </a>
+
+    <div class="billet__infos">
+      <p class="billet__surtitre">Billet · Ciné Star</p>
+      <a [routerLink]="['/film', seance.tmdbId]"><h2>{{ film()?.title ?? 'Chargement…' }}</h2></a>
+      <p class="texte-doux">
+        <span class="material-symbols-outlined">location_on</span>
+        {{ seance.cinema?.nom }} · {{ seance.salle?.nom }}
+      </p>
+      <p class="capitale">
+        {{ seance.date | date: 'EEEE d MMMM' }} · {{ seance.heure }} · {{ seance.version }}
+      </p>
+      <div class="sieges">
+        @for (s of r.sieges; track s) {
+          <span class="ticket">{{ s }}</span>
+        }
+      </div>
+      <!-- Les réservations faites avant l'ajout du paiement n'ont pas cette information -->
+      @if (r.paiement; as paiement) {
+        <p class="statut-paiement">
+          <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+          Payé en ligne · {{ paiement.montant | currency: 'EUR' }}
+        </p>
+      }
+    </div>
+  </div>
+
+  <div class="billet__talon">
+    <span class="talon__nombre">{{ r.sieges.length }}</span>
+    <span class="talon__label">place{{ r.sieges.length > 1 ? 's' : '' }}</span>
+    <button type="button" class="voir-billet" (click)="voirBillet.emit()">
+      <span class="material-symbols-outlined">barcode</span> Voir mon billet
+    </button>
+    @if (passee()) {
+      <span class="talon__label">Séance passée</span>
+    } @else {
+      <button type="button" class="annuler" (click)="annuler.emit()">
+        <span class="material-symbols-outlined">close</span> Annuler
+      </button>
+    }
+  </div>
+</article>

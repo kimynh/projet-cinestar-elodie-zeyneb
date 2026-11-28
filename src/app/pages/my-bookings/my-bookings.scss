@@ -1,209 +1,99 @@
-.billet {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
-  border-radius: var(--cs-rayon);
-  background:
-    radial-gradient(circle at 0% 0%, rgba(245, 197, 66, 0.14), transparent 50%),
-    var(--cs-noir-2);
-  border: 1.5px solid rgba(245, 197, 66, 0.35);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  &:hover {
-    transform: rotate(-0.6deg) translateY(-3px);
-  }
-
-  @media (min-width: 700px) {
-    flex-direction: row;
-  }
-}
-
-.billet__corps {
-  flex: 1;
-  display: flex;
-  gap: 20px;
-  padding: 22px;
-}
-
-.billet__film {
-  flex: 0 0 72px;
-  aspect-ratio: 2 / 3;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 12px;
-  background: radial-gradient(circle at 50% 35%, rgba(245, 197, 66, 0.35), transparent 65%), #1f1a10;
-  box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.35), 0 8px 20px rgba(0, 0, 0, 0.5);
-  color: var(--cs-or);
-  font-size: 1.8rem;
-  transition: rotate 0.3s;
-
-  &:hover {
-    rotate: -3deg;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  @media (min-width: 700px) {
-    flex-basis: 92px;
-  }
-}
-
-.billet__surtitre {
-  margin: 0 0 4px;
-  color: var(--cs-or);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-}
-
-.billet__infos {
-  h2 {
-    font-size: 1.35rem;
-    font-style: italic;
-    color: var(--cs-texte);
-    margin-bottom: 6px;
-  }
-
-  p {
-    margin: 2px 0;
-    font-size: 0.92rem;
-  }
-
-  .material-symbols-outlined {
-    font-size: 16px;
-  }
-}
-
-.capitale::first-letter {
-  text-transform: uppercase;
-}
-
-.sieges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-}
-
-// Pastille « Payé en ligne » ou « À régler au cinéma » sous les sièges
-.billet__infos .statut-paiement {
+// Onglets « À venir » / « Historique »
+.onglets {
   display: inline-flex;
-  align-items: center;
   gap: 4px;
-  margin: 12px 0 0;
-  color: var(--cs-or-clair);
-  font-size: 0.85rem;
-  font-weight: 600;
+  margin-bottom: 28px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--cs-noir-2);
+  border: 1.5px solid var(--cs-bordure);
 
-  .material-symbols-outlined {
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cs-texte-doux);
+    font: 600 0.95rem var(--cs-police);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      color: var(--cs-texte);
+    }
+
+    &.actif {
+      background: var(--cs-degrade-or);
+      color: var(--cs-noir);
+      box-shadow: var(--cs-lueur);
+    }
+  }
+}
+
+.compteur {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.8rem;
+
+  .actif & {
+    background: rgba(9, 8, 10, 0.2);
+  }
+}
+
+.bilan {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  margin: 0 0 32px;
+
+  div {
+    padding: 16px;
+    border-radius: var(--cs-rayon);
+    background: radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.14), transparent 70%), var(--cs-noir-2);
+    border: 1.5px solid rgba(245, 197, 66, 0.25);
+    text-align: center;
+  }
+
+  dt {
+    color: var(--cs-texte-doux);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font: italic 800 1.9rem/1.1 var(--cs-police-titre);
     color: var(--cs-or);
   }
 }
 
-// Talon détachable, séparé par des pointillés et deux encoches
-.billet__talon {
-  position: relative;
+// Mois de l'historique, avec un filet discret
+.mois {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px 12px;
-  flex-wrap: wrap;
-  padding: 16px 22px;
-  border-top: 2px dashed rgba(245, 197, 66, 0.4);
+  gap: 12px;
+  margin: 8px 0 16px;
+  color: var(--cs-texte-doux);
+  font: 600 0.85rem var(--cs-police);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 
-  @media (min-width: 700px) {
-    flex: 0 0 190px;
-    flex-direction: column;
-    border-top: none;
-    border-left: 2px dashed rgba(245, 197, 66, 0.4);
-  }
-
-  &::before,
   &::after {
     content: '';
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--cs-noir);
-    border: 1.5px solid rgba(245, 197, 66, 0.35);
-    top: -12px;
-  }
-
-  &::before {
-    left: -12px;
-  }
-
-  &::after {
-    right: -12px;
-  }
-
-  @media (min-width: 700px) {
-    &::before,
-    &::after {
-      left: -12px;
-      right: auto;
-    }
-
-    &::before {
-      top: -12px;
-    }
-
-    &::after {
-      top: auto;
-      bottom: -12px;
-    }
-  }
-}
-
-.talon__nombre {
-  font: italic 800 2.2rem/1 var(--cs-police-titre);
-  color: var(--cs-or);
-}
-
-.talon__label {
-  color: var(--cs-texte-doux);
-  font-size: 0.85rem;
-}
-
-.voir-billet,
-.annuler {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-  padding: 7px 14px;
-  border: 1.5px solid rgba(255, 107, 107, 0.5);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--cs-rouge);
-  font: 600 0.85rem var(--cs-police);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s;
-
-  &:hover {
-    background: rgba(255, 107, 107, 0.12);
-  }
-
-  .material-symbols-outlined {
-    font-size: 16px;
-  }
-}
-
-.voir-billet {
-  border-color: var(--cs-or);
-  color: var(--cs-or);
-
-  &:hover {
-    background: rgba(245, 197, 66, 0.12);
+    flex: 1;
+    height: 1px;
+    background: var(--cs-bordure);
   }
 }
 
@@ -262,23 +152,6 @@
   from {
     opacity: 0;
     transform: perspective(900px) rotateY(-80deg) scale(0.9);
-  }
-}
-
-// Billet annulé : il se déchire et s'envole
-.billet.dechire {
-  pointer-events: none;
-  animation: dechirer 0.6s ease-in forwards;
-}
-
-@keyframes dechirer {
-  30% {
-    transform: rotate(-2deg) scale(1.02);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(60px) rotate(6deg) scale(0.9);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 85%, 40% 100%, 0 90%);
   }
 }
 

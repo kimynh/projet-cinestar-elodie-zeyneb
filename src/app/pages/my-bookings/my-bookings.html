@@ -10,67 +10,91 @@
       <button type="button" class="bouton-contour" (click)="charger()">Réessayer</button>
     </div>
   } @else {
-    @for (r of reservations(); track r.id) {
-      @let seance = r.seance!;
-      @let film = filmDe(r);
-      <!-- Chaque réservation a la forme d'un billet de cinéma, avec son talon -->
-      <article class="billet" [class.dechire]="dechire() === r.id">
-        <div class="billet__corps">
-          <a class="billet__film" [routerLink]="['/film', seance.tmdbId]">
-            @if (image(film?.poster_path, 'w185'); as src) {
-              <img [src]="src" [alt]="'Affiche de ' + film?.title" loading="lazy" />
-            } @else {
-              <span>★</span>
-            }
-          </a>
+    <div class="onglets" role="tablist" aria-label="Mes réservations">
+      <button
+        type="button"
+        role="tab"
+        id="onglet-a-venir"
+        aria-controls="panneau-reservations"
+        [attr.aria-selected]="onglet() === 'a-venir'"
+        [class.actif]="onglet() === 'a-venir'"
+        (click)="onglet.set('a-venir')"
+      >
+        🎟️ À venir <span class="compteur">{{ aVenir().length }}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="onglet-historique"
+        aria-controls="panneau-reservations"
+        [attr.aria-selected]="onglet() === 'historique'"
+        [class.actif]="onglet() === 'historique'"
+        (click)="onglet.set('historique')"
+      >
+        🕰️ Historique <span class="compteur">{{ historique().length }}</span>
+      </button>
+    </div>
 
-          <div class="billet__infos">
-            <p class="billet__surtitre">Billet · Ciné Star</p>
-            <a [routerLink]="['/film', seance.tmdbId]"><h2>{{ film?.title ?? 'Chargement…' }}</h2></a>
-            <p class="texte-doux">
-              <span class="material-symbols-outlined">location_on</span>
-              {{ seance.cinema?.nom }} · {{ seance.salle?.nom }}
-            </p>
-            <p class="capitale">
-              {{ seance.date | date: 'EEEE d MMMM' }} · {{ seance.heure }} · {{ seance.version }}
-            </p>
-            <div class="sieges">
-              @for (s of r.sieges; track s) {
-                <span class="ticket">{{ s }}</span>
-              }
-            </div>
-            <!-- Les réservations faites avant l'ajout du paiement n'ont pas cette information -->
-            @if (r.paiement; as paiement) {
-              <p class="statut-paiement">
-                <span class="material-symbols-outlined" aria-hidden="true">verified</span>
-                Payé en ligne · {{ paiement.montant | currency: 'EUR' }}
-              </p>
-            }
+    <div
+      id="panneau-reservations"
+      role="tabpanel"
+      [attr.aria-labelledby]="onglet() === 'a-venir' ? 'onglet-a-venir' : 'onglet-historique'"
+    >
+      @if (onglet() === 'a-venir') {
+        @for (r of aVenir(); track r.id) {
+          <app-carte-reservation
+            [reservation]="r"
+            [film]="filmDe(r)"
+            [class.dechire]="dechire() === r.id"
+            (voirBillet)="voirBillet(r)"
+            (annuler)="aAnnuler.set(r)"
+          />
+        } @empty {
+          <div class="etat-vide">
+            <span class="emoji">🎟️</span>
+            <p>{{ historique().length ? 'Aucune séance à venir pour le moment.' : 'Aucune réservation pour le moment.' }}</p>
+            <a routerLink="/" class="bouton-or">Voir les films à l'affiche</a>
           </div>
-        </div>
+        }
+      } @else {
+        @if (historique().length) {
+          @let b = bilan();
+          <!-- Petit bilan de cinéphile -->
+          <dl class="bilan">
+            <div>
+              <dt>Séances</dt>
+              <dd>{{ b.seances }}</dd>
+            </div>
+            <div>
+              <dt>Film{{ b.films > 1 ? 's' : '' }}</dt>
+              <dd>{{ b.films }}</dd>
+            </div>
+            <div>
+              <dt>Place{{ b.places > 1 ? 's' : '' }}</dt>
+              <dd>{{ b.places }}</dd>
+            </div>
+            @if (b.depense) {
+              <div>
+                <dt>Dépensé</dt>
+                <dd>{{ b.depense | currency: 'EUR' }}</dd>
+              </div>
+            }
+          </dl>
 
-        <div class="billet__talon">
-          <span class="talon__nombre">{{ r.sieges.length }}</span>
-          <span class="talon__label">place{{ r.sieges.length > 1 ? 's' : '' }}</span>
-          <button type="button" class="voir-billet" (click)="voirBillet(r)">
-            <span class="material-symbols-outlined">barcode</span> Voir mon billet
-          </button>
-          @if (estPassee(r)) {
-            <span class="talon__label">Séance passée</span>
-          } @else {
-            <button type="button" class="annuler" (click)="aAnnuler.set(r)">
-              <span class="material-symbols-outlined">close</span> Annuler
-            </button>
+          @for (mois of historiqueParMois(); track mois.cle) {
+            <h2 class="mois">{{ mois.premierJour | date: 'MMMM y' }}</h2>
+            @for (r of mois.reservations; track r.id) {
+              <app-carte-reservation [reservation]="r" [film]="filmDe(r)" (voirBillet)="voirBillet(r)" />
+            }
           }
-        </div>
-      </article>
-    } @empty {
-      <div class="etat-vide">
-        <span class="emoji">🎟️</span>
-        <p>Aucune réservation pour le moment.</p>
-        <a routerLink="/" class="bouton-or">Voir les films à l'affiche</a>
-      </div>
-    }
+        } @else {
+          <div class="etat-vide">
+            <span class="emoji">🕰️</span>
+            <p>Votre historique est vide : vos séances passées apparaîtront ici.</p>
+          </div>
+        }
+      }
+    </div>
   }
 </div>
 

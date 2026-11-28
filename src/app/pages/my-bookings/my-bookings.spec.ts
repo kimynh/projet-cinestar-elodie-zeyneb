@@ -1,3 +1,6 @@
+import { LOCALE_ID } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -7,6 +10,9 @@ import { Reservation } from '../../core/models/reservation.model';
 import { ReservationService } from '../../core/services/reservation.service';
 
 import { MyBookings } from './my-bookings';
+
+// Comme dans app.config.ts : dates et montants en français
+registerLocaleData(localeFr);
 
 describe('MyBookings', () => {
   let fixture: ComponentFixture<MyBookings>;
@@ -24,7 +30,7 @@ describe('MyBookings', () => {
       tmdbId: 99,
       cinemaId: 1,
       salleId: 1,
-      date: '2026-12-02',
+      date: '2030-12-02',
       heure: '20:30',
       version: 'VF',
       siegesPris: [],
@@ -51,6 +57,7 @@ describe('MyBookings', () => {
       imports: [MyBookings],
       providers: [
         provideRouter([]),
+        { provide: LOCALE_ID, useValue: 'fr' },
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ReservationService, useValue: { getMesReservations: () => of(reservations), annuler } },
@@ -123,12 +130,61 @@ describe('MyBookings', () => {
     expect(page.querySelector('article.billet')).toBeNull();
   });
 
-  it('ne propose pas d’annuler une séance passée', async () => {
-    await creer([{ ...reservation, seance: { ...reservation.seance!, date: '2020-01-01' } }]);
-    httpMock.expectOne((r) => r.url.endsWith('/movie/99')).flush({ id: 99, title: 'Dune', poster_path: null });
+  // Deux séances passées (octobre et novembre 2020) et une à venir
+  function passee(id: number, date: string, sieges: string[], total?: number): Reservation {
+    return { ...reservation, id, sieges, total, seance: { ...reservation.seance!, date } };
+  }
+
+  function flushFilms() {
+    httpMock
+      .match((r) => r.url.includes('/movie/'))
+      .forEach((req) => req.flush({ id: 99, title: 'Dune', poster_path: null }));
+  }
+
+  function cliquerOnglet(texte: string) {
+    const onglets: HTMLButtonElement[] = Array.from(fixture.nativeElement.querySelectorAll('[role="tab"]'));
+    onglets.find((o) => o.textContent!.includes(texte))!.click();
+    fixture.detectChanges();
+  }
+
+  it('sépare les séances à venir de l’historique', async () => {
+    await creer([passee(1, '2020-10-05', ['A1']), passee(2, '2020-11-20', ['B1', 'B2']), reservation]);
+    flushFilms();
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+
+    expect(page.querySelector('[aria-selected="true"]')?.textContent).toContain('À venir');
+    expect(page.querySelectorAll('app-carte-reservation').length).toBe(1);
+
+    cliquerOnglet('Historique');
+
+    const mois = Array.from(page.querySelectorAll('.mois')).map((m) => m.textContent?.trim());
+    // La séance la plus récente d'abord
+    expect(mois).toEqual(['novembre 2020', 'octobre 2020']);
+    expect(page.querySelectorAll('app-carte-reservation').length).toBe(2);
+  });
+
+  it('résume l’historique : séances, films, places et montant dépensé', async () => {
+    await creer([passee(1, '2020-10-05', ['A1'], 9.5), passee(2, '2020-11-20', ['B1', 'B2'], 19)]);
+    flushFilms();
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.annuler')).toBeNull();
-    expect(fixture.nativeElement.textContent).toContain('Séance passée');
+    // Aucune séance à venir : l'historique s'ouvre directement
+    const cases: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.bilan div'));
+    const bilan = cases.map((c) => `${c.querySelector('dt')!.textContent} : ${c.querySelector('dd')!.textContent}`);
+    expect(bilan).toEqual(['Séances : 2', 'Film : 1', 'Places : 3', 'Dépensé : 28,50\u00a0€']);
+  });
+
+  it('marque les billets passés comme vus, sans bouton Annuler', async () => {
+    await creer([passee(1, '2020-01-01', ['A1'])]);
+    flushFilms();
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+
+    expect(page.querySelector('.tampon')?.textContent).toContain('Vu');
+    expect(page.querySelector('.annuler')).toBeNull();
+    expect(page.textContent).toContain('Séance passée');
+    // Le billet électronique reste consultable, en souvenir
+    expect(page.querySelector('.voir-billet')).not.toBeNull();
   });
 });
