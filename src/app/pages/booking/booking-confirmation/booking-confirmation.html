@@ -23,6 +23,12 @@
 
     <app-billet class="billet-imprime" [reservation]="reservation()" [seance]="seance()" [film]="film()" />
 
+    @if (placesPack(); as n) {
+      <p class="paiement-recap">
+        <span aria-hidden="true">🎟️</span>
+        {{ n }} place{{ n > 1 ? 's' : '' }} payée{{ n > 1 ? 's' : '' }} avec un pack
+      </p>
+    }
     @if (reservation().paiement; as paiement) {
       <p class="paiement-recap">
         <span class="material-symbols-outlined" aria-hidden="true">verified</span>

@@ -1,7 +1,7 @@
-import { Component, ElementRef, afterNextRender, inject, input, output, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Movie } from '../../../core/models/movie.model';
-import { Reservation } from '../../../core/models/reservation.model';
+import { Reservation, placesAvecPack } from '../../../core/models/reservation.model';
 import { ReservationService } from '../../../core/services/reservation.service';
 
 // Fenêtre « Annuler ce billet ? » : demande confirmation puis annule la réservation
@@ -15,6 +15,7 @@ export class Annulation {
   private reservations = inject(ReservationService);
 
   reservation = input.required<Reservation>();
+  protected placesPack = computed(() => placesAvecPack(this.reservation()));
   film = input<Movie | null>(null);
 
   // Émis après une annulation réussie

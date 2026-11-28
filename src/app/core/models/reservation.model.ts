@@ -8,6 +8,8 @@ export interface PlaceReservee {
   siege: string;
   tarifId: TarifId;
   prix: number;
+  // Place payée avec un pack : son prix est alors 0 et la place est décomptée de ce pack
+  packId?: number;
 }
 
 export interface Reservation {
@@ -22,4 +24,8 @@ export interface Reservation {
   paiement?: Paiement;
   // Présent quand on appelle json-server avec ?_expand=seance
   seance?: Seance;
+}
+// Nombre de places de la réservation payées avec un pack
+export function placesAvecPack(reservation: Reservation): number {
+  return (reservation.places ?? []).filter((p) => p.packId).length;
 }

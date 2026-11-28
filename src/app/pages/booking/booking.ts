@@ -3,10 +3,12 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { Movie } from '../../core/models/movie.model';
+import { PackAchete, couvrirAvecPack } from '../../core/models/pack.model';
 import { CarteBancaire } from '../../core/models/paiement.model';
 import { PlaceReservee, Reservation } from '../../core/models/reservation.model';
 import { Seance } from '../../core/models/seance.model';
 import { TARIFS, TarifId, additionner, trouverTarif } from '../../core/models/tarif.model';
+import { PackInsuffisantError, PackInutilisableError, PackService } from '../../core/services/pack.service';
 import { PaiementRefuseError } from '../../core/services/paiement.service';
 import {
   ReservationService,
@@ -20,11 +22,12 @@ import { tmdbImage } from '../../shared/tmdb-image';
 import { Loader } from '../../shared/components/loader/loader';
 import { SeatMap } from '../../shared/components/seat-map/seat-map';
 import { BookingConfirmation } from './booking-confirmation/booking-confirmation';
+import { ChoixPack } from './choix-pack/choix-pack';
 import { PaiementCarte } from '../../shared/components/paiement-carte/paiement-carte';
 
 @Component({
   selector: 'app-booking',
-  imports: [SeatMap, Loader, BookingConfirmation, PaiementCarte, DatePipe, CurrencyPipe, RouterLink],
+  imports: [SeatMap, Loader, BookingConfirmation, ChoixPack, PaiementCarte, DatePipe, CurrencyPipe, RouterLink],
   templateUrl: './booking.html',
   styleUrl: './booking.scss',
 })
@@ -32,6 +35,7 @@ export class Booking {
   private seances = inject(SeanceService);
   private tmdb = inject(TmdbService);
   private reservations = inject(ReservationService);
+  private packs = inject(PackService);
 
   // Paramètre :seanceId de la route
   seanceId = input.required<string>();
@@ -53,12 +57,18 @@ export class Booking {
   protected tarifs = TARIFS;
   private tarifsChoisis = signal<Record<string, TarifId>>({});
 
-  // Les places à réserver : un siège, son tarif et son prix
+  // Pack utilisé pour payer tout ou partie des places (choisi dans le récapitulatif)
+  protected pack = signal<PackAchete | null>(null);
+
+  // Les places à réserver : un siège, son tarif et son prix (0 si le pack la couvre)
   protected places = computed<PlaceReservee[]>(() =>
-    this.siegesChoisis().map((siege) => {
-      const tarif = trouverTarif(this.tarifsChoisis()[siege]);
-      return { siege, tarifId: tarif.id, prix: tarif.prix };
-    }),
+    couvrirAvecPack(
+      this.siegesChoisis().map((siege) => {
+        const tarif = trouverTarif(this.tarifsChoisis()[siege]);
+        return { siege, tarifId: tarif.id, prix: tarif.prix };
+      }),
+      this.pack(),
+    ),
   );
   protected total = computed(() => additionner(this.places().map((p) => p.prix)));
 
@@ -111,17 +121,22 @@ export class Booking {
     this.tarifsChoisis.update((tarifs) => ({ ...tarifs, [siege]: trouverTarif(tarifId).id }));
   }
 
-  // Bouton « Payer » : on demande la carte, puis la fenêtre lance la réservation
+  // Bouton « Payer » : on demande la carte, puis la fenêtre lance la réservation.
+  // Si le pack couvre toutes les places, il n'y a rien à payer : on réserve directement.
   protected valider() {
     if (!this.places().length || this.enCours()) {
       return;
     }
     this.erreur.set(null);
     this.erreurPaiement.set(null);
-    this.paiementOuvert.set(true);
+    if (this.total() === 0) {
+      this.reserver();
+    } else {
+      this.paiementOuvert.set(true);
+    }
   }
 
-  protected reserver(carte: CarteBancaire) {
+  protected reserver(carte?: CarteBancaire) {
     const seance = this.seance();
     const places = this.places();
     if (!seance || !places.length || this.enCours()) {
@@ -137,12 +152,23 @@ export class Booking {
         // Les sièges réservés apparaissent maintenant comme pris sur le plan
         this.seance.set({ ...seance, siegesPris: [...seance.siegesPris, ...places.map((p) => p.siege)] });
         this.choisirSieges([]);
+        this.pack.set(null);
         this.paiementOuvert.set(false);
         this.confirmation.set(reservation);
         this.enCours.set(false);
       },
       error: (err) => {
-        if (err instanceof SeanceCommenceeError) {
+        if (err instanceof PackInsuffisantError || err instanceof PackInutilisableError) {
+          // Les places du pack ont servi entre-temps (par exemple avec le code, sur un autre compte)
+          this.paiementOuvert.set(false);
+          this.pack.set(err instanceof PackInsuffisantError && err.pack.placesRestantes > 0 ? err.pack : null);
+          this.packs.charger().subscribe({ error: () => undefined });
+          this.erreur.set(
+            err.pack.placesRestantes > 0
+              ? `Votre pack n’a plus que ${err.pack.placesRestantes} place(s) : vérifiez le nouveau total avant de valider.`
+              : 'Votre pack n’a plus de place disponible. Choisissez un autre moyen de paiement.',
+          );
+        } else if (err instanceof SeanceCommenceeError) {
           this.paiementOuvert.set(false);
           this.commencee.set(true);
         } else if (err instanceof PaiementRefuseError) {

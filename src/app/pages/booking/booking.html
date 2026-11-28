@@ -94,10 +94,15 @@
                       <option [value]="t.id" [selected]="t.id === p.tarifId">{{ t.libelle }}</option>
                     }
                   </select>
-                  <span class="places__prix">{{ p.prix | currency: 'EUR' }}</span>
+                  @if (p.packId) {
+                    <span class="places__prix places__prix--pack">🎟️ Pack</span>
+                  } @else {
+                    <span class="places__prix">{{ p.prix | currency: 'EUR' }}</span>
+                  }
                 </li>
               }
             </ul>
+            <app-choix-pack [nombrePlaces]="places().length" [(pack)]="pack" />
             <p class="total">
               <span>Total</span>
               <strong>{{ total() | currency: 'EUR' }}</strong>
@@ -116,6 +121,8 @@
             <span class="material-symbols-outlined">hourglass_top</span> Réservation en cours…
           } @else if (!places().length) {
             <span class="material-symbols-outlined">local_activity</span> Réserver
+          } @else if (total() === 0) {
+            <span class="material-symbols-outlined">confirmation_number</span> Réserver avec mon pack
           } @else {
             <span class="material-symbols-outlined">lock</span> Payer {{ total() | currency: 'EUR' }}
           }

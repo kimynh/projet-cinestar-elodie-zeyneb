@@ -10,10 +10,10 @@ import { Seance } from '../models/seance.model';
 import { additionner } from '../models/tarif.model';
 import { seanceCommencee } from '../utils/seance';
 import { AuthService } from './auth.service';
+import { PackService } from './pack.service';
 import { PaiementService } from './paiement.service';
 import { SeanceService } from './seance.service';
 
-// Erreur levée quand quelqu'un a pris un des sièges entre-temps
 // Erreur levée quand la séance a commencé avant la fin de la réservation
 export class SeanceCommenceeError extends Error {
   constructor() {
@@ -21,6 +21,7 @@ export class SeanceCommenceeError extends Error {
   }
 }
 
+// Erreur levée quand quelqu'un a pris un des sièges entre-temps
 export class SiegesDejaPrisError extends Error {
   constructor(
     readonly sieges: string[],
@@ -30,11 +31,12 @@ export class SiegesDejaPrisError extends Error {
   }
 }
 
-// Ce que la personne a choisi : ses places (avec leur tarif) et la carte pour les payer
+// Ce que la personne a choisi : ses places (avec leur tarif, ou un pack) et la carte pour payer le reste
 export interface CommandeReservation {
   places: PlaceReservee[];
   // Sert uniquement au paiement : elle n'est jamais enregistrée.
-  carte: CarteBancaire;
+  // Inutile quand toutes les places sont payées avec un pack.
+  carte?: CarteBancaire;
 }
 
 @Injectable({
@@ -45,16 +47,20 @@ export class ReservationService {
   private auth = inject(AuthService);
   private seances = inject(SeanceService);
   private paiement = inject(PaiementService);
+  private packs = inject(PackService);
 
-  // Réserve des places en 4 étapes :
+  // Réserve des places en 5 étapes :
   // 1. on relit la séance pour être sûr que les sièges sont encore libres
   // 2. on marque les sièges comme pris dans la séance (personne d'autre ne peut plus les choisir)
-  // 3. on paie en ligne
-  // 4. on enregistre la réservation de l'utilisateur
-  // Si l'étape 3 ou 4 échoue, les sièges bloqués à l'étape 2 sont libérés.
+  // 3. on décompte les places payées avec un pack
+  // 4. on paie le reste en ligne (rien à payer si le pack couvre tout)
+  // 5. on enregistre la réservation de l'utilisateur
+  // Si une étape échoue, on défait les précédentes : remboursement, places rendues au pack, sièges libérés.
   reserver(seanceId: number, commande: CommandeReservation): Observable<Reservation> {
     const sieges = commande.places.map((p) => p.siege);
     const total = additionner(commande.places.map((p) => p.prix));
+    const placesPack = commande.places.filter((p) => p.packId);
+    const packId = placesPack[0]?.packId;
 
     return this.seances.getById(seanceId).pipe(
       switchMap((seance) => {
@@ -67,16 +73,21 @@ export class ReservationService {
         }
 
         return this.seances.majSiegesPris(seanceId, [...seance.siegesPris, ...sieges]).pipe(
-          switchMap(() => this.paiement.payer(commande.carte, total)),
-          switchMap((paiement) =>
-            this.creer(seanceId, commande.places, total, paiement).pipe(
-              // Carte débitée mais réservation impossible : on rembourse avant de signaler l'erreur
+          switchMap(() => (packId ? this.packs.consommer(packId, placesPack.length) : of(null))),
+          switchMap(() =>
+            this.payerEtCreer(seanceId, commande, total).pipe(
+              // Paiement refusé ou réservation impossible : on rend ses places au pack
               catchError((err) =>
-                this.rembourser(paiement).pipe(switchMap(() => throwError(() => err))),
+                packId
+                  ? this.packs.recrediter(packId, placesPack.length).pipe(
+                      catchError(() => of(null)),
+                      switchMap(() => throwError(() => err)),
+                    )
+                  : throwError(() => err),
               ),
             ),
           ),
-          // Paiement refusé ou réservation impossible : on libère les sièges qu'on venait de prendre
+          // Quelle que soit l'étape qui a échoué, on libère les sièges qu'on venait de prendre
           catchError((err) =>
             this.seances.majSiegesPris(seanceId, seance.siegesPris).pipe(
               catchError(() => of(null)),
@@ -88,10 +99,26 @@ export class ReservationService {
     );
   }
 
-  // Annule une réservation en 2 étapes :
+  private payerEtCreer(seanceId: number, commande: CommandeReservation, total: number): Observable<Reservation> {
+    // Tout est payé avec le pack : pas de passage par la banque
+    if (total === 0) {
+      return this.creer(seanceId, commande.places, total);
+    }
+    return this.paiement.payer(commande.carte!, total).pipe(
+      switchMap((paiement) =>
+        this.creer(seanceId, commande.places, total, paiement).pipe(
+          // Carte débitée mais réservation impossible : on rembourse avant de signaler l'erreur
+          catchError((err) => this.rembourser(paiement).pipe(switchMap(() => throwError(() => err)))),
+        ),
+      ),
+    );
+  }
+
+  // Annule une réservation en 3 étapes :
   // 1. on supprime la réservation
   // 2. on relit la séance et on libère ses sièges (relue juste avant, pour ne pas
   //    effacer les sièges que d'autres personnes auraient réservés entre-temps)
+  // 3. on rend au pack les places qui avaient été payées avec lui
   annuler(reservation: Reservation) {
     return this.http.delete<void>(`${environment.apiUrl}/reservations/${reservation.id}`).pipe(
       switchMap(() => this.seances.getById(reservation.seanceId)),
@@ -101,8 +128,20 @@ export class ReservationService {
           seance.siegesPris.filter((s) => !reservation.sieges.includes(s)),
         ),
       ),
+      switchMap(() => this.rendreAuxPacks(reservation)),
       map(() => undefined),
     );
+  }
+
+  private rendreAuxPacks(reservation: Reservation) {
+    const parPack = new Map<number, number>();
+    for (const p of reservation.places ?? []) {
+      if (p.packId) {
+        parPack.set(p.packId, (parPack.get(p.packId) ?? 0) + 1);
+      }
+    }
+    const rendus = [...parPack].map(([packId, nombre]) => this.packs.recrediter(packId, nombre));
+    return rendus.length ? forkJoin(rendus) : of([]);
   }
 
   // Réservations de l'utilisateur connecté, avec leur séance, salle et cinéma,
@@ -142,7 +181,7 @@ export class ReservationService {
     return this.paiement.rembourser(paiement).pipe(catchError(() => of(null)));
   }
 
-  private creer(seanceId: number, places: PlaceReservee[], total: number, paiement: Paiement) {
+  private creer(seanceId: number, places: PlaceReservee[], total: number, paiement?: Paiement) {
     const reservation: Omit<Reservation, 'id'> = {
       userId: this.auth.currentUser()!.id,
       seanceId,

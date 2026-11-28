@@ -37,6 +37,12 @@
           <span class="ticket">{{ s }}</span>
         }
       </div>
+      @if (placesPack(); as n) {
+        <p class="statut-paiement">
+          <span aria-hidden="true">🎟️</span>
+          {{ n }} place{{ n > 1 ? 's' : '' }} payée{{ n > 1 ? 's' : '' }} avec un pack
+        </p>
+      }
       <!-- Les réservations faites avant l'ajout du paiement n'ont pas cette information -->
       @if (r.paiement; as paiement) {
         <p class="statut-paiement">

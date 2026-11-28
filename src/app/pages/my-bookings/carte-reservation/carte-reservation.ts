@@ -2,7 +2,7 @@ import { Component, DestroyRef, computed, inject, input, output, signal } from '
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Movie } from '../../../core/models/movie.model';
-import { Reservation } from '../../../core/models/reservation.model';
+import { Reservation, placesAvecPack } from '../../../core/models/reservation.model';
 import { delaiAvantSeance, seanceCommencee, seanceImminente } from '../../../core/utils/seance';
 import { tmdbImage } from '../../../shared/tmdb-image';
 
@@ -28,6 +28,8 @@ export class CarteReservation {
   // « Dans 2 h 15 », « Demain à 20:30 »…
   protected delai = computed(() => delaiAvantSeance(this.reservation().seance!, this.maintenant()));
   protected imminente = computed(() => seanceImminente(this.reservation().seance!, this.maintenant()));
+
+  protected placesPack = computed(() => placesAvecPack(this.reservation()));
 
   protected image = tmdbImage;
 

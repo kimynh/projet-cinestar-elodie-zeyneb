@@ -277,6 +277,10 @@ dl {
   font-variant-numeric: tabular-nums;
 }
 
+.places__prix--pack {
+  color: var(--cs-or);
+}
+
 .sieges .total {
   display: flex;
   align-items: baseline;

@@ -1,0 +1,72 @@
+<fieldset class="choix-pack">
+  <legend>🎟️ Payer avec un pack</legend>
+
+  @for (p of mesPacks(); track p.id) {
+    @let infos = trouverPack(p.formule);
+    <label class="option" [class.active]="pack()?.id === p.id">
+      <input type="radio" name="pack" [checked]="pack()?.id === p.id" (change)="choisir(p)" />
+      <span class="option__emoji" aria-hidden="true">{{ infos.emoji }}</span>
+      <span class="option__texte">
+        <strong>{{ infos.nom }}</strong>
+        <small>
+          {{ p.placesRestantes }} place{{ p.placesRestantes > 1 ? 's' : '' }} restante{{ p.placesRestantes > 1 ? 's' : '' }}
+          · jusqu’au {{ p.expireLe | date: 'd MMM y' }}
+        </small>
+      </span>
+    </label>
+  }
+
+  @if (packCode(); as p) {
+    @let infos = trouverPack(p.formule);
+    <div class="option option--code active">
+      <span class="option__emoji" aria-hidden="true">🎁</span>
+      <span class="option__texte">
+        <strong>{{ infos.nom }} · code {{ p.code }}</strong>
+        <small>{{ p.placesRestantes }} place{{ p.placesRestantes > 1 ? 's' : '' }} restante{{ p.placesRestantes > 1 ? 's' : '' }}</small>
+      </span>
+      <button type="button" class="option__retirer" (click)="retirerCode()" aria-label="Ne plus utiliser ce code">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+  }
+
+  @if (mesPacks().length || packCode()) {
+    <label class="option" [class.active]="!pack()">
+      <input type="radio" name="pack" [checked]="!pack()" (change)="choisir(null)" />
+      <span class="option__emoji" aria-hidden="true">💳</span>
+      <span class="option__texte"><strong>Sans pack</strong><small>Tout par carte bancaire</small></span>
+    </label>
+  }
+
+  @if (pack(); as p) {
+    <p class="couverture">
+      ✨ Le pack couvre {{ couvertes(p) }} place{{ couvertes(p) > 1 ? 's' : '' }} sur {{ nombrePlaces() }}
+      @if (couvertes(p) < nombrePlaces()) {
+        : le reste se paie par carte.
+      }
+    </p>
+  }
+
+  @if (!packCode()) {
+    <form class="code" (submit)="$event.preventDefault(); appliquerCode(code.value)">
+      <input
+        #code
+        type="text"
+        placeholder="Code cadeau (CS-XXXX-XXXX)"
+        aria-label="Code cadeau d’un pack"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" class="bouton-contour" [disabled]="verification()">
+        {{ verification() ? '…' : 'Appliquer' }}
+      </button>
+    </form>
+    @if (erreurCode()) {
+      <p class="erreur-code" role="alert">{{ erreurCode() }}</p>
+    }
+  }
+
+  @if (!mesPacks().length && !packCode()) {
+    <p class="astuce">Pas encore de pack ? <a routerLink="/packs">Découvrez nos packs</a> : vos places reviennent moins cher.</p>
+  }
+</fieldset>

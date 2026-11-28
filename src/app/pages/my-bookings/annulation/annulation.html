@@ -28,6 +28,13 @@
       définitive.
     </p>
 
+    @if (placesPack(); as n) {
+      <p class="remboursement">
+        <span aria-hidden="true">🎟️</span>
+        {{ n }} place{{ n > 1 ? 's' : '' }} {{ n > 1 ? 'seront rendues' : 'sera rendue' }} à votre pack
+      </p>
+    }
+
     @if (r.paiement; as paiement) {
       <p class="remboursement">
         <span class="material-symbols-outlined" aria-hidden="true">undo</span>

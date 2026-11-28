@@ -7,6 +7,7 @@ import { CarteBancaire, Paiement } from '../models/paiement.model';
 import { PlaceReservee } from '../models/reservation.model';
 import { Seance } from '../models/seance.model';
 import { AuthService } from './auth.service';
+import { PackService } from './pack.service';
 import { PaiementRefuseError, PaiementService } from './paiement.service';
 
 import {
@@ -34,6 +35,8 @@ describe('ReservationService', () => {
 
   const payer = vi.fn();
   const rembourser = vi.fn();
+  const consommer = vi.fn();
+  const recrediter = vi.fn();
 
   const place = (siege: string, tarifId: PlaceReservee['tarifId'] = 'plein', prix = 11.5): PlaceReservee => ({
     siege,
@@ -54,12 +57,15 @@ describe('ReservationService', () => {
     payer.mockReturnValue(of(paiementEnLigne));
     rembourser.mockReset();
     rembourser.mockReturnValue(of(undefined));
+    consommer.mockReset().mockReturnValue(of({}));
+    recrediter.mockReset().mockReturnValue(of({}));
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: AuthService, useValue: { currentUser: () => ({ id: 3, email: 'a@b.fr' }) } },
         { provide: PaiementService, useValue: { payer, rembourser } },
+        { provide: PackService, useValue: { consommer, recrediter } },
       ],
     });
     service = TestBed.inject(ReservationService);
@@ -237,5 +243,88 @@ describe('ReservationService', () => {
     patch.flush({});
 
     expect(fini).toBe(true);
+  });
+
+  describe('avec un pack', () => {
+    const avecPack = (siege: string, tarifId: PlaceReservee['tarifId'] = 'plein'): PlaceReservee => ({
+      siege,
+      tarifId,
+      prix: 0,
+      packId: 4,
+    });
+
+    it('réserve sans passer par la banque quand le pack couvre toutes les places', () => {
+      let id: number | undefined;
+      service.reserver(7, { places: [avecPack('C4'), avecPack('C5')] }).subscribe((r) => (id = r.id));
+
+      httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
+      httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
+
+      expect(consommer).toHaveBeenCalledWith(4, 2);
+      expect(payer).not.toHaveBeenCalled();
+      const post = httpMock.expectOne({ method: 'POST', url: `${url}/reservations` });
+      expect(post.request.body).toMatchObject({ total: 0, places: [{ packId: 4 }, { packId: 4 }] });
+      expect(post.request.body.paiement).toBeUndefined();
+      post.flush({ id: 12 });
+      expect(id).toBe(12);
+    });
+
+    it('décompte le pack puis paie le reste par carte', () => {
+      payer.mockReturnValue(of(paiementEnLigne));
+      service.reserver(7, commande(avecPack('C4'), place('C5', 'etudiant', 9))).subscribe();
+
+      httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
+      httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
+
+      expect(consommer).toHaveBeenCalledWith(4, 1);
+      expect(payer).toHaveBeenCalledWith(carte, 9);
+      httpMock.expectOne({ method: 'POST', url: `${url}/reservations` }).flush({ id: 1 });
+    });
+
+    it('rend ses places au pack et libère les sièges si le paiement du reste est refusé', () => {
+      payer.mockReturnValue(throwError(() => new PaiementRefuseError()));
+      let erreur: unknown;
+      service.reserver(7, commande(avecPack('C4'), place('C5'))).subscribe({ error: (e) => (erreur = e) });
+
+      httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
+      httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
+
+      expect(recrediter).toHaveBeenCalledWith(4, 1);
+      httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
+      httpMock.expectNone({ method: 'POST', url: `${url}/reservations` });
+      expect(erreur).toBeInstanceOf(PaiementRefuseError);
+    });
+
+    it('ne paie rien et libère les sièges si le pack n’a plus assez de places', () => {
+      consommer.mockReturnValue(throwError(() => new Error('Pas assez de places dans le pack')));
+      service.reserver(7, commande(avecPack('C4'), place('C5'))).subscribe({ error: () => undefined });
+
+      httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
+      httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
+      httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
+
+      expect(payer).not.toHaveBeenCalled();
+      // Rien n'a été décompté : rien à rendre
+      expect(recrediter).not.toHaveBeenCalled();
+    });
+
+    it('rend ses places au pack quand on annule la réservation', () => {
+      service
+        .annuler({
+          id: 5,
+          userId: 3,
+          seanceId: 7,
+          sieges: ['C4', 'C5', 'C6'],
+          places: [avecPack('C4'), avecPack('C5'), place('C6')],
+          createdAt: '',
+        })
+        .subscribe();
+
+      httpMock.expectOne({ method: 'DELETE', url: `${url}/reservations/5` }).flush({});
+      httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush({ ...seance, siegesPris: ['C4', 'C5', 'C6'] });
+      httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
+
+      expect(recrediter).toHaveBeenCalledWith(4, 2);
+    });
   });
 });

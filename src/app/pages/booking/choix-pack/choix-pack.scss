@@ -1,0 +1,139 @@
+.choix-pack {
+  display: grid;
+  // Un fieldset refuse par défaut de rétrécir sous la largeur de son contenu
+  min-width: 0;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 16px;
+  border: 1.5px dashed rgba(245, 197, 66, 0.4);
+  border-radius: var(--cs-rayon);
+
+  legend {
+    padding: 0 6px;
+    color: var(--cs-or);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--cs-bordure);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+
+  &:hover {
+    border-color: var(--cs-or-fonce);
+  }
+
+  &.active {
+    border-color: var(--cs-or);
+    background: rgba(245, 197, 66, 0.1);
+  }
+
+  input {
+    accent-color: var(--cs-or);
+  }
+}
+
+.option__emoji {
+  font-size: 1.3rem;
+}
+
+.option__texte {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    font-size: 0.9rem;
+  }
+
+  small {
+    color: var(--cs-texte-doux);
+    font-size: 0.78rem;
+  }
+}
+
+.option--code {
+  cursor: default;
+}
+
+.option__retirer {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-texte-doux);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--cs-or);
+  }
+}
+
+.couverture {
+  margin: 2px 0;
+  color: var(--cs-or-clair);
+  font-size: 0.85rem;
+}
+
+.code {
+  display: flex;
+  gap: 8px;
+
+  input {
+    // width: 0 + flex: 1 : le champ prend la place qui reste, sans pousser le bouton dehors
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1.5px solid var(--cs-bordure);
+    border-radius: 999px;
+    background: var(--cs-noir);
+    color: var(--cs-texte);
+    font: 500 0.85rem var(--cs-police);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+
+    &::placeholder {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--cs-or);
+    }
+  }
+
+  .bouton-contour {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+.erreur-code {
+  margin: 0;
+  color: var(--cs-rouge);
+  font-size: 0.85rem;
+}
+
+.astuce {
+  margin: 0;
+  color: var(--cs-texte-doux);
+  font-size: 0.82rem;
+
+  a {
+    color: var(--cs-or);
+    text-decoration: underline;
+  }
+}
