@@ -46,5 +46,9 @@ export const routes: Routes = [
     title: 'Ciné Star · Inscription',
     loadComponent: () => import('./pages/register/register').then((m) => m.Register),
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: '**',
+    title: 'Ciné Star · Page introuvable',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
 ];
