@@ -1,9 +1,9 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Movie } from '../../../core/models/movie.model';
 import { Reservation } from '../../../core/models/reservation.model';
-import { seanceCommencee } from '../../../core/utils/seance';
+import { delaiAvantSeance, seanceCommencee, seanceImminente } from '../../../core/utils/seance';
 import { tmdbImage } from '../../../shared/tmdb-image';
 
 // Une réservation dans « Mes réservations », en forme de billet avec son talon
@@ -20,8 +20,19 @@ export class CarteReservation {
   voirBillet = output();
   annuler = output();
 
+  // Heure actuelle, rafraîchie toutes les 30 secondes pour faire avancer le compte à rebours
+  private maintenant = signal(new Date());
+
   // Séance commencée : le billet passe dans l'historique et ne peut plus être annulé
-  protected passee = computed(() => seanceCommencee(this.reservation().seance!));
+  protected passee = computed(() => seanceCommencee(this.reservation().seance!, this.maintenant()));
+  // « Dans 2 h 15 », « Demain à 20:30 »…
+  protected delai = computed(() => delaiAvantSeance(this.reservation().seance!, this.maintenant()));
+  protected imminente = computed(() => seanceImminente(this.reservation().seance!, this.maintenant()));
 
   protected image = tmdbImage;
+
+  constructor() {
+    const minuteur = setInterval(() => this.maintenant.set(new Date()), 30_000);
+    inject(DestroyRef).onDestroy(() => clearInterval(minuteur));
+  }
 }

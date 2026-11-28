@@ -16,7 +16,14 @@
     </a>
 
     <div class="billet__infos">
-      <p class="billet__surtitre">Billet · Ciné Star</p>
+      <div class="billet__entete">
+        <p class="billet__surtitre">Billet · Ciné Star</p>
+        @if (delai(); as texte) {
+          <span class="compte-a-rebours" [class.imminente]="imminente()">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span> {{ texte }}
+          </span>
+        }
+      </div>
       <a [routerLink]="['/film', seance.tmdbId]"><h2>{{ film()?.title ?? 'Chargement…' }}</h2></a>
       <p class="texte-doux">
         <span class="material-symbols-outlined">location_on</span>

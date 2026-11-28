@@ -265,3 +265,46 @@
   letter-spacing: 0.08em;
   rotate: -14deg;
 }
+
+.billet__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 4px;
+
+  .billet__surtitre {
+    margin: 0;
+  }
+}
+
+// Compte à rebours jusqu'à la séance
+.compte-a-rebours {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(245, 197, 66, 0.12);
+  border: 1px solid rgba(245, 197, 66, 0.4);
+  color: var(--cs-or-clair);
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  .material-symbols-outlined {
+    font-size: 15px;
+  }
+
+  // Moins d'une heure : la pastille passe en or plein et pulse
+  &.imminente {
+    background: var(--cs-degrade-or);
+    color: var(--cs-noir);
+    animation: pulser 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes pulser {
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.15), var(--cs-lueur);
+  }
+}
