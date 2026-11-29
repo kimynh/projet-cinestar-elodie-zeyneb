@@ -2,6 +2,42 @@
 
 Application de réservation de places de cinéma (Angular + TMDB + json-server).
 
+Projet M1 MIAGE · Architecture logicielle · Élodie et Zeyneb · rendu le 1er décembre 2026.
+
+## Fonctionnalités
+
+| Domaine | Ce que l'on peut faire |
+|---|---|
+| Films | Films à l'affiche (TMDB), film à la une qui défile, filtres par genre, recherche en direct, fiche film (résumé, casting, avis TMDB, bande-annonce YouTube) |
+| Séances | Séances à venir sur la fiche film, filtrées par jour ; les séances commencées sont masquées et non réservables |
+| Compte | Inscription, connexion (jeton JWT), pages protégées par un guard |
+| Réservation | Plan de salle interactif, un tarif par siège, paiement par carte simulé, confirmation avec billet doré |
+| Mes réservations | Séances à venir avec compte à rebours, billet électronique avec code-barres, annulation (sièges et pack recrédités), historique par mois avec bilan |
+| Packs | 5 packs de places (Noël, Étudiant, Duo, Famille, Cinéphile), achat pour soi ou à offrir, code cadeau, paiement d'une réservation avec un pack |
+| Perso | Favoris (cœur sur chaque affiche) et carnet : À voir, Adoré, Sympa, À ne pas conseiller |
+
+## Technologies
+
+- **Angular 22** : composants standalone, signals, nouveau control flow (`@if`, `@for`), lazy loading, guard et intercepteurs fonctionnels
+- **Angular Material** pour les champs de formulaire
+- **TMDB** pour les films (lecture seule)
+- **json-server + json-server-auth** comme fausse API REST (`db.json`), avec inscription et connexion JWT
+- **Vitest** pour les tests unitaires : `npm test` (102 tests)
+
+## Organisation du code
+
+```
+src/app/
+├── core/
+│   ├── guards/         authGuard : pages réservées aux comptes connectés
+│   ├── interceptors/   jeton TMDB + langue, jeton JWT vers json-server
+│   ├── models/         types (Movie, Seance, Reservation, Pack…), tarifs et catalogue des packs
+│   ├── services/       un service par ressource (tmdb, seance, reservation, pack, favori, carnet, auth, paiement)
+│   └── utils/          fonctions pures testées (séance commencée, carte bancaire)
+├── pages/              une page par route, chargée à la demande
+└── shared/components/  briques réutilisées (carte de film, plan de salle, billet, paiement…)
+```
+
 ## Lancer le projet
 
 ```bash
