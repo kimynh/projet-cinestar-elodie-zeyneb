@@ -39,10 +39,12 @@
   }
 
   @if (pack(); as p) {
+    @let utilisees = couvertes(p);
+    @let aPayer = nombrePlaces() - utilisees;
     <p class="couverture">
-      ✨ Le pack couvre {{ couvertes(p) }} place{{ couvertes(p) > 1 ? 's' : '' }} sur {{ nombrePlaces() }}
-      @if (couvertes(p) < nombrePlaces()) {
-        : le reste se paie par carte.
+      <span>Pack : <strong>{{ utilisees }} / {{ p.placesRestantes }}</strong> place{{ utilisees > 1 ? 's' : '' }} utilisée{{ utilisees > 1 ? 's' : '' }}</span>
+      @if (aPayer > 0) {
+        <span class="couverture__reste">+ {{ aPayer }} place{{ aPayer > 1 ? 's' : '' }} payée{{ aPayer > 1 ? 's' : '' }} par carte</span>
       }
     </p>
   }

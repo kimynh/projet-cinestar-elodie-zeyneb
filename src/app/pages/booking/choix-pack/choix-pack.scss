@@ -81,9 +81,20 @@
 }
 
 .couverture {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
   margin: 2px 0;
-  color: var(--cs-or-clair);
   font-size: 0.85rem;
+
+  strong {
+    color: var(--cs-or);
+  }
+}
+
+.couverture__reste {
+  color: var(--cs-texte-doux);
 }
 
 .code {
@@ -97,7 +108,7 @@
     min-width: 0;
     padding: 9px 12px;
     border: 1.5px solid var(--cs-bordure);
-    border-radius: 999px;
+    border-radius: var(--cs-arrondi);
     background: var(--cs-noir);
     color: var(--cs-texte);
     font: 500 0.85rem var(--cs-police);
