@@ -10,11 +10,12 @@ Projet M1 MIAGE · Architecture logicielle · Élodie et Zeyneb · rendu le 1er 
 |---|---|
 | Films | Films à l'affiche (TMDB), film à la une qui défile, filtres par genre, recherche en direct, fiche film (résumé, casting, avis TMDB, bande-annonce YouTube) |
 | Séances | Séances à venir sur la fiche film, filtrées par jour ; les séances commencées sont masquées et non réservables |
-| Compte | Inscription, connexion (jeton JWT), pages protégées par un guard |
-| Réservation | Plan de salle interactif, un tarif par siège, paiement par carte simulé, confirmation avec billet doré |
+| Compte | Inscription, connexion (jeton JWT), pages protégées par un guard ; après connexion ou inscription, retour sur la page demandée (par exemple la séance choisie) |
+| Réservation | Plan de salle interactif (10 places au maximum), un tarif par siège, total recalculé, alerte si un siège vient d'être pris, paiement par carte simulé, confirmation avec billet doré |
 | Mes réservations | Séances à venir avec compte à rebours, billet électronique avec code-barres, annulation (sièges et pack recrédités), historique par mois avec bilan |
 | Packs | 5 packs de places (Noël, Étudiant, Duo, Famille, Cinéphile), achat pour soi ou à offrir, code cadeau, paiement d'une réservation avec un pack |
 | Perso | Favoris (cœur sur chaque affiche) et carnet : À voir, Adoré, Sympa, À ne pas conseiller |
+| Divers | Page 404 « Cette bobine s'est perdue », navigation adaptée au mobile, animations (fronton à ampoules, bandeau défilant, billet déchiré à l'annulation) |
 
 ## Technologies
 
@@ -23,6 +24,7 @@ Projet M1 MIAGE · Architecture logicielle · Élodie et Zeyneb · rendu le 1er 
 - **TMDB** pour les films (lecture seule)
 - **json-server + json-server-auth** comme fausse API REST (`db.json`), avec inscription et connexion JWT
 - **Vitest** pour les tests unitaires : `npm test` (102 tests)
+- **Prettier** pour la mise en forme du code (`.prettierrc`)
 
 ## Organisation du code
 
@@ -33,9 +35,12 @@ src/app/
 │   ├── interceptors/   jeton TMDB + langue, jeton JWT vers json-server
 │   ├── models/         types (Movie, Seance, Reservation, Pack…), tarifs et catalogue des packs
 │   ├── services/       un service par ressource (tmdb, seance, reservation, pack, favori, carnet, auth, paiement)
-│   └── utils/          fonctions pures testées (séance commencée, carte bancaire)
+│   └── utils/          fonctions pures testées (séance commencée, compte à rebours, carte bancaire)
 ├── pages/              une page par route, chargée à la demande
-└── shared/components/  briques réutilisées (carte de film, plan de salle, billet, paiement…)
+└── shared/components/  briques réutilisées (carte de film, plan de salle, billet, paiement, carnet…)
+
+scripts/generer-seances.mjs   génère les séances de db.json à partir des films TMDB
+routes.json                   droits d'accès de chaque collection (json-server-auth)
 ```
 
 ## Lancer le projet
@@ -58,6 +63,8 @@ Le token TMDB (lecture seule) est déjà renseigné dans `src/environments/envir
 ## Séances
 
 `db.json` contient des séances du 1er au 14 décembre 2026, sans aucun compte ni réservation : créez un compte depuis l'application (« Inscription »).
+
+Les comptes, réservations, favoris et packs créés en utilisant l'application sont enregistrés dans `db.json`. Pour ne pas les envoyer sur le dépôt, remettre le fichier d'origine avant de commiter : `git restore db.json`.
 
 Pour regénérer des séances à partir des films à l'affiche sur TMDB (arrêter `npm start` avant) :
 
@@ -83,12 +90,13 @@ Cartes de test :
 | `4000 0000 0000 0002` | Paiement refusé |
 
 Pour la date d'expiration, mettre une date future (ex. `12/40`) ; pour le cryptogramme, 3 chiffres au choix.
+
 ## Packs de places
 
 Le catalogue (Noël, Étudiant, Duo Amoureux, Famille, Cinéphile) est défini dans `src/app/core/models/pack.model.ts`. Un pack est valable un an.
 
 - **Achat** depuis la page « Packs », par carte : « Pour moi » ou « À offrir ». Chaque pack reçoit un code (`CS-XXXX-XXXX`).
-- **Offrir** : la personne qui reçoit le code l'active dans « Mes packs », ou le saisit directement au paiement d'une réservation.
+- **Offrir** : la personne qui reçoit le code l'active sur la page « Packs » (« On vous a offert un pack ? »), ou le saisit directement en réservant, sous le plan de salle.
 - **Utilisation** : au paiement, une place de pack couvre un siège, quel que soit son tarif. S'il reste moins de places que de sièges, le pack couvre les plus chers et le reste se paie par carte. Si le pack couvre tout, aucune carte n'est demandée.
 - **Cohérence** : les places sont décomptées au moment de la réservation, et rendues au pack si la réservation échoue ou si le billet est annulé.
 
