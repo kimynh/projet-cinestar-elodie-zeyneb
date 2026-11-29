@@ -1,16 +1,29 @@
-// Grande image du film en pleine largeur, façon une de magazine
+// Le bandeau de l'accueil garde son design d'origine (or en dégradé, lueurs, fronton à ampoules) :
+// on redonne ici les anciennes valeurs des variables, pour le bandeau seulement.
 .hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: min(78vh, 720px);
-  padding-block: 120px 36px;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--cs-noir-2);
+  --cs-degrade-or: linear-gradient(120deg, #fff1b8 0%, #f5c542 35%, #e0a526 65%, #ffd76a 100%);
+  --cs-lueur: 0 0 24px rgba(245, 197, 66, 0.45);
+  --cs-or: #f5c542;
+  --cs-or-clair: #ffe7a0;
+  --cs-or-fonce: #b8860b;
+  --cs-ambre: #ff9f1c;
 }
 
+.hero {
+  position: relative;
+  padding-block: 40px 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(245, 197, 66, 0.22), transparent 60%),
+    linear-gradient(180deg, #17120a, transparent);
+
+  @media (min-width: 768px) {
+    padding-block: 72px 36px;
+  }
+}
+
+// Image du film en fond, assombrie pour que le texte reste lisible
 .hero__fond {
   position: absolute;
   inset: 0;
@@ -18,61 +31,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
-  animation: fondu 0.8s ease both;
+  object-position: center 20%;
+  opacity: 0.55;
+  animation: fondu 1s ease both, zoom-lent 18s ease-out both;
 }
 
-// Noir uni à gauche et en bas pour lire le texte ; l'image reste nette à droite
 .hero__voile {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(11, 11, 12, 0.92) 0%, rgba(11, 11, 12, 0.7) 40%, rgba(11, 11, 12, 0.1) 75%),
-    linear-gradient(0deg, var(--cs-noir) 0%, rgba(11, 11, 12, 0) 45%);
-}
-
-// Fronton de cinéma : cadre sombre bordé d'ampoules qui clignotent en alternance
-.fronton {
-  position: relative;
-  width: fit-content;
-  max-width: min(100%, 860px) !important;
-  padding: 26px clamp(22px, 4vw, 40px) 28px;
-  border: 1px solid var(--cs-or-fonce);
-  border-radius: 10px;
-  background: rgba(11, 11, 12, 0.72);
-  backdrop-filter: blur(3px);
-
-  // Deux rangées d'ampoules superposées, décalées d'une demi-ampoule :
-  // quand l'une s'allume, l'autre s'éteint, comme une vraie enseigne
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 7px;
-    border: 5px dotted #ffe3a3;
-    border-radius: 6px;
-    pointer-events: none;
-    filter: drop-shadow(0 0 3px #ffd36b) drop-shadow(0 0 8px rgba(255, 196, 80, 0.55));
-    animation: ampoules 1.2s steps(1) infinite;
-  }
-
-  &::after {
-    inset: 9px;
-    border-color: #f7c45c;
-    filter: drop-shadow(0 0 2px #ffcc66);
-    animation-delay: -0.6s;
-  }
-
-  .surtitre {
-    margin-bottom: 12px;
-  }
-}
-
-@keyframes ampoules {
-  50% {
-    opacity: 0.25;
-  }
+    radial-gradient(ellipse at 30% 40%, rgba(245, 197, 66, 0.16), transparent 55%),
+    linear-gradient(90deg, rgba(9, 8, 10, 0.92) 0%, rgba(9, 8, 10, 0.55) 55%, rgba(9, 8, 10, 0.8) 100%),
+    linear-gradient(180deg, rgba(9, 8, 10, 0.2) 0%, var(--cs-noir) 100%);
 }
 
 @keyframes fondu {
@@ -81,94 +52,259 @@
   }
 }
 
-.hero__contenu {
-  position: relative;
-  z-index: 1;
-  animation: monter 0.6s ease both;
-
-  > * {
-    max-width: 640px;
+@keyframes zoom-lent {
+  from {
+    transform: scale(1.08);
   }
 }
 
-@keyframes monter {
+// Faisceaux de lumière qui se balancent
+.projecteur {
+  position: absolute;
+  top: -10%;
+  width: 34%;
+  height: 130%;
+  background: linear-gradient(180deg, rgba(255, 231, 160, 0.22), transparent 75%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  filter: blur(10px);
+  transform-origin: 50% 0;
+  pointer-events: none;
+  animation: balayer 9s ease-in-out infinite alternate;
+
+  &--gauche {
+    left: 2%;
+    transform: rotate(-18deg);
+  }
+
+  &--droite {
+    right: 2%;
+    transform: rotate(18deg);
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes balayer {
+  from {
+    rotate: -10deg;
+  }
+  to {
+    rotate: 10deg;
+  }
+}
+
+.hero__contenu {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  text-align: center;
+
+  @media (min-width: 900px) {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 56px;
+    text-align: left;
+  }
+}
+
+// Affiche légèrement penchée dans un cadre doré
+.hero__affiche {
+  position: relative;
+  width: min(170px, 45vw);
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  rotate: -3deg;
+  box-shadow:
+    0 0 0 2px var(--cs-or),
+    0 0 0 7px rgba(245, 197, 66, 0.15),
+    0 30px 70px rgba(0, 0, 0, 0.7),
+    0 0 90px rgba(245, 197, 66, 0.25);
+  animation: entree-affiche 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transition: rotate 0.4s, scale 0.4s;
+
+  &:hover {
+    rotate: 0deg;
+    scale: 1.03;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    width: 280px;
+  }
+}
+
+.hero__note {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 8, 10, 0.85);
+  color: var(--cs-or);
+  font-weight: 700;
+  font-size: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes entree-affiche {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+    rotate: -12deg;
+  }
+}
+
+.hero__texte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  animation: entree-texte 0.7s 0.1s ease both;
+
+  @media (min-width: 900px) {
+    align-items: flex-start;
+  }
+}
+
+@keyframes entree-texte {
   from {
     opacity: 0;
     translate: 0 16px;
   }
 }
 
-.hero__titre {
-  font-size: clamp(2.4rem, 6vw, 4.6rem);
-  line-height: 1;
-  max-width: 820px;
+.badge {
+  margin-bottom: 24px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(245, 197, 66, 0.12);
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  color: var(--cs-or-clair);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.fronton {
+  position: relative;
+  max-width: 100%;
+  padding: 28px clamp(20px, 5vw, 56px) 32px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #1f180b, #120e07);
+  box-shadow:
+    0 0 0 2px var(--cs-or-fonce),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(245, 197, 66, 0.15);
+
+  // Rangée d'ampoules qui clignotent tout autour
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 18px;
+    border: 6px dotted var(--cs-or-clair);
+    filter: drop-shadow(0 0 4px var(--cs-or)) drop-shadow(0 0 10px rgba(245, 197, 66, 0.6));
+    animation: ampoules 1.4s steps(2, jump-none) infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes ampoules {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+.fronton__surtitre {
+  margin: 0 0 10px;
+  color: var(--cs-or);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.fronton__titre {
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  font-style: italic;
+  background: var(--cs-degrade-or);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(245, 197, 66, 0.35));
 }
 
 .hero__infos {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  margin: 18px 0 0;
-  color: var(--cs-texte-doux);
-  font-size: 0.92rem;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
 
-  // Un point médian entre chaque info
-  > span + span::before {
-    content: '·';
-    margin: 0 10px;
-    color: var(--cs-or-fonce);
+  @media (min-width: 900px) {
+    justify-content: flex-start;
   }
-}
 
-.hero__note {
-  color: var(--cs-or);
-  font-weight: 700;
+  .pastille {
+    cursor: default;
+  }
 }
 
 .hero__resume {
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin: 16px 0 28px;
-  color: #d8d3ca;
-  font-size: 1.02rem;
+  max-width: 60ch;
+  margin: 20px 0 28px;
+  color: #e4dccd;
+  font-size: 1.05rem;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
-// Les 5 films à la une, numérotés, en bas à droite
+// Petites affiches pour choisir le film mis en avant
 .vignettes {
   position: relative;
-  z-index: 1;
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
   margin-top: 40px;
 
-  @media (max-width: 700px) {
-    justify-content: flex-start;
+  @media (min-width: 900px) {
+    justify-content: flex-end;
   }
 }
 
 .vignette {
   position: relative;
-  width: 54px;
+  width: 52px;
   aspect-ratio: 2 / 3;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 3px;
+  border: 0;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--cs-noir-3);
   cursor: pointer;
-  opacity: 0.45;
-  transition:
-    opacity 0.2s,
-    border-color 0.2s;
+  opacity: 0.5;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: opacity 0.2s, outline-color 0.2s, translate 0.2s;
 
   img {
     width: 100%;
@@ -178,27 +314,19 @@
 
   &:hover,
   &:focus-visible {
-    opacity: 0.85;
+    opacity: 0.9;
+    translate: 0 -3px;
   }
 
   &.active {
     opacity: 1;
-    border-color: var(--cs-or);
+    outline-color: var(--cs-or);
+    box-shadow: var(--cs-lueur);
   }
 
   @media (min-width: 768px) {
-    width: 62px;
+    width: 64px;
   }
-}
-
-.vignette__numero {
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  z-index: 1;
-  color: #fff;
-  font: 700 0.65rem var(--cs-police);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 // Se remplit en 8 s, puis le film suivant s'affiche
@@ -206,9 +334,9 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  height: 3px;
+  height: 4px;
   width: 100%;
-  background: var(--cs-or);
+  background: var(--cs-degrade-or);
   transform-origin: left;
   animation: progression 8s linear both;
 
