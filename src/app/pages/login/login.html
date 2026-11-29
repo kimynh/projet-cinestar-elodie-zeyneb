@@ -26,6 +26,6 @@
 
     <button type="submit" class="bouton-or" [disabled]="form.invalid || enCours()">Se connecter</button>
 
-    <p class="carte-auth__bas">Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
+    <p class="carte-auth__bas">Pas encore de compte ? <a routerLink="/inscription" [queryParams]="{ retour: retour() }">Créer un compte</a></p>
   </form>
 </div>

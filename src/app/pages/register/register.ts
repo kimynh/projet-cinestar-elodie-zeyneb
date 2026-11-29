@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,6 +21,9 @@ export class Register {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
+
+  // ?retour=/reserver/2 transmis par la page de connexion
+  retour = input<string>();
 
   protected erreur = signal('');
   protected enCours = signal(false);
@@ -55,9 +58,9 @@ export class Register {
 
     this.auth.register(email, password).subscribe({
       next: () => {
-        // Les popcorns sautent 3 secondes, puis on va à l'accueil
+        // Les popcorns sautent 3 secondes, puis on revient là où on était (ou à l'accueil)
         this.reussi.set(true);
-        setTimeout(() => this.router.navigateByUrl('/'), 3000);
+        setTimeout(() => this.router.navigateByUrl(this.retour() || '/'), 3000);
       },
       error: (err) => {
         this.enCours.set(false);
