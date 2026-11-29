@@ -1,30 +1,50 @@
-<div class="container page">
-  <header class="entete">
-    <p class="entete__surtitre">✦ Cartes & packs ✦</p>
-    <h1>Le cinéma en plusieurs fois</h1>
-    <p class="texte-doux">
-      Des places à prix doux, valables un an sur toutes les séances. Gardez-les pour vous, ou offrez-les : un code suffit.
+<!-- Bannière de saison : le Pack Noël mis en avant -->
+<section class="banniere">
+  <img class="banniere__photo" src="images/packs/banniere-noel.jpg" alt="" />
+  <div class="container banniere__contenu">
+    <p class="surtitre">Cartes cadeaux · Noël</p>
+    <h1>Offrez du cinéma pour Noël</h1>
+    <p class="banniere__texte">
+      Six places valables un an, sur toutes les séances. On l’achète en deux minutes, on l’offre avec un simple code.
     </p>
+    <div class="banniere__actions">
+      <button type="button" class="bouton-or" (click)="acheter(catalogue[0], true)">Offrir le Pack Noël · {{ catalogue[0].prix | currency: 'EUR' }}</button>
+      <a href="#catalogue" class="bouton-contour">Voir tous les packs</a>
+    </div>
+  </div>
+</section>
+
+<div class="container page">
+  <header class="entete" id="catalogue">
+    <p class="surtitre">Packs & cartes</p>
+    <h2>Le cinéma à prix doux, toute l’année</h2>
+    <p class="texte-doux">Des places valables un an sur toutes les séances. Gardez-les pour vous, ou offrez-les : un code suffit.</p>
   </header>
 
   <div class="catalogue">
     @for (p of catalogue; track p.id) {
       <article class="pack" [attr.data-theme]="p.theme">
-        <span class="pack__emoji" aria-hidden="true">{{ p.emoji }}</span>
-        <p class="pack__places">{{ p.places }} places</p>
-        <h2>{{ p.nom }}</h2>
-        <p class="pack__accroche">{{ p.accroche }}</p>
+        <div class="pack__photo">
+          <img [src]="p.photo" [alt]="p.descriptionPhoto" loading="lazy" />
+          <span class="pack__places">{{ p.places }} places</span>
+        </div>
+        <div class="pack__corps">
+          <h3>{{ p.nom }}</h3>
+          <p class="pack__accroche">{{ p.accroche }}</p>
 
-        <p class="pack__prix">{{ p.prix | currency: 'EUR' }}</p>
-        <p class="pack__detail">soit {{ prixParPlace(p) | currency: 'EUR' }} la place</p>
-        <span class="pack__economie">− {{ economie(p) | currency: 'EUR' }} vs plein tarif</span>
-        @if (p.condition) {
-          <small class="pack__condition">{{ p.condition }}</small>
-        }
+          <div class="pack__prix">
+            <strong>{{ p.prix | currency: 'EUR' }}</strong>
+            <span>soit {{ prixParPlace(p) | currency: 'EUR' }} la place</span>
+          </div>
+          <p class="pack__economie">Vous économisez {{ economie(p) | currency: 'EUR' }}</p>
+          @if (p.condition) {
+            <p class="pack__condition">{{ p.condition }}</p>
+          }
 
-        <div class="pack__actions">
-          <button type="button" class="bouton-or" (click)="acheter(p, false)">Pour moi</button>
-          <button type="button" class="bouton-contour" (click)="acheter(p, true)">🎁 À offrir</button>
+          <div class="pack__actions">
+            <button type="button" class="bouton-or" (click)="acheter(p, false)">Acheter</button>
+            <button type="button" class="bouton-contour" (click)="acheter(p, true)">Offrir</button>
+          </div>
         </div>
       </article>
     }
@@ -35,7 +55,7 @@
 
     @if (connecte()) {
       <form class="activation" (submit)="$event.preventDefault(); activer(code)">
-        <label for="code-cadeau">🎁 On vous a offert un pack ? Ajoutez-le à votre compte :</label>
+        <label for="code-cadeau">On vous a offert un pack ? Ajoutez-le à votre compte :</label>
         <div class="activation__champ">
           <input
             #code
@@ -90,7 +110,7 @@
 <dialog #fenetre class="achete" aria-labelledby="titre-achete" (close)="nouveauPack.set(null)">
   @if (nouveauPack(); as p) {
     <div class="achete__contenu">
-      <p class="achete__emoji" aria-hidden="true">{{ infosNouveauPack()?.emoji }}</p>
+      <p class="surtitre">{{ p.aOffrir ? 'Carte cadeau prête' : 'Achat confirmé' }}</p>
       <h2 id="titre-achete">{{ p.aOffrir ? 'Un beau cadeau !' : 'Bonnes séances !' }}</h2>
       <app-carte-cadeau class="achete__carte" [pack]="p" />
       <p class="texte-doux">

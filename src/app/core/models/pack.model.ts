@@ -17,6 +17,9 @@ export interface Pack {
   theme: 'rouge' | 'bleu' | 'rose' | 'vert' | 'or';
   // Condition affichée en petit (justificatif…)
   condition?: string;
+  // Photo d'illustration (dossier public/images/packs) et sa description pour les lecteurs d'écran
+  photo: string;
+  descriptionPhoto: string;
 }
 
 // Le catalogue de Ciné Star. C'est le seul endroit à modifier pour changer un pack.
@@ -29,6 +32,8 @@ export const PACKS: readonly Pack[] = [
     places: 6,
     prix: 54,
     theme: 'rouge',
+    photo: 'images/packs/noel.jpg',
+    descriptionPhoto: 'Un couple ouvre ses cadeaux au pied du sapin',
   },
   {
     id: 'etudiant',
@@ -39,6 +44,8 @@ export const PACKS: readonly Pack[] = [
     prix: 37.5,
     theme: 'bleu',
     condition: 'Carte étudiante demandée à l’entrée',
+    photo: 'images/packs/etudiant.jpg',
+    descriptionPhoto: 'Trois amis partagent du pop-corn dans une salle de cinéma',
   },
   {
     id: 'duo',
@@ -48,6 +55,8 @@ export const PACKS: readonly Pack[] = [
     places: 2,
     prix: 19,
     theme: 'rose',
+    photo: 'images/packs/duo.jpg',
+    descriptionPhoto: 'Un couple regarde un film avec un pot de pop-corn',
   },
   {
     id: 'famille',
@@ -57,6 +66,8 @@ export const PACKS: readonly Pack[] = [
     places: 4,
     prix: 32,
     theme: 'vert',
+    photo: 'images/packs/famille.jpg',
+    descriptionPhoto: 'Un père et ses deux fils installés sur le canapé',
   },
   {
     id: 'cinephile',
@@ -66,6 +77,8 @@ export const PACKS: readonly Pack[] = [
     places: 10,
     prix: 79,
     theme: 'or',
+    photo: 'images/packs/cinephile.jpg',
+    descriptionPhoto: 'Le rideau rouge et les fauteuils d’une salle de cinéma',
   },
 ];
 

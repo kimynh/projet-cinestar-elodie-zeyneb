@@ -1,22 +1,22 @@
 :host {
-  --fond: linear-gradient(135deg, #3a2c0c, #151109 70%);
+  --fond: #2b2414;
   display: block;
 }
 
 :host([data-theme='rouge']) {
-  --fond: linear-gradient(135deg, #a3202d, #4a0b12 75%);
+  --fond: #7a1a24;
 }
 
 :host([data-theme='bleu']) {
-  --fond: linear-gradient(135deg, #2350a8, #0b1f4a 75%);
+  --fond: #1b3a78;
 }
 
 :host([data-theme='rose']) {
-  --fond: linear-gradient(135deg, #b83a72, #4d1030 75%);
+  --fond: #7d2650;
 }
 
 :host([data-theme='vert']) {
-  --fond: linear-gradient(135deg, #1f7a4d, #0a3320 75%);
+  --fond: #165c3a;
 }
 
 // Carte au format carte bancaire, avec un reflet doré
@@ -28,11 +28,8 @@
   overflow: hidden;
   border-radius: 18px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(255, 231, 160, 0.25), transparent 45%),
     var(--fond);
-  box-shadow:
-    0 0 0 1.5px rgba(245, 197, 66, 0.55),
-    0 18px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(232, 182, 76, 0.45);
   color: #fff;
 
   &.inactive {
@@ -48,7 +45,6 @@
   h3 {
     margin: 0;
     font-size: 1.2rem;
-    font-style: italic;
   }
 }
 
@@ -68,7 +64,7 @@
 .badge {
   margin-left: auto;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: var(--cs-degrade-or);
   color: var(--cs-noir);
   font-size: 0.75rem;

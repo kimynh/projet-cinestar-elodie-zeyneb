@@ -61,3 +61,13 @@ Le catalogue (Noël, Étudiant, Duo Amoureux, Famille, Cinéphile) est défini d
 ## Mon carnet
 
 Sur chaque fiche film, l'utilisateur peut ranger le film dans son carnet : 🍿 À voir, 😍 Adoré, 🙂 Sympa ou 👎 À ne pas conseiller. La page « Carnet » les regroupe par catégorie, et un badge apparaît sur l'affiche des films classés.
+
+## Crédits photos
+
+Les photos des packs (`public/images/packs/`) sont libres de droits :
+
+- Pack Noël et bannière : [Unsplash](https://unsplash.com/photos/a-man-and-a-woman-opening-presents-u-f95EnI99I) (licence Unsplash)
+- Carte Cinéphile : [Unsplash](https://unsplash.com/photos/an-empty-theater-with-red-curtains-and-seats-25OeoEKoNP8) (licence Unsplash)
+- Pack Étudiant : [Pexels](https://www.pexels.com/photo/8263318/) (licence Pexels)
+- Duo Amoureux : [Pexels](https://www.pexels.com/photo/a-woman-sitting-next-to-a-man-holding-a-popcorn-box-7991388/) (licence Pexels)
+- Pack Famille : [Pexels](https://www.pexels.com/photo/a-father-and-his-children-watching-tv-on-a-sofa-5813753/) (licence Pexels)
