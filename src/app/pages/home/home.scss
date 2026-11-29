@@ -32,6 +32,68 @@
     linear-gradient(0deg, var(--cs-noir) 0%, rgba(11, 11, 12, 0) 45%);
 }
 
+// Faisceaux de lumière chaude, en cône depuis le haut, qui se balancent lentement.
+// « screen » éclaircit l'image dessous au lieu de la recouvrir : on voit le film à travers.
+.projecteur {
+  position: absolute;
+  top: -15%;
+  z-index: 0;
+  width: 34%;
+  height: 135%;
+  background: linear-gradient(180deg, rgba(255, 232, 180, 0.3) 0%, rgba(255, 232, 180, 0.08) 45%, transparent 75%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  pointer-events: none;
+  animation: balayer 11s ease-in-out infinite alternate;
+
+  &--gauche {
+    left: 4%;
+    rotate: -16deg;
+  }
+
+  &--droite {
+    right: 4%;
+    rotate: 16deg;
+    animation-delay: -5.5s;
+  }
+}
+
+@keyframes balayer {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+// Légère variation de lumière, comme le scintillement d'un projecteur
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 232, 180, 0.12), transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: scintiller 3.5s steps(6) infinite;
+}
+
+@keyframes scintiller {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.75;
+  }
+  60% {
+    opacity: 0.95;
+  }
+}
+
 @keyframes fondu {
   from {
     opacity: 0;
@@ -40,6 +102,7 @@
 
 .hero__contenu {
   position: relative;
+  z-index: 1;
   animation: monter 0.6s ease both;
 
   > * {
@@ -100,6 +163,7 @@
 // Les 5 films à la une, numérotés, en bas à droite
 .vignettes {
   position: relative;
+  z-index: 1;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
