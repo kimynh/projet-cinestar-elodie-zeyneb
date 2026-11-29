@@ -44,7 +44,10 @@ export class Navbar {
         if (q.length >= 2) {
           // replaceUrl : chaque lettre tapée ne crée pas une entrée dans l'historique
           const dejaSurRecherche = this.router.url.startsWith('/recherche');
-          this.router.navigate(['/recherche'], { queryParams: { q }, replaceUrl: dejaSurRecherche });
+          this.router.navigate(['/recherche'], {
+            queryParams: { q },
+            replaceUrl: dejaSurRecherche,
+          });
         }
       });
   }

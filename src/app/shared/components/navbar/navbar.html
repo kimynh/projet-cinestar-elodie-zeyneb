@@ -7,7 +7,14 @@
 
     <form class="recherche" role="search" (submit)="$event.preventDefault(); rechercher(q.value)">
       <span class="material-symbols-outlined">search</span>
-      <input #q type="search" [value]="texteUrl()" (input)="taper(q.value)" placeholder="Rechercher un film…" aria-label="Rechercher un film" />
+      <input
+        #q
+        type="search"
+        [value]="texteUrl()"
+        (input)="taper(q.value)"
+        placeholder="Rechercher un film…"
+        aria-label="Rechercher un film"
+      />
     </form>
 
     <button
@@ -21,7 +28,9 @@
     </button>
 
     <nav class="liens" [class.ouvert]="menuOuvert()" (click)="menuOuvert.set(false)">
-      <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">À l'affiche</a>
+      <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }"
+        >À l'affiche</a
+      >
       <a routerLink="/packs" routerLinkActive="actif">Packs</a>
       <a routerLink="/mes-reservations" routerLinkActive="actif">Réservations</a>
       <a routerLink="/mon-carnet" routerLinkActive="actif">Carnet</a>

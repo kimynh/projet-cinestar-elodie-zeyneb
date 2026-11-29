@@ -29,8 +29,13 @@
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(90deg, rgba(9, 8, 10, 0.75), transparent 30%, transparent 70%, rgba(9, 8, 10, 0.75));
+    background: linear-gradient(
+      90deg,
+      rgba(9, 8, 10, 0.75),
+      transparent 30%,
+      transparent 70%,
+      rgba(9, 8, 10, 0.75)
+    );
   }
 }
 

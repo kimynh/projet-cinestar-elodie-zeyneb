@@ -60,7 +60,10 @@ describe('MyBookings', () => {
         { provide: LOCALE_ID, useValue: 'fr' },
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: ReservationService, useValue: { getMesReservations: () => of(reservations), annuler } },
+        {
+          provide: ReservationService,
+          useValue: { getMesReservations: () => of(reservations), annuler },
+        },
       ],
     }).compileComponents();
 
@@ -71,7 +74,9 @@ describe('MyBookings', () => {
 
   it('affiche l’affiche du film de chaque réservation', async () => {
     await creer([reservation]);
-    httpMock.expectOne((r) => r.url.endsWith('/movie/99')).flush({ id: 99, title: 'Dune', poster_path: '/dune.jpg' });
+    httpMock
+      .expectOne((r) => r.url.endsWith('/movie/99'))
+      .flush({ id: 99, title: 'Dune', poster_path: '/dune.jpg' });
     await fixture.whenStable();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('.billet__film img');
@@ -81,7 +86,9 @@ describe('MyBookings', () => {
 
   it('affiche le billet électronique avec son numéro', async () => {
     await creer([reservation]);
-    httpMock.expectOne((r) => r.url.endsWith('/movie/99')).flush({ id: 99, title: 'Dune', poster_path: null });
+    httpMock
+      .expectOne((r) => r.url.endsWith('/movie/99'))
+      .flush({ id: 99, title: 'Dune', poster_path: null });
     await fixture.whenStable();
 
     const dialog: HTMLDialogElement = fixture.nativeElement.querySelector('dialog');
@@ -93,25 +100,36 @@ describe('MyBookings', () => {
   });
 
   it('indique qu’une réservation est payée en ligne', async () => {
-    const payee = { ...reservation, paiement: { montant: 23, carte: { marque: 'Visa', derniersChiffres: '4242' } } };
+    const payee = {
+      ...reservation,
+      paiement: { montant: 23, carte: { marque: 'Visa', derniersChiffres: '4242' } },
+    };
     await creer([payee]);
-    httpMock.expectOne((r) => r.url.endsWith('/movie/99')).flush({ id: 99, title: 'Dune', poster_path: null });
+    httpMock
+      .expectOne((r) => r.url.endsWith('/movie/99'))
+      .flush({ id: 99, title: 'Dune', poster_path: null });
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.statut-paiement').textContent).toContain('Payé en ligne');
+    expect(fixture.nativeElement.querySelector('.statut-paiement').textContent).toContain(
+      'Payé en ligne',
+    );
   });
 
   it('invite à réserver quand il n’y a aucune réservation', async () => {
     await creer([]);
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.etat-vide').textContent).toContain('Aucune réservation');
+    expect(fixture.nativeElement.querySelector('.etat-vide').textContent).toContain(
+      'Aucune réservation',
+    );
   });
 
   it('annule un billet après confirmation et le retire de la liste', async () => {
     vi.useFakeTimers();
     await creer([reservation]);
-    httpMock.expectOne((r) => r.url.endsWith('/movie/99')).flush({ id: 99, title: 'Dune', poster_path: null });
+    httpMock
+      .expectOne((r) => r.url.endsWith('/movie/99'))
+      .flush({ id: 99, title: 'Dune', poster_path: null });
     fixture.detectChanges();
 
     const page: HTMLElement = fixture.nativeElement;
@@ -142,13 +160,19 @@ describe('MyBookings', () => {
   }
 
   function cliquerOnglet(texte: string) {
-    const onglets: HTMLButtonElement[] = Array.from(fixture.nativeElement.querySelectorAll('[role="tab"]'));
+    const onglets: HTMLButtonElement[] = Array.from(
+      fixture.nativeElement.querySelectorAll('[role="tab"]'),
+    );
     onglets.find((o) => o.textContent!.includes(texte))!.click();
     fixture.detectChanges();
   }
 
   it('sépare les séances à venir de l’historique', async () => {
-    await creer([passee(1, '2020-10-05', ['A1']), passee(2, '2020-11-20', ['B1', 'B2']), reservation]);
+    await creer([
+      passee(1, '2020-10-05', ['A1']),
+      passee(2, '2020-11-20', ['B1', 'B2']),
+      reservation,
+    ]);
     flushFilms();
     await fixture.whenStable();
     const page: HTMLElement = fixture.nativeElement;
@@ -171,7 +195,9 @@ describe('MyBookings', () => {
 
     // Aucune séance à venir : l'historique s'ouvre directement
     const cases: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.bilan div'));
-    const bilan = cases.map((c) => `${c.querySelector('dt')!.textContent} : ${c.querySelector('dd')!.textContent}`);
+    const bilan = cases.map(
+      (c) => `${c.querySelector('dt')!.textContent} : ${c.querySelector('dd')!.textContent}`,
+    );
     expect(bilan).toEqual(['Séances : 2', 'Film : 1', 'Places : 3', 'Dépensé : 28,50\u00a0€']);
   });
 

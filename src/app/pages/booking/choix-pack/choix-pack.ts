@@ -2,7 +2,11 @@ import { Component, inject, input, model, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PackAchete, trouverPack } from '../../../core/models/pack.model';
-import { CodeInconnuError, PackInutilisableError, PackService } from '../../../core/services/pack.service';
+import {
+  CodeInconnuError,
+  PackInutilisableError,
+  PackService,
+} from '../../../core/services/pack.service';
 
 // « Payer avec un pack » dans le récapitulatif : les packs du compte, ou un code cadeau
 @Component({

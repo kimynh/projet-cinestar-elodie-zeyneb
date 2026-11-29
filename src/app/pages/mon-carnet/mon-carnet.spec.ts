@@ -11,7 +11,13 @@ describe('MonCarnet', () => {
   let fixture: ComponentFixture<MonCarnet>;
   let httpMock: HttpTestingController;
 
-  const entree = (id: number, tmdbId: number, statut: string, modifieLe: string) => ({ id, userId: 3, tmdbId, statut, modifieLe });
+  const entree = (id: number, tmdbId: number, statut: string, modifieLe: string) => ({
+    id,
+    userId: 3,
+    tmdbId,
+    statut,
+    modifieLe,
+  });
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -20,7 +26,10 @@ describe('MonCarnet', () => {
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: AuthService, useValue: { currentUser: signal({ id: 3, email: 'a@b.fr' }), estConnecte: signal(true) } },
+        {
+          provide: AuthService,
+          useValue: { currentUser: signal({ id: 3, email: 'a@b.fr' }), estConnecte: signal(true) },
+        },
       ],
     }).compileComponents();
 
@@ -29,24 +38,31 @@ describe('MonCarnet', () => {
     fixture.detectChanges();
 
     // Le service charge le carnet à la connexion, la page le recharge en s'ouvrant
-    httpMock.match((r) => r.url.endsWith('/carnet')).forEach((r) =>
-      r.flush([
-        entree(1, 10, 'a-voir', '2026-11-01'),
-        entree(2, 20, 'a-voir', '2026-11-20'),
-        entree(3, 30, 'adore', '2026-11-10'),
-      ]),
-    );
+    httpMock
+      .match((r) => r.url.endsWith('/carnet'))
+      .forEach((r) =>
+        r.flush([
+          entree(1, 10, 'a-voir', '2026-11-01'),
+          entree(2, 20, 'a-voir', '2026-11-20'),
+          entree(3, 30, 'adore', '2026-11-10'),
+        ]),
+      );
     for (const id of [10, 20, 30]) {
-      httpMock.expectOne((r) => r.url.endsWith(`/movie/${id}`)).flush({ id, title: `Film ${id}`, poster_path: null });
+      httpMock
+        .expectOne((r) => r.url.endsWith(`/movie/${id}`))
+        .flush({ id, title: `Film ${id}`, poster_path: null });
     }
     await fixture.whenStable();
   });
 
   const page = (): HTMLElement => fixture.nativeElement;
-  const titres = () => Array.from(page().querySelectorAll('.carte-film__titre')).map((t) => t.textContent);
+  const titres = () =>
+    Array.from(page().querySelectorAll('.carte-film__titre')).map((t) => t.textContent);
 
   it('compte les films de chaque catégorie', () => {
-    const compteurs = Array.from(page().querySelectorAll('[role="tab"] .compteur')).map((c) => c.textContent);
+    const compteurs = Array.from(page().querySelectorAll('[role="tab"] .compteur')).map(
+      (c) => c.textContent,
+    );
     expect(compteurs).toEqual(['2', '1', '0', '0']);
   });
 
@@ -61,6 +77,8 @@ describe('MonCarnet', () => {
 
     (page().querySelectorAll('[role="tab"]')[3] as HTMLButtonElement).click();
     fixture.detectChanges();
-    expect(page().querySelector('.etat-vide')?.textContent).toContain('ne recommanderiez à personne');
+    expect(page().querySelector('.etat-vide')?.textContent).toContain(
+      'ne recommanderiez à personne',
+    );
   });
 });

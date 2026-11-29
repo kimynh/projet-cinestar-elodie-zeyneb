@@ -24,8 +24,7 @@ describe('MovieCard', () => {
     await TestBed.configureTestingModule({
       imports: [MovieCard],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
-    })
-    .compileComponents();
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MovieCard);
     component = fixture.componentInstance;

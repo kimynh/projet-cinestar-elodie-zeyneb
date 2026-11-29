@@ -33,7 +33,9 @@
   object-fit: cover;
   object-position: center 20%;
   opacity: 0.55;
-  animation: fondu 1s ease both, zoom-lent 18s ease-out both;
+  animation:
+    fondu 1s ease both,
+    zoom-lent 18s ease-out both;
 }
 
 .hero__voile {
@@ -42,7 +44,12 @@
   z-index: -1;
   background:
     radial-gradient(ellipse at 30% 40%, rgba(245, 197, 66, 0.16), transparent 55%),
-    linear-gradient(90deg, rgba(9, 8, 10, 0.92) 0%, rgba(9, 8, 10, 0.55) 55%, rgba(9, 8, 10, 0.8) 100%),
+    linear-gradient(
+      90deg,
+      rgba(9, 8, 10, 0.92) 0%,
+      rgba(9, 8, 10, 0.55) 55%,
+      rgba(9, 8, 10, 0.8) 100%
+    ),
     linear-gradient(180deg, rgba(9, 8, 10, 0.2) 0%, var(--cs-noir) 100%);
 }
 
@@ -122,7 +129,9 @@
     0 30px 70px rgba(0, 0, 0, 0.7),
     0 0 90px rgba(245, 197, 66, 0.25);
   animation: entree-affiche 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-  transition: rotate 0.4s, scale 0.4s;
+  transition:
+    rotate 0.4s,
+    scale 0.4s;
 
   &:hover {
     rotate: 0deg;
@@ -304,7 +313,10 @@
   opacity: 0.5;
   outline: 2px solid transparent;
   outline-offset: 2px;
-  transition: opacity 0.2s, outline-color 0.2s, translate 0.2s;
+  transition:
+    opacity 0.2s,
+    outline-color 0.2s,
+    translate 0.2s;
 
   img {
     width: 100%;

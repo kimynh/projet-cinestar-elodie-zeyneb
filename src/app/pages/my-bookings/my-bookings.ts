@@ -1,4 +1,12 @@
-import { Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { catchError, forkJoin, of } from 'rxjs';
@@ -114,11 +122,13 @@ export class MyBookings {
     if (!ids.length) {
       return;
     }
-    forkJoin(ids.map((id) => this.tmdb.getMovie(id).pipe(catchError(() => of(null))))).subscribe((films) => {
-      const parId: Record<number, Movie> = {};
-      films.forEach((f) => f && (parId[f.id] = f));
-      this.films.set(parId);
-    });
+    forkJoin(ids.map((id) => this.tmdb.getMovie(id).pipe(catchError(() => of(null))))).subscribe(
+      (films) => {
+        const parId: Record<number, Movie> = {};
+        films.forEach((f) => f && (parId[f.id] = f));
+        this.films.set(parId);
+      },
+    );
   }
 
   protected filmDe(r: Reservation): Movie | null {

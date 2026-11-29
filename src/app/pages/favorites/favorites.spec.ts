@@ -1,7 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@angular/common/http/testing';
+import {
+  HttpTestingController,
+  TestRequest,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
@@ -21,7 +25,10 @@ describe('Favorites', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         // La page est protégée par le guard : on y arrive toujours connecté
-        { provide: AuthService, useValue: { currentUser: signal({ id: 3, email: 'a@b.fr' }), estConnecte: signal(true) } },
+        {
+          provide: AuthService,
+          useValue: { currentUser: signal({ id: 3, email: 'a@b.fr' }), estConnecte: signal(true) },
+        },
       ],
     }).compileComponents();
 
@@ -42,7 +49,9 @@ describe('Favorites', () => {
 
   it('affiche les films favoris de l’utilisateur', async () => {
     repondreFavoris([{ id: 1, userId: 3, tmdbId: 99 }]);
-    httpMock.expectOne((r) => r.url.endsWith('/movie/99')).flush({ id: 99, title: 'Dune', poster_path: null });
+    httpMock
+      .expectOne((r) => r.url.endsWith('/movie/99'))
+      .flush({ id: 99, title: 'Dune', poster_path: null });
     await fixture.whenStable();
 
     expect(fixture.nativeElement.querySelectorAll('app-movie-card').length).toBe(1);

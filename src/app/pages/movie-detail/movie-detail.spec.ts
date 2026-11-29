@@ -15,7 +15,14 @@ describe('MovieDetail', () => {
   let httpMock: HttpTestingController;
 
   const seance = (id: number, date: string, heure: string) => ({
-    id, tmdbId: 7, cinemaId: 1, salleId: 1, date, heure, version: 'VF', siegesPris: [],
+    id,
+    tmdbId: 7,
+    cinemaId: 1,
+    salleId: 1,
+    date,
+    heure,
+    version: 'VF',
+    siegesPris: [],
     cinema: { id: 1, nom: 'Ciné Star', ville: 'Paris', adresse: '' },
   });
 
@@ -40,29 +47,39 @@ describe('MovieDetail', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    httpMock.expectOne((r) => r.url.endsWith('/movie/7')).flush({ id: 7, title: 'Dune', genres: [] });
+    httpMock
+      .expectOne((r) => r.url.endsWith('/movie/7'))
+      .flush({ id: 7, title: 'Dune', genres: [] });
     httpMock.expectOne((r) => r.url.endsWith('/movie/7/credits')).flush({ cast: [] });
     httpMock.expectOne((r) => r.url.endsWith('/movie/7/reviews')).flush({ results: [] });
-    httpMock.match((r) => r.url.endsWith('/movie/7/videos')).forEach((r) => r.flush({ results: [] }));
-    httpMock.expectOne((r) => r.url.endsWith('/seances')).flush([
-      seance(1, '2026-12-01', '14:00'),
-      seance(2, '2026-12-01', '20:30'),
-      seance(3, '2026-12-02', '18:00'),
-      seance(4, '2026-12-05', '11:00'),
-    ]);
+    httpMock
+      .match((r) => r.url.endsWith('/movie/7/videos'))
+      .forEach((r) => r.flush({ results: [] }));
+    httpMock
+      .expectOne((r) => r.url.endsWith('/seances'))
+      .flush([
+        seance(1, '2026-12-01', '14:00'),
+        seance(2, '2026-12-01', '20:30'),
+        seance(3, '2026-12-02', '18:00'),
+        seance(4, '2026-12-05', '11:00'),
+      ]);
     // La recherche de la bande-annonce en VO part après la réponse en français
-    httpMock.match((r) => r.url.endsWith('/movie/7/videos')).forEach((r) => r.flush({ results: [] }));
+    httpMock
+      .match((r) => r.url.endsWith('/movie/7/videos'))
+      .forEach((r) => r.flush({ results: [] }));
     await fixture.whenStable();
   });
 
   afterEach(() => vi.useRealTimers());
 
   const page = (): HTMLElement => fixture.nativeElement;
-  const horaires = () => Array.from(page().querySelectorAll('.horaire strong')).map((h) => h.textContent);
+  const horaires = () =>
+    Array.from(page().querySelectorAll('.horaire strong')).map((h) => h.textContent);
 
   it('propose un jour par pastille et affiche le plus proche par défaut', () => {
     const pastilles = Array.from(page().querySelectorAll('.jours .pastille')).map(
-      (p) => `${p.querySelector('.capitale')!.textContent!.trim()} : ${p.querySelector('small')!.textContent}`,
+      (p) =>
+        `${p.querySelector('.capitale')!.textContent!.trim()} : ${p.querySelector('small')!.textContent}`,
     );
     expect(pastilles).toEqual(["Aujourd'hui : 2", 'Demain : 1', 'sam. 5 déc. : 1']);
     expect(page().querySelector('.jours .active')?.textContent).toContain("Aujourd'hui");

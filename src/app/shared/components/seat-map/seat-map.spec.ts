@@ -8,9 +8,8 @@ describe('SeatMap', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SeatMap]
-    })
-    .compileComponents();
+      imports: [SeatMap],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SeatMap);
     component = fixture.componentInstance;

@@ -2,9 +2,7 @@
   position: relative;
   padding-block: 40px;
   background:
-    linear-gradient(180deg, rgba(10, 10, 11, 0.55), var(--cs-noir) 95%),
-    var(--fond, none),
-    #120f07;
+    linear-gradient(180deg, rgba(10, 10, 11, 0.55), var(--cs-noir) 95%), var(--fond, none), #120f07;
   background-size: cover;
   background-position: center top;
 
@@ -49,8 +47,7 @@
   height: 100%;
   display: grid;
   place-items: center;
-  background:
-    linear-gradient(160deg, #1f1a10, var(--cs-noir) 85%);
+  background: linear-gradient(160deg, #1f1a10, var(--cs-noir) 85%);
   color: var(--cs-or);
   font-size: 4rem;
 }

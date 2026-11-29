@@ -1,7 +1,17 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { EMPTY, Observable, catchError, filter, finalize, of, switchMap, tap, throwError } from 'rxjs';
+import {
+  EMPTY,
+  Observable,
+  catchError,
+  filter,
+  finalize,
+  of,
+  switchMap,
+  tap,
+  throwError,
+} from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Favori } from '../models/favori.model';
 import { AuthService } from './auth.service';
@@ -51,7 +61,9 @@ export class FavoriService {
       })
       .pipe(
         // json-server-auth répond 403 (au lieu de []) quand l'utilisateur n'a encore aucun favori
-        catchError((err: HttpErrorResponse) => (err.status === 403 ? of([] as Favori[]) : throwError(() => err))),
+        catchError((err: HttpErrorResponse) =>
+          err.status === 403 ? of([] as Favori[]) : throwError(() => err),
+        ),
         tap((favoris) => this.liste.set(favoris)),
       );
   }

@@ -1,5 +1,11 @@
 import { Seance } from '../models/seance.model';
-import { dateDuJour, delaiAvantSeance, nomDuJour, seanceCommencee, seanceImminente } from './seance';
+import {
+  dateDuJour,
+  delaiAvantSeance,
+  nomDuJour,
+  seanceCommencee,
+  seanceImminente,
+} from './seance';
 
 describe('seanceCommencee', () => {
   const seance = { date: '2026-12-02', heure: '20:30' } as Seance;

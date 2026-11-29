@@ -21,7 +21,9 @@ export class FavoriButton {
   protected erreur = signal(false);
 
   protected actif = computed(() => this.favoris.estFavori(this.tmdbId()));
-  protected libelle = computed(() => (this.actif() ? 'Retirer des favoris' : 'Ajouter aux favoris'));
+  protected libelle = computed(() =>
+    this.actif() ? 'Retirer des favoris' : 'Ajouter aux favoris',
+  );
 
   protected basculer(event: Event) {
     // Le bouton peut se trouver à côté d'un lien : on ne veut pas le suivre

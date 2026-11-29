@@ -46,7 +46,9 @@ describe('Search', () => {
 
   it('propose de réessayer si TMDB ne répond pas', async () => {
     chercher('dune');
-    httpMock.expectOne((r) => r.url.endsWith('/search/movie')).flush({}, { status: 500, statusText: 'Erreur' });
+    httpMock
+      .expectOne((r) => r.url.endsWith('/search/movie'))
+      .flush({}, { status: 500, statusText: 'Erreur' });
     await fixture.whenStable();
 
     const bouton: HTMLButtonElement = fixture.nativeElement.querySelector('.etat-vide button');

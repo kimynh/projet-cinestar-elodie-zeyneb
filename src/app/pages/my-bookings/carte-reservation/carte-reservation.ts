@@ -27,7 +27,9 @@ export class CarteReservation {
   protected passee = computed(() => seanceCommencee(this.reservation().seance!, this.maintenant()));
   // « Dans 2 h 15 », « Demain à 20:30 »…
   protected delai = computed(() => delaiAvantSeance(this.reservation().seance!, this.maintenant()));
-  protected imminente = computed(() => seanceImminente(this.reservation().seance!, this.maintenant()));
+  protected imminente = computed(() =>
+    seanceImminente(this.reservation().seance!, this.maintenant()),
+  );
 
   protected placesPack = computed(() => placesAvecPack(this.reservation()));
 

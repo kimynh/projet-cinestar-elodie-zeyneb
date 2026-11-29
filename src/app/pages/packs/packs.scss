@@ -15,7 +15,12 @@
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(90deg, rgba(11, 11, 12, 0.94) 0%, rgba(11, 11, 12, 0.75) 38%, rgba(11, 11, 12, 0) 72%),
+      linear-gradient(
+        90deg,
+        rgba(11, 11, 12, 0.94) 0%,
+        rgba(11, 11, 12, 0.75) 38%,
+        rgba(11, 11, 12, 0) 72%
+      ),
       linear-gradient(0deg, var(--cs-noir) 0%, rgba(11, 11, 12, 0) 40%);
   }
 
@@ -226,7 +231,11 @@
     border-radius: var(--cs-arrondi);
     background: var(--cs-noir-2);
     color: var(--cs-texte);
-    font: 600 1rem ui-monospace, 'SF Mono', Menlo, monospace;
+    font:
+      600 1rem ui-monospace,
+      'SF Mono',
+      Menlo,
+      monospace;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 

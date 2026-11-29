@@ -55,13 +55,15 @@ export class Favorites {
       return;
     }
     // Un film qui ne répond pas est simplement ignoré, les autres s'affichent
-    forkJoin(ids.map((id) => this.tmdb.getMovie(id).pipe(catchError(() => of(null))))).subscribe((films) => {
-      const parId: Record<number, Movie> = {};
-      films.forEach((f) => f && (parId[f.id] = f));
-      this.films.set(parId);
-      // TMDB n'a répondu pour aucun film : mieux vaut une erreur qu'un faux « aucun favori »
-      this.erreur.set(Object.keys(parId).length === 0);
-      this.chargement.set(false);
-    });
+    forkJoin(ids.map((id) => this.tmdb.getMovie(id).pipe(catchError(() => of(null))))).subscribe(
+      (films) => {
+        const parId: Record<number, Movie> = {};
+        films.forEach((f) => f && (parId[f.id] = f));
+        this.films.set(parId);
+        // TMDB n'a répondu pour aucun film : mieux vaut une erreur qu'un faux « aucun favori »
+        this.erreur.set(Object.keys(parId).length === 0);
+        this.chargement.set(false);
+      },
+    );
   }
 }

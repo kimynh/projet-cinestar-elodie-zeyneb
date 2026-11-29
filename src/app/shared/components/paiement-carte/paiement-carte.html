@@ -67,10 +67,13 @@
         @if (enCours()) {
           <span class="material-symbols-outlined">hourglass_top</span> Paiement en cours…
         } @else {
-          <span class="material-symbols-outlined">lock</span> Payer {{ montant() | currency: 'EUR' }}
+          <span class="material-symbols-outlined">lock</span> Payer
+          {{ montant() | currency: 'EUR' }}
         }
       </button>
-      <button type="button" class="bouton-contour" [disabled]="enCours()" (click)="fenetre.close()">Annuler</button>
+      <button type="button" class="bouton-contour" [disabled]="enCours()" (click)="fenetre.close()">
+        Annuler
+      </button>
     </div>
   </form>
 </dialog>

@@ -1,7 +1,17 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { EMPTY, Observable, catchError, filter, finalize, of, switchMap, tap, throwError } from 'rxjs';
+import {
+  EMPTY,
+  Observable,
+  catchError,
+  filter,
+  finalize,
+  of,
+  switchMap,
+  tap,
+  throwError,
+} from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { EntreeCarnet, StatutCarnet } from '../models/carnet.model';
 import { AuthService } from './auth.service';
@@ -49,7 +59,9 @@ export class CarnetService {
       .get<EntreeCarnet[]>(this.url, { params: { userId: this.auth.currentUser()!.id } })
       .pipe(
         // json-server-auth répond 403 (au lieu de []) quand le carnet est encore vide
-        catchError((err: HttpErrorResponse) => (err.status === 403 ? of([] as EntreeCarnet[]) : throwError(() => err))),
+        catchError((err: HttpErrorResponse) =>
+          err.status === 403 ? of([] as EntreeCarnet[]) : throwError(() => err),
+        ),
         tap((entrees) => this.liste.set(entrees)),
       );
   }
@@ -77,12 +89,17 @@ export class CarnetService {
       statut,
       modifieLe: new Date().toISOString(),
     };
-    return this.http.post<EntreeCarnet>(this.url, entree).pipe(tap((creee) => this.liste.update((l) => [...l, creee])));
+    return this.http
+      .post<EntreeCarnet>(this.url, entree)
+      .pipe(tap((creee) => this.liste.update((l) => [...l, creee])));
   }
 
   private changer(entree: EntreeCarnet, statut: StatutCarnet) {
     return this.http
-      .patch<EntreeCarnet>(`${this.url}/${entree.id}`, { statut, modifieLe: new Date().toISOString() })
+      .patch<EntreeCarnet>(`${this.url}/${entree.id}`, {
+        statut,
+        modifieLe: new Date().toISOString(),
+      })
       .pipe(tap((maj) => this.liste.update((l) => l.map((e) => (e.id === maj.id ? maj : e)))));
   }
 

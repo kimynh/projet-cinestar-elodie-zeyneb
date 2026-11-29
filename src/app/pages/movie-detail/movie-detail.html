@@ -9,145 +9,151 @@
     </div>
   </div>
 } @else {
-@if (film(); as f) {
-@if (bandeAnnonceOuverte() && bandeAnnonce(); as cle) {
-  <app-bande-annonce [cle]="cle" [titre]="f.title" (fermer)="bandeAnnonceOuverte.set(false)" />
-}
-
-<section class="bandeau" [style.--fond]="fond() ? 'url(' + fond() + ')' : null">
-  <div class="grain" aria-hidden="true"></div>
-  <div class="container bandeau__contenu">
-    <div class="affiche">
-      @if (affiche(); as src) {
-        <img [src]="src" [alt]="'Affiche de ' + f.title" />
-      } @else {
-        <div class="affiche-vide">★</div>
-      }
-    </div>
-
-    <div class="infos">
-      <h1>{{ f.title }}</h1>
-      <p class="meta">
-        <span>{{ f.release_date | date: 'yyyy' }}</span>
-        @if (f.runtime) {
-          <span>{{ f.runtime | duree }}</span>
-        }
-        <span class="note"><span class="material-symbols-outlined">star</span>{{ f.vote_average | number: '1.1-1' }}</span>
-      </p>
-      <div class="genres">
-        @for (g of f.genres; track g.id) {
-          <span class="pastille">{{ g.name }}</span>
-        }
-      </div>
-      <p class="resume">{{ f.overview || 'Résumé non disponible.' }}</p>
-      <div class="actions">
-        @if (bandeAnnonce()) {
-          <button type="button" class="bouton-or" (click)="bandeAnnonceOuverte.set(true)">
-            <span class="material-symbols-outlined">play_circle</span> Bande-annonce
-          </button>
-        }
-        <app-favori-button [tmdbId]="f.id" variante="texte" />
-      </div>
-      <app-classement-film class="classement" [tmdbId]="f.id" />
-    </div>
-  </div>
-</section>
-}
-
-<div class="container page">
-  <!-- Séances -->
-  <section id="seances" class="bloc">
-    <h2 class="titre-section">Séances</h2>
-    @if (jours().length > 1) {
-      <div class="jours" role="group" aria-label="Choisir le jour de la séance">
-        @for (jour of jours(); track jour.date) {
-          <button
-            type="button"
-            class="pastille"
-            [class.active]="jour.date === jourChoisi()"
-            [attr.aria-pressed]="jour.date === jourChoisi()"
-            (click)="jourChoisi.set(jour.date)"
-          >
-            <span class="capitale">{{ jour.nom ?? (jour.date | date: 'EEE d MMM') }}</span>
-            <small class="jours__nombre">{{ jour.nombre }}</small>
-          </button>
-        }
-      </div>
+  @if (film(); as f) {
+    @if (bandeAnnonceOuverte() && bandeAnnonce(); as cle) {
+      <app-bande-annonce [cle]="cle" [titre]="f.title" (fermer)="bandeAnnonceOuverte.set(false)" />
     }
-    @for (groupe of groupes(); track groupe.cinema) {
-      <div class="cinema carte">
-        <h3><span class="material-symbols-outlined">location_on</span> {{ groupe.cinema }}</h3>
-        @for (jour of groupe.jours; track jour.date) {
-          <div class="jour">
-            <p class="jour__date">{{ jour.date | date: 'EEEE d MMMM' }}</p>
-            <div class="horaires">
-              @for (s of jour.seances; track s.id) {
-                <a class="horaire" [routerLink]="['/reserver', s.id]">
-                  <strong>{{ s.heure }}</strong>
-                  <small>{{ s.version }}</small>
-                </a>
-              }
-            </div>
-          </div>
-        }
-      </div>
-    } @empty {
-      <div class="etat-vide">
-        <span class="emoji">📅</span>
-        <p>Pas de séance à venir pour ce film.</p>
-      </div>
-    }
-  </section>
 
-  <!-- Casting -->
-  <section class="bloc">
-    <h2 class="titre-section">Casting</h2>
-    <div class="casting">
-      @for (acteur of casting(); track acteur.id) {
-        <div class="acteur">
-          <div class="acteur__photo">
-            @if (tmdbImage(acteur.profile_path, 'w185'); as src) {
-              <img [src]="src" [alt]="acteur.name" loading="lazy" />
-            } @else {
-              <span class="material-symbols-outlined">person</span>
+    <section class="bandeau" [style.--fond]="fond() ? 'url(' + fond() + ')' : null">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="container bandeau__contenu">
+        <div class="affiche">
+          @if (affiche(); as src) {
+            <img [src]="src" [alt]="'Affiche de ' + f.title" />
+          } @else {
+            <div class="affiche-vide">★</div>
+          }
+        </div>
+
+        <div class="infos">
+          <h1>{{ f.title }}</h1>
+          <p class="meta">
+            <span>{{ f.release_date | date: 'yyyy' }}</span>
+            @if (f.runtime) {
+              <span>{{ f.runtime | duree }}</span>
+            }
+            <span class="note"
+              ><span class="material-symbols-outlined">star</span
+              >{{ f.vote_average | number: '1.1-1' }}</span
+            >
+          </p>
+          <div class="genres">
+            @for (g of f.genres; track g.id) {
+              <span class="pastille">{{ g.name }}</span>
             }
           </div>
-          <strong>{{ acteur.name }}</strong>
-          <small class="texte-doux">{{ acteur.character }}</small>
+          <p class="resume">{{ f.overview || 'Résumé non disponible.' }}</p>
+          <div class="actions">
+            @if (bandeAnnonce()) {
+              <button type="button" class="bouton-or" (click)="bandeAnnonceOuverte.set(true)">
+                <span class="material-symbols-outlined">play_circle</span> Bande-annonce
+              </button>
+            }
+            <app-favori-button [tmdbId]="f.id" variante="texte" />
+          </div>
+          <app-classement-film class="classement" [tmdbId]="f.id" />
+        </div>
+      </div>
+    </section>
+  }
+
+  <div class="container page">
+    <!-- Séances -->
+    <section id="seances" class="bloc">
+      <h2 class="titre-section">Séances</h2>
+      @if (jours().length > 1) {
+        <div class="jours" role="group" aria-label="Choisir le jour de la séance">
+          @for (jour of jours(); track jour.date) {
+            <button
+              type="button"
+              class="pastille"
+              [class.active]="jour.date === jourChoisi()"
+              [attr.aria-pressed]="jour.date === jourChoisi()"
+              (click)="jourChoisi.set(jour.date)"
+            >
+              <span class="capitale">{{ jour.nom ?? (jour.date | date: 'EEE d MMM') }}</span>
+              <small class="jours__nombre">{{ jour.nombre }}</small>
+            </button>
+          }
         </div>
       }
-    </div>
-  </section>
-
-  <!-- Avis -->
-  <section class="bloc">
-    <h2 class="titre-section">Avis</h2>
-    @for (a of avis(); track a.id) {
-      @let ouvert = avisOuverts().includes(a.id);
-      <article class="avis carte">
-        <header>
-          <span class="avis__initiale">{{ a.author[0] }}</span>
-          <div>
-            <strong>{{ a.author }}</strong>
-            <small class="texte-doux">{{ a.created_at | date: 'd MMM yyyy' }}</small>
-          </div>
-          @if (a.author_details.rating) {
-            <span class="note"><span class="material-symbols-outlined">star</span>{{ a.author_details.rating }}/10</span>
+      @for (groupe of groupes(); track groupe.cinema) {
+        <div class="cinema carte">
+          <h3><span class="material-symbols-outlined">location_on</span> {{ groupe.cinema }}</h3>
+          @for (jour of groupe.jours; track jour.date) {
+            <div class="jour">
+              <p class="jour__date">{{ jour.date | date: 'EEEE d MMMM' }}</p>
+              <div class="horaires">
+                @for (s of jour.seances; track s.id) {
+                  <a class="horaire" [routerLink]="['/reserver', s.id]">
+                    <strong>{{ s.heure }}</strong>
+                    <small>{{ s.version }}</small>
+                  </a>
+                }
+              </div>
+            </div>
           }
-        </header>
-        <p [class.replie]="!ouvert">{{ a.content }}</p>
-        @if (a.content.length > 160) {
-          <button type="button" class="lire-suite" (click)="basculerAvis(a.id)">
-            {{ ouvert ? 'Réduire' : 'Lire la suite' }}
-          </button>
+        </div>
+      } @empty {
+        <div class="etat-vide">
+          <span class="emoji">📅</span>
+          <p>Pas de séance à venir pour ce film.</p>
+        </div>
+      }
+    </section>
+
+    <!-- Casting -->
+    <section class="bloc">
+      <h2 class="titre-section">Casting</h2>
+      <div class="casting">
+        @for (acteur of casting(); track acteur.id) {
+          <div class="acteur">
+            <div class="acteur__photo">
+              @if (tmdbImage(acteur.profile_path, 'w185'); as src) {
+                <img [src]="src" [alt]="acteur.name" loading="lazy" />
+              } @else {
+                <span class="material-symbols-outlined">person</span>
+              }
+            </div>
+            <strong>{{ acteur.name }}</strong>
+            <small class="texte-doux">{{ acteur.character }}</small>
+          </div>
         }
-      </article>
-    } @empty {
-      <div class="etat-vide">
-        <span class="emoji">💬</span>
-        <p>Aucun avis pour ce film.</p>
       </div>
-    }
-  </section>
-</div>
+    </section>
+
+    <!-- Avis -->
+    <section class="bloc">
+      <h2 class="titre-section">Avis</h2>
+      @for (a of avis(); track a.id) {
+        @let ouvert = avisOuverts().includes(a.id);
+        <article class="avis carte">
+          <header>
+            <span class="avis__initiale">{{ a.author[0] }}</span>
+            <div>
+              <strong>{{ a.author }}</strong>
+              <small class="texte-doux">{{ a.created_at | date: 'd MMM yyyy' }}</small>
+            </div>
+            @if (a.author_details.rating) {
+              <span class="note"
+                ><span class="material-symbols-outlined">star</span
+                >{{ a.author_details.rating }}/10</span
+              >
+            }
+          </header>
+          <p [class.replie]="!ouvert">{{ a.content }}</p>
+          @if (a.content.length > 160) {
+            <button type="button" class="lire-suite" (click)="basculerAvis(a.id)">
+              {{ ouvert ? 'Réduire' : 'Lire la suite' }}
+            </button>
+          }
+        </article>
+      } @empty {
+        <div class="etat-vide">
+          <span class="emoji">💬</span>
+          <p>Aucun avis pour ce film.</p>
+        </div>
+      }
+    </section>
+  </div>
 }

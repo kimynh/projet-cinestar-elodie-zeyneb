@@ -21,7 +21,12 @@
     <h2 id="titre-confirmation">C’est réservé !</h2>
     <p class="texte-doux">Installez-vous confortablement, le film vous attend 🍿</p>
 
-    <app-billet class="billet-imprime" [reservation]="reservation()" [seance]="seance()" [film]="film()" />
+    <app-billet
+      class="billet-imprime"
+      [reservation]="reservation()"
+      [seance]="seance()"
+      [film]="film()"
+    />
 
     @if (placesPack(); as n) {
       <p class="paiement-recap">
@@ -43,7 +48,9 @@
       <a class="bouton-or" routerLink="/mes-reservations" (click)="fenetre.close()" autofocus>
         <span class="material-symbols-outlined">confirmation_number</span> Voir mes réservations
       </a>
-      <button type="button" class="bouton-contour" (click)="fenetre.close()">Réserver d’autres places</button>
+      <button type="button" class="bouton-contour" (click)="fenetre.close()">
+        Réserver d’autres places
+      </button>
     </div>
   </div>
 </dialog>

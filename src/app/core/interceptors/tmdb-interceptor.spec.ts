@@ -4,7 +4,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { tmdbInterceptor } from './tmdb-interceptor';
 
 describe('tmdbInterceptor', () => {
-  const interceptor: HttpInterceptorFn = (req, next) => 
+  const interceptor: HttpInterceptorFn = (req, next) =>
     TestBed.runInInjectionContext(() => tmdbInterceptor(req, next));
 
   beforeEach(() => {

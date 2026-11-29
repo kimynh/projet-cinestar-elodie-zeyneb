@@ -60,9 +60,7 @@ export class TmdbService {
 
   // Identifiant YouTube de la bande-annonce : en français si possible, sinon en version originale
   getBandeAnnonce(id: number) {
-    return this.videos(id).pipe(
-      switchMap((cle) => (cle ? of(cle) : this.videos(id, 'en-US'))),
-    );
+    return this.videos(id).pipe(switchMap((cle) => (cle ? of(cle) : this.videos(id, 'en-US'))));
   }
 
   private videos(id: number, language?: string) {
@@ -77,7 +75,10 @@ export class TmdbService {
 // Une bande-annonce YouTube, de préférence officielle ; à défaut un teaser
 function choisirBandeAnnonce(videos: Video[]): string | null {
   const youtube = videos.filter((v) => v.site === 'YouTube');
-  const ordre = (v: Video) => (v.type === 'Trailer' ? 0 : v.type === 'Teaser' ? 2 : 4) + (v.official ? 0 : 1);
-  const meilleure = youtube.filter((v) => v.type === 'Trailer' || v.type === 'Teaser').sort((a, b) => ordre(a) - ordre(b))[0];
+  const ordre = (v: Video) =>
+    (v.type === 'Trailer' ? 0 : v.type === 'Teaser' ? 2 : 4) + (v.official ? 0 : 1);
+  const meilleure = youtube
+    .filter((v) => v.type === 'Trailer' || v.type === 'Teaser')
+    .sort((a, b) => ordre(a) - ordre(b))[0];
   return meilleure?.key ?? null;
 }

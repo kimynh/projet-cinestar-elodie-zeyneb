@@ -68,7 +68,9 @@ describe('Booking', () => {
   }
 
   function choisirTarif(siege: string, tarifId: string) {
-    const select = page().querySelector(`[aria-label="Tarif du siège ${siege}"]`) as HTMLSelectElement;
+    const select = page().querySelector(
+      `[aria-label="Tarif du siège ${siege}"]`,
+    ) as HTMLSelectElement;
     select.value = tarifId;
     select.dispatchEvent(new Event('change'));
     fixture.detectChanges();
@@ -93,7 +95,8 @@ describe('Booking', () => {
     saisir('cvc', '123');
   }
 
-  const boutonPayer = () => page().querySelector('app-paiement-carte button[type="submit"]') as HTMLButtonElement;
+  const boutonPayer = () =>
+    page().querySelector('app-paiement-carte button[type="submit"]') as HTMLButtonElement;
 
   describe('tarifs', () => {
     it('affiche tous les tarifs avant même de choisir un siège', () => {
@@ -195,7 +198,12 @@ describe('Booking', () => {
 
       expect(reserver).toHaveBeenCalledWith(2, {
         places: [{ siege: 'B2', tarifId: 'plein', prix: 11.5 }],
-        carte: { titulaire: 'Ada Lovelace', numero: '4242424242424242', expiration: '12/40', cvc: '123' },
+        carte: {
+          titulaire: 'Ada Lovelace',
+          numero: '4242424242424242',
+          expiration: '12/40',
+          cvc: '123',
+        },
       });
       expect(page().querySelector('app-paiement-carte')).toBeNull();
       expect(page().querySelector('.confirmation')?.textContent).toContain('Payé en ligne');

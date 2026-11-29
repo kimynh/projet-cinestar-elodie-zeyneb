@@ -12,8 +12,7 @@ describe('Register', () => {
     await TestBed.configureTestingModule({
       imports: [Register],
       providers: [provideRouter([]), provideHttpClient()],
-    })
-    .compileComponents();
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Register);
     component = fixture.componentInstance;

@@ -99,7 +99,11 @@ export class ReservationService {
     );
   }
 
-  private payerEtCreer(seanceId: number, commande: CommandeReservation, total: number): Observable<Reservation> {
+  private payerEtCreer(
+    seanceId: number,
+    commande: CommandeReservation,
+    total: number,
+  ): Observable<Reservation> {
     // Tout est payé avec le pack : pas de passage par la banque
     if (total === 0) {
       return this.creer(seanceId, commande.places, total);
@@ -108,7 +112,9 @@ export class ReservationService {
       switchMap((paiement) =>
         this.creer(seanceId, commande.places, total, paiement).pipe(
           // Carte débitée mais réservation impossible : on rembourse avant de signaler l'erreur
-          catchError((err) => this.rembourser(paiement).pipe(switchMap(() => throwError(() => err)))),
+          catchError((err) =>
+            this.rembourser(paiement).pipe(switchMap(() => throwError(() => err))),
+          ),
         ),
       ),
     );
@@ -155,7 +161,9 @@ export class ReservationService {
         })
         .pipe(
           // json-server-auth répond 403 (au lieu de []) quand l'utilisateur n'a encore rien réservé
-          catchError((err: HttpErrorResponse) => (err.status === 403 ? of([]) : throwError(() => err))),
+          catchError((err: HttpErrorResponse) =>
+            err.status === 403 ? of([]) : throwError(() => err),
+          ),
         ),
       salles: this.http.get<Salle[]>(`${url}/salles`),
       cinemas: this.http.get<Cinema[]>(`${url}/cinemas`),
@@ -171,7 +179,9 @@ export class ReservationService {
               cinema: cinemas.find((c) => c.id === r.seance!.cinemaId),
             },
           }))
-          .sort((a, b) => (a.seance.date + a.seance.heure).localeCompare(b.seance.date + b.seance.heure)),
+          .sort((a, b) =>
+            (a.seance.date + a.seance.heure).localeCompare(b.seance.date + b.seance.heure),
+          ),
       ),
     );
   }

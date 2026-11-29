@@ -415,8 +415,20 @@ h3 {
   height: 30px;
   border-block: 1px solid var(--cs-bordure);
   background:
-    repeating-linear-gradient(90deg, transparent 0 8px, rgba(244, 241, 234, 0.16) 8px 20px, transparent 20px 28px) 0 5px / 28px 6px repeat-x,
-    repeating-linear-gradient(90deg, transparent 0 8px, rgba(244, 241, 234, 0.16) 8px 20px, transparent 20px 28px) 0 calc(100% - 5px) / 28px 6px repeat-x,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 8px,
+        rgba(244, 241, 234, 0.16) 8px 20px,
+        transparent 20px 28px
+      )
+      0 5px / 28px 6px repeat-x,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 8px,
+        rgba(244, 241, 234, 0.16) 8px 20px,
+        transparent 20px 28px
+      )
+      0 calc(100% - 5px) / 28px 6px repeat-x,
     #111113;
   animation: pellicule 6s linear infinite;
 }

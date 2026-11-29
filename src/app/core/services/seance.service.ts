@@ -16,7 +16,12 @@ export class SeanceService {
   getByFilm(tmdbId: number) {
     return this.http
       .get<Seance[]>(`${environment.apiUrl}/seances`, {
-        params: { tmdbId, date_gte: dateDuJour(), _expand: ['cinema', 'salle'], _sort: 'date,heure' },
+        params: {
+          tmdbId,
+          date_gte: dateDuJour(),
+          _expand: ['cinema', 'salle'],
+          _sort: 'date,heure',
+        },
       })
       .pipe(map((seances) => seances.filter((s) => !seanceCommencee(s))));
   }

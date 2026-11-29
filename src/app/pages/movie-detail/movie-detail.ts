@@ -23,7 +23,16 @@ interface GroupeSeances {
 
 @Component({
   selector: 'app-movie-detail',
-  imports: [RouterLink, DatePipe, DecimalPipe, DureePipe, Loader, FavoriButton, BandeAnnonce, ClassementFilm],
+  imports: [
+    RouterLink,
+    DatePipe,
+    DecimalPipe,
+    DureePipe,
+    Loader,
+    FavoriButton,
+    BandeAnnonce,
+    ClassementFilm,
+  ],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
 })
@@ -98,7 +107,9 @@ export class MovieDetail {
             film: this.tmdb.getMovie(filmId),
             casting: this.tmdb.getCredits(filmId).pipe(catchError(() => of([] as CastMember[]))),
             avis: this.tmdb.getReviews(filmId).pipe(catchError(() => of([] as Review[]))),
-            seances: this.seanceService.getByFilm(filmId).pipe(catchError(() => of([] as Seance[]))),
+            seances: this.seanceService
+              .getByFilm(filmId)
+              .pipe(catchError(() => of([] as Seance[]))),
             bandeAnnonce: this.tmdb.getBandeAnnonce(filmId).pipe(catchError(() => of(null))),
           }).pipe(catchError(() => of(null)));
         }),
@@ -120,6 +131,8 @@ export class MovieDetail {
   }
 
   protected basculerAvis(id: string) {
-    this.avisOuverts.update((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
+    this.avisOuverts.update((ids) =>
+      ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id],
+    );
   }
 }

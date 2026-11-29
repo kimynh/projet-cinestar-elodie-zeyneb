@@ -13,7 +13,8 @@
 .squelette__ligne {
   border-radius: var(--cs-rayon);
   background:
-    linear-gradient(100deg, transparent 30%, rgba(245, 197, 66, 0.1) 50%, transparent 70%) 0 0 / 250% 100%,
+    linear-gradient(100deg, transparent 30%, rgba(245, 197, 66, 0.1) 50%, transparent 70%) 0 0 /
+      250% 100%,
     var(--cs-noir-2);
   animation: reflet 1.6s ease-in-out infinite;
 }
@@ -36,9 +37,13 @@
 
 @keyframes reflet {
   from {
-    background-position: 100% 0, 0 0;
+    background-position:
+      100% 0,
+      0 0;
   }
   to {
-    background-position: -150% 0, 0 0;
+    background-position:
+      -150% 0,
+      0 0;
   }
 }

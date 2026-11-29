@@ -64,7 +64,9 @@ export class MonCarnet {
           return;
         }
         // Un film qui ne répond pas est simplement ignoré, les autres s'affichent
-        forkJoin(ids.map((id) => this.tmdb.getMovie(id).pipe(catchError(() => of(null))))).subscribe((films) => {
+        forkJoin(
+          ids.map((id) => this.tmdb.getMovie(id).pipe(catchError(() => of(null)))),
+        ).subscribe((films) => {
           const parId: Record<number, Movie> = {};
           films.forEach((f) => f && (parId[f.id] = f));
           this.films.set(parId);

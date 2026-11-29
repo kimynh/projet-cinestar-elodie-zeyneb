@@ -34,7 +34,11 @@ describe('SeanceService', () => {
     const req = httpMock.expectOne((r) => r.url === `${environment.apiUrl}/seances`);
     expect(req.request.params.get('date_gte')).toBe('2026-12-02');
 
-    req.flush([seance(1, '2026-12-02', '14:00'), seance(2, '2026-12-02', '20:30'), seance(3, '2026-12-03', '10:00')]);
+    req.flush([
+      seance(1, '2026-12-02', '14:00'),
+      seance(2, '2026-12-02', '20:30'),
+      seance(3, '2026-12-03', '10:00'),
+    ]);
 
     // La séance de 14 h est déjà commencée
     expect(ids).toEqual([2, 3]);

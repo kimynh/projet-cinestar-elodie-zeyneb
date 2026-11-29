@@ -8,7 +8,11 @@ import { CarteBancaire } from '../../core/models/paiement.model';
 import { PlaceReservee, Reservation } from '../../core/models/reservation.model';
 import { Seance } from '../../core/models/seance.model';
 import { TARIFS, TarifId, additionner, trouverTarif } from '../../core/models/tarif.model';
-import { PackInsuffisantError, PackInutilisableError, PackService } from '../../core/services/pack.service';
+import {
+  PackInsuffisantError,
+  PackInutilisableError,
+  PackService,
+} from '../../core/services/pack.service';
 import { PaiementRefuseError } from '../../core/services/paiement.service';
 import {
   ReservationService,
@@ -27,7 +31,16 @@ import { PaiementCarte } from '../../shared/components/paiement-carte/paiement-c
 
 @Component({
   selector: 'app-booking',
-  imports: [SeatMap, Loader, BookingConfirmation, ChoixPack, PaiementCarte, DatePipe, CurrencyPipe, RouterLink],
+  imports: [
+    SeatMap,
+    Loader,
+    BookingConfirmation,
+    ChoixPack,
+    PaiementCarte,
+    DatePipe,
+    CurrencyPipe,
+    RouterLink,
+  ],
   templateUrl: './booking.html',
   styleUrl: './booking.scss',
 })
@@ -150,7 +163,10 @@ export class Booking {
     this.reservations.reserver(seance.id, { places, carte }).subscribe({
       next: (reservation) => {
         // Les sièges réservés apparaissent maintenant comme pris sur le plan
-        this.seance.set({ ...seance, siegesPris: [...seance.siegesPris, ...places.map((p) => p.siege)] });
+        this.seance.set({
+          ...seance,
+          siegesPris: [...seance.siegesPris, ...places.map((p) => p.siege)],
+        });
         this.choisirSieges([]);
         this.pack.set(null);
         this.paiementOuvert.set(false);
@@ -161,7 +177,9 @@ export class Booking {
         if (err instanceof PackInsuffisantError || err instanceof PackInutilisableError) {
           // Les places du pack ont servi entre-temps (par exemple avec le code, sur un autre compte)
           this.paiementOuvert.set(false);
-          this.pack.set(err instanceof PackInsuffisantError && err.pack.placesRestantes > 0 ? err.pack : null);
+          this.pack.set(
+            err instanceof PackInsuffisantError && err.pack.placesRestantes > 0 ? err.pack : null,
+          );
           this.packs.charger().subscribe({ error: () => undefined });
           this.erreur.set(
             err.pack.placesRestantes > 0

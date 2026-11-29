@@ -24,7 +24,9 @@
           </span>
         }
       </div>
-      <a [routerLink]="['/film', seance.tmdbId]"><h2>{{ film()?.title ?? 'Chargement…' }}</h2></a>
+      <a [routerLink]="['/film', seance.tmdbId]"
+        ><h2>{{ film()?.title ?? 'Chargement…' }}</h2></a
+      >
       <p class="texte-doux">
         <span class="material-symbols-outlined">location_on</span>
         {{ seance.cinema?.nom }} · {{ seance.salle?.nom }}

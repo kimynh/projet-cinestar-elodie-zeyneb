@@ -19,7 +19,11 @@
     }
     @case ('ok') {
       @if (resultat.films.length) {
-        <p class="compteur">{{ resultat.films.length }} film{{ resultat.films.length > 1 ? 's' : '' }} trouvé{{ resultat.films.length > 1 ? 's' : '' }}</p>
+        <p class="compteur">
+          {{ resultat.films.length }} film{{ resultat.films.length > 1 ? 's' : '' }} trouvé{{
+            resultat.films.length > 1 ? 's' : ''
+          }}
+        </p>
         <div class="grille-films">
           @for (film of resultat.films; track film.id) {
             <app-movie-card [movie]="film" />

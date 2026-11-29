@@ -9,7 +9,9 @@
       <span class="option__texte">
         <strong>{{ infos.nom }}</strong>
         <small>
-          {{ p.placesRestantes }} place{{ p.placesRestantes > 1 ? 's' : '' }} restante{{ p.placesRestantes > 1 ? 's' : '' }}
+          {{ p.placesRestantes }} place{{ p.placesRestantes > 1 ? 's' : '' }} restante{{
+            p.placesRestantes > 1 ? 's' : ''
+          }}
           · jusqu’au {{ p.expireLe | date: 'd MMM y' }}
         </small>
       </span>
@@ -22,9 +24,18 @@
       <span class="option__emoji" aria-hidden="true">🎁</span>
       <span class="option__texte">
         <strong>{{ infos.nom }} · code {{ p.code }}</strong>
-        <small>{{ p.placesRestantes }} place{{ p.placesRestantes > 1 ? 's' : '' }} restante{{ p.placesRestantes > 1 ? 's' : '' }}</small>
+        <small
+          >{{ p.placesRestantes }} place{{ p.placesRestantes > 1 ? 's' : '' }} restante{{
+            p.placesRestantes > 1 ? 's' : ''
+          }}</small
+        >
       </span>
-      <button type="button" class="option__retirer" (click)="retirerCode()" aria-label="Ne plus utiliser ce code">
+      <button
+        type="button"
+        class="option__retirer"
+        (click)="retirerCode()"
+        aria-label="Ne plus utiliser ce code"
+      >
         <span class="material-symbols-outlined">close</span>
       </button>
     </div>
@@ -34,7 +45,9 @@
     <label class="option" [class.active]="!pack()">
       <input type="radio" name="pack" [checked]="!pack()" (change)="choisir(null)" />
       <span class="option__emoji" aria-hidden="true">💳</span>
-      <span class="option__texte"><strong>Sans pack</strong><small>Tout par carte bancaire</small></span>
+      <span class="option__texte"
+        ><strong>Sans pack</strong><small>Tout par carte bancaire</small></span
+      >
     </label>
   }
 
@@ -42,9 +55,17 @@
     @let utilisees = couvertes(p);
     @let aPayer = nombrePlaces() - utilisees;
     <p class="couverture">
-      <span>Pack : <strong>{{ utilisees }} / {{ p.placesRestantes }}</strong> place{{ utilisees > 1 ? 's' : '' }} utilisée{{ utilisees > 1 ? 's' : '' }}</span>
+      <span
+        >Pack : <strong>{{ utilisees }} / {{ p.placesRestantes }}</strong> place{{
+          utilisees > 1 ? 's' : ''
+        }}
+        utilisée{{ utilisees > 1 ? 's' : '' }}</span
+      >
       @if (aPayer > 0) {
-        <span class="couverture__reste">+ {{ aPayer }} place{{ aPayer > 1 ? 's' : '' }} payée{{ aPayer > 1 ? 's' : '' }} par carte</span>
+        <span class="couverture__reste"
+          >+ {{ aPayer }} place{{ aPayer > 1 ? 's' : '' }} payée{{ aPayer > 1 ? 's' : '' }} par
+          carte</span
+        >
       }
     </p>
   }
@@ -69,6 +90,9 @@
   }
 
   @if (!mesPacks().length && !packCode()) {
-    <p class="astuce">Pas encore de pack ? <a routerLink="/packs">Découvrez nos packs</a> : vos places reviennent moins cher.</p>
+    <p class="astuce">
+      Pas encore de pack ? <a routerLink="/packs">Découvrez nos packs</a> : vos places reviennent
+      moins cher.
+    </p>
   }
 </fieldset>

@@ -38,12 +38,21 @@ describe('ReservationService', () => {
   const consommer = vi.fn();
   const recrediter = vi.fn();
 
-  const place = (siege: string, tarifId: PlaceReservee['tarifId'] = 'plein', prix = 11.5): PlaceReservee => ({
+  const place = (
+    siege: string,
+    tarifId: PlaceReservee['tarifId'] = 'plein',
+    prix = 11.5,
+  ): PlaceReservee => ({
     siege,
     tarifId,
     prix,
   });
-  const carte: CarteBancaire = { titulaire: 'A B', numero: '4242424242424242', expiration: '12/40', cvc: '123' };
+  const carte: CarteBancaire = {
+    titulaire: 'A B',
+    numero: '4242424242424242',
+    expiration: '12/40',
+    cvc: '123',
+  };
   const paiementEnLigne: Paiement = {
     montant: 20.5,
     carte: { marque: 'Visa', derniersChiffres: '4242' },
@@ -85,7 +94,12 @@ describe('ReservationService', () => {
     patch.flush({});
 
     const post = httpMock.expectOne({ method: 'POST', url: `${url}/reservations` });
-    expect(post.request.body).toMatchObject({ userId: 3, seanceId: 7, sieges: ['C4', 'C5'], total: 23 });
+    expect(post.request.body).toMatchObject({
+      userId: 3,
+      seanceId: 7,
+      sieges: ['C4', 'C5'],
+      total: 23,
+    });
     post.flush({ ...post.request.body, id: 12 });
 
     expect(id).toBe(12);
@@ -93,7 +107,9 @@ describe('ReservationService', () => {
 
   it('refuse si un siège a été pris entre-temps, sans rien modifier', () => {
     let erreur: unknown;
-    service.reserver(7, commande(place('A1'), place('C4'))).subscribe({ error: (e) => (erreur = e) });
+    service
+      .reserver(7, commande(place('A1'), place('C4')))
+      .subscribe({ error: (e) => (erreur = e) });
 
     httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
 
@@ -105,7 +121,9 @@ describe('ReservationService', () => {
     let erreur: unknown;
     service.reserver(7, commande(place('C4'))).subscribe({ error: (e) => (erreur = e) });
 
-    httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush({ ...seance, date: '2020-01-01' });
+    httpMock
+      .expectOne((r) => r.url === `${url}/seances/7`)
+      .flush({ ...seance, date: '2020-01-01' });
 
     expect(erreur).toBeInstanceOf(SeanceCommenceeError);
     expect(payer).not.toHaveBeenCalled();
@@ -130,7 +148,9 @@ describe('ReservationService', () => {
 
   it('enregistre les tarifs et le total avec la réservation', () => {
     payer.mockReturnValue(of(paiementEnLigne));
-    service.reserver(7, commande(place('C4', 'plein', 11.5), place('C5', 'enfant', 6.5))).subscribe();
+    service
+      .reserver(7, commande(place('C4', 'plein', 11.5), place('C5', 'enfant', 6.5)))
+      .subscribe();
 
     httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
     httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
@@ -149,9 +169,7 @@ describe('ReservationService', () => {
 
   it('paie en ligne après avoir bloqué les sièges, sans jamais enregistrer la carte', () => {
     payer.mockReturnValue(of(paiementEnLigne));
-    service
-      .reserver(7, commande(place('C4'), place('C5', 'etudiant', 9)))
-      .subscribe();
+    service.reserver(7, commande(place('C4'), place('C5', 'etudiant', 9))).subscribe();
 
     httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
     // Les sièges sont bloqués avant le débit
@@ -169,9 +187,7 @@ describe('ReservationService', () => {
   it('libère les sièges et ne crée aucune réservation si le paiement est refusé', () => {
     payer.mockReturnValue(throwError(() => new PaiementRefuseError()));
     let erreur: unknown;
-    service
-      .reserver(7, commande(place('C4')))
-      .subscribe({ error: (e) => (erreur = e) });
+    service.reserver(7, commande(place('C4'))).subscribe({ error: (e) => (erreur = e) });
 
     httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
     httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
@@ -187,9 +203,7 @@ describe('ReservationService', () => {
   it('rembourse la carte si la réservation échoue après le paiement', () => {
     payer.mockReturnValue(of(paiementEnLigne));
     let echec = false;
-    service
-      .reserver(7, commande(place('C4')))
-      .subscribe({ error: () => (echec = true) });
+    service.reserver(7, commande(place('C4'))).subscribe({ error: () => (echec = true) });
 
     httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
     httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
@@ -212,7 +226,9 @@ describe('ReservationService', () => {
     httpMock.expectOne(`${url}/salles`).flush([{ id: 1, nom: 'Salle 3' }]);
     httpMock.expectOne(`${url}/cinemas`).flush([{ id: 1, nom: 'Ciné Star' }]);
 
-    expect(resultat).toMatchObject([{ id: 1, seance: { salle: { nom: 'Salle 3' }, cinema: { nom: 'Ciné Star' } } }]);
+    expect(resultat).toMatchObject([
+      { id: 1, seance: { salle: { nom: 'Salle 3' }, cinema: { nom: 'Ciné Star' } } },
+    ]);
   });
 
   it('getMesReservations renvoie une liste vide quand json-server répond 403', () => {
@@ -236,7 +252,9 @@ describe('ReservationService', () => {
 
     httpMock.expectOne({ method: 'DELETE', url: `${url}/reservations/5` }).flush({});
     // Entre-temps, quelqu'un d'autre a réservé D1 : il doit rester pris
-    httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush({ ...seance, siegesPris: ['A1', 'C4', 'C5', 'D1'] });
+    httpMock
+      .expectOne((r) => r.url === `${url}/seances/7`)
+      .flush({ ...seance, siegesPris: ['A1', 'C4', 'C5', 'D1'] });
 
     const patch = httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` });
     expect(patch.request.body).toEqual({ siegesPris: ['A1', 'D1'] });
@@ -246,7 +264,10 @@ describe('ReservationService', () => {
   });
 
   describe('avec un pack', () => {
-    const avecPack = (siege: string, tarifId: PlaceReservee['tarifId'] = 'plein'): PlaceReservee => ({
+    const avecPack = (
+      siege: string,
+      tarifId: PlaceReservee['tarifId'] = 'plein',
+    ): PlaceReservee => ({
       siege,
       tarifId,
       prix: 0,
@@ -255,7 +276,9 @@ describe('ReservationService', () => {
 
     it('réserve sans passer par la banque quand le pack couvre toutes les places', () => {
       let id: number | undefined;
-      service.reserver(7, { places: [avecPack('C4'), avecPack('C5')] }).subscribe((r) => (id = r.id));
+      service
+        .reserver(7, { places: [avecPack('C4'), avecPack('C5')] })
+        .subscribe((r) => (id = r.id));
 
       httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
       httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
@@ -284,7 +307,9 @@ describe('ReservationService', () => {
     it('rend ses places au pack et libère les sièges si le paiement du reste est refusé', () => {
       payer.mockReturnValue(throwError(() => new PaiementRefuseError()));
       let erreur: unknown;
-      service.reserver(7, commande(avecPack('C4'), place('C5'))).subscribe({ error: (e) => (erreur = e) });
+      service
+        .reserver(7, commande(avecPack('C4'), place('C5')))
+        .subscribe({ error: (e) => (erreur = e) });
 
       httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
       httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
@@ -297,7 +322,9 @@ describe('ReservationService', () => {
 
     it('ne paie rien et libère les sièges si le pack n’a plus assez de places', () => {
       consommer.mockReturnValue(throwError(() => new Error('Pas assez de places dans le pack')));
-      service.reserver(7, commande(avecPack('C4'), place('C5'))).subscribe({ error: () => undefined });
+      service
+        .reserver(7, commande(avecPack('C4'), place('C5')))
+        .subscribe({ error: () => undefined });
 
       httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush(seance);
       httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
@@ -321,7 +348,9 @@ describe('ReservationService', () => {
         .subscribe();
 
       httpMock.expectOne({ method: 'DELETE', url: `${url}/reservations/5` }).flush({});
-      httpMock.expectOne((r) => r.url === `${url}/seances/7`).flush({ ...seance, siegesPris: ['C4', 'C5', 'C6'] });
+      httpMock
+        .expectOne((r) => r.url === `${url}/seances/7`)
+        .flush({ ...seance, siegesPris: ['C4', 'C5', 'C6'] });
       httpMock.expectOne({ method: 'PATCH', url: `${url}/seances/7` }).flush({});
 
       expect(recrediter).toHaveBeenCalledWith(4, 2);

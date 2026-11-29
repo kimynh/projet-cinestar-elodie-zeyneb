@@ -36,7 +36,6 @@ export class Home {
     'Moins de 14 ans 6,50 €',
   ];
 
-
   // Les 5 premiers films qui ont une image de fond et une affiche défilent en haut de page
   protected vedettes = computed(() =>
     this.films()

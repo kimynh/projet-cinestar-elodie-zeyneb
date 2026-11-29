@@ -1,4 +1,13 @@
-import { Component, ElementRef, afterNextRender, computed, inject, input, output, viewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 // Fenêtre plein écran qui lit la bande-annonce YouTube, comme sur un écran de cinéma

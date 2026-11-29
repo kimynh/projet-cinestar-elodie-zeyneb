@@ -62,7 +62,9 @@ export class PackService {
   readonly mesPacks = this.liste.asReadonly();
 
   // Ceux qu'il peut utiliser pour payer une réservation (pas les packs achetés pour être offerts)
-  readonly utilisables = computed(() => this.liste().filter((p) => !p.aOffrir && packUtilisable(p)));
+  readonly utilisables = computed(() =>
+    this.liste().filter((p) => !p.aOffrir && packUtilisable(p)),
+  );
 
   constructor() {
     // À la connexion on charge les packs, à la déconnexion on les vide
@@ -82,7 +84,9 @@ export class PackService {
 
   charger(): Observable<PackAchete[]> {
     return this.http
-      .get<PackAchete[]>(this.url, { params: { userId: this.auth.currentUser()!.id, _sort: 'acheteLe', _order: 'desc' } })
+      .get<PackAchete[]>(this.url, {
+        params: { userId: this.auth.currentUser()!.id, _sort: 'acheteLe', _order: 'desc' },
+      })
       .pipe(tap((packs) => this.liste.set(packs)));
   }
 
@@ -162,7 +166,11 @@ export class PackService {
   recrediter(packId: number, nombre: number): Observable<PackAchete> {
     return this.http
       .get<PackAchete>(`${this.url}/${packId}`)
-      .pipe(switchMap((pack) => this.majPlaces(pack, Math.min(pack.places, pack.placesRestantes + nombre))));
+      .pipe(
+        switchMap((pack) =>
+          this.majPlaces(pack, Math.min(pack.places, pack.placesRestantes + nombre)),
+        ),
+      );
   }
 
   private majPlaces(pack: PackAchete, placesRestantes: number) {

@@ -17,7 +17,9 @@
     <div class="etat-vide">
       <span class="emoji">⏰</span>
       <p>Trop tard, cette séance a déjà commencé. Choisissez un autre horaire !</p>
-      <a class="bouton-or" [routerLink]="['/film', seance()!.tmdbId]" fragment="seances">Voir les prochaines séances</a>
+      <a class="bouton-or" [routerLink]="['/film', seance()!.tmdbId]" fragment="seances"
+        >Voir les prochaines séances</a
+      >
     </div>
   } @else {
     @let s = seance()!;
@@ -30,7 +32,8 @@
         <h1>Choisissez vos places</h1>
         @if (s.salle; as salle) {
           <p class="texte-doux">
-            {{ salle.nom }} · {{ salle.rangees * salle.siegesParRangee - s.siegesPris.length }} places libres
+            {{ salle.nom }} ·
+            {{ salle.rangees * salle.siegesParRangee - s.siegesPris.length }} places libres
           </p>
           <app-seat-map
             [rangees]="salle.rangees"
@@ -51,7 +54,9 @@
             </li>
           }
         </ul>
-        <p class="tarifs__note">Un justificatif peut vous être demandé à l’entrée pour les tarifs réduits.</p>
+        <p class="tarifs__note">
+          Un justificatif peut vous être demandé à l’entrée pour les tarifs réduits.
+        </p>
       </section>
 
       <aside class="carte recap">
@@ -91,7 +96,9 @@
                     (change)="changerTarif(p.siege, choix.value)"
                   >
                     @for (t of tarifs; track t.id) {
-                      <option [value]="t.id" [selected]="t.id === p.tarifId">{{ t.libelle }}</option>
+                      <option [value]="t.id" [selected]="t.id === p.tarifId">
+                        {{ t.libelle }}
+                      </option>
                     }
                   </select>
                   @if (p.packId) {
@@ -116,15 +123,22 @@
           <p class="erreur" role="alert">{{ erreur() }}</p>
         }
 
-        <button type="button" class="bouton-or" [disabled]="!places().length || enCours()" (click)="valider()">
+        <button
+          type="button"
+          class="bouton-or"
+          [disabled]="!places().length || enCours()"
+          (click)="valider()"
+        >
           @if (enCours()) {
             <span class="material-symbols-outlined">hourglass_top</span> Réservation en cours…
           } @else if (!places().length) {
             <span class="material-symbols-outlined">local_activity</span> Réserver
           } @else if (total() === 0) {
-            <span class="material-symbols-outlined">confirmation_number</span> Réserver avec mon pack
+            <span class="material-symbols-outlined">confirmation_number</span> Réserver avec mon
+            pack
           } @else {
-            <span class="material-symbols-outlined">lock</span> Payer {{ total() | currency: 'EUR' }}
+            <span class="material-symbols-outlined">lock</span> Payer
+            {{ total() | currency: 'EUR' }}
           }
         </button>
       </aside>

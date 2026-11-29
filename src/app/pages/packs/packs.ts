@@ -1,7 +1,23 @@
-import { Component, DestroyRef, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { PACKS, Pack, PackAchete, economie, prixParPlace, trouverPack } from '../../core/models/pack.model';
+import {
+  PACKS,
+  Pack,
+  PackAchete,
+  economie,
+  prixParPlace,
+  trouverPack,
+} from '../../core/models/pack.model';
 import { CarteBancaire } from '../../core/models/paiement.model';
 import { AuthService } from '../../core/services/auth.service';
 import {
@@ -108,7 +124,9 @@ export class Packs {
       next: (pack) => {
         this.activationEnCours.set(false);
         champ.value = '';
-        this.afficher(`${trouverPack(pack.formule).emoji} ${trouverPack(pack.formule).nom} ajouté à votre compte !`);
+        this.afficher(
+          `${trouverPack(pack.formule).emoji} ${trouverPack(pack.formule).nom} ajouté à votre compte !`,
+        );
       },
       error: (err) => {
         this.activationEnCours.set(false);

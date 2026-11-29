@@ -8,7 +8,13 @@ import { PackAchete } from '../models/pack.model';
 import { AuthService } from './auth.service';
 import { PaiementRefuseError, PaiementService } from './paiement.service';
 
-import { CodeInconnuError, PackDejaDansLeCompteError, PackInsuffisantError, PackInutilisableError, PackService } from './pack.service';
+import {
+  CodeInconnuError,
+  PackDejaDansLeCompteError,
+  PackInsuffisantError,
+  PackInutilisableError,
+  PackService,
+} from './pack.service';
 
 describe('PackService', () => {
   let service: PackService;
@@ -60,10 +66,19 @@ describe('PackService', () => {
 
       expect(payer).toHaveBeenCalledWith(carte, 54);
       const post = httpMock.expectOne({ method: 'POST', url });
-      expect(post.request.body).toMatchObject({ userId: 3, formule: 'noel', places: 6, placesRestantes: 6, aOffrir: true });
+      expect(post.request.body).toMatchObject({
+        userId: 3,
+        formule: 'noel',
+        places: 6,
+        placesRestantes: 6,
+        aOffrir: true,
+      });
       expect(post.request.body.code).toMatch(/^CS-/);
       // Valable un an
-      expect(new Date(post.request.body.expireLe).getFullYear() - new Date(post.request.body.acheteLe).getFullYear()).toBe(1);
+      expect(
+        new Date(post.request.body.expireLe).getFullYear() -
+          new Date(post.request.body.acheteLe).getFullYear(),
+      ).toBe(1);
       post.flush({ ...post.request.body, id: 9 });
 
       expect(achete?.id).toBe(9);
@@ -102,7 +117,11 @@ describe('PackService', () => {
 
     it('refuse un code inconnu, un pack épuisé ou expiré', () => {
       const erreurs: unknown[] = [];
-      for (const reponse of [[], [packAchete({ placesRestantes: 0 })], [packAchete({ expireLe: '2020-01-01' })]]) {
+      for (const reponse of [
+        [],
+        [packAchete({ placesRestantes: 0 })],
+        [packAchete({ expireLe: '2020-01-01' })],
+      ]) {
         service.trouverParCode('CS-AAAA-BBBB').subscribe({ error: (e) => erreurs.push(e) });
         httpMock.expectOne((r) => r.params.has('code')).flush(reponse);
       }
@@ -113,7 +132,9 @@ describe('PackService', () => {
 
     it('active un pack offert : il passe dans le compte de la personne', () => {
       service.activer('CS-AAAA-BBBB').subscribe();
-      httpMock.expectOne((r) => r.params.has('code')).flush([packAchete({ userId: 8, aOffrir: true })]);
+      httpMock
+        .expectOne((r) => r.params.has('code'))
+        .flush([packAchete({ userId: 8, aOffrir: true })]);
 
       const patch = httpMock.expectOne({ method: 'PATCH', url: `${url}/9` });
       expect(patch.request.body).toEqual({ userId: 3, aOffrir: false });
@@ -134,7 +155,9 @@ describe('PackService', () => {
     it('décompte à partir du nombre de places relu juste avant', () => {
       service.consommer(9, 2).subscribe();
       // Entre-temps, une place a servi ailleurs : il en reste 5, pas 6
-      httpMock.expectOne({ method: 'GET', url: `${url}/9` }).flush(packAchete({ placesRestantes: 5 }));
+      httpMock
+        .expectOne({ method: 'GET', url: `${url}/9` })
+        .flush(packAchete({ placesRestantes: 5 }));
       const patch = httpMock.expectOne({ method: 'PATCH', url: `${url}/9` });
       expect(patch.request.body).toEqual({ placesRestantes: 3 });
       patch.flush({ placesRestantes: 3 });
@@ -143,7 +166,9 @@ describe('PackService', () => {
     it('refuse s’il ne reste pas assez de places', () => {
       let erreur: unknown;
       service.consommer(9, 3).subscribe({ error: (e) => (erreur = e) });
-      httpMock.expectOne({ method: 'GET', url: `${url}/9` }).flush(packAchete({ placesRestantes: 2 }));
+      httpMock
+        .expectOne({ method: 'GET', url: `${url}/9` })
+        .flush(packAchete({ placesRestantes: 2 }));
 
       expect(erreur).toBeInstanceOf(PackInsuffisantError);
       httpMock.expectNone({ method: 'PATCH', url: `${url}/9` });
@@ -151,7 +176,9 @@ describe('PackService', () => {
 
     it('recrédite sans dépasser la taille du pack', () => {
       service.recrediter(9, 3).subscribe();
-      httpMock.expectOne({ method: 'GET', url: `${url}/9` }).flush(packAchete({ placesRestantes: 5 }));
+      httpMock
+        .expectOne({ method: 'GET', url: `${url}/9` })
+        .flush(packAchete({ placesRestantes: 5 }));
       const patch = httpMock.expectOne({ method: 'PATCH', url: `${url}/9` });
       expect(patch.request.body).toEqual({ placesRestantes: 6 });
       patch.flush({ placesRestantes: 6 });

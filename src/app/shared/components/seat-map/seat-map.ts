@@ -21,7 +21,9 @@ export class SeatMap {
   protected lettres = computed(() =>
     Array.from({ length: this.rangees() }, (_, i) => String.fromCharCode(65 + i)),
   );
-  protected numeros = computed(() => Array.from({ length: this.siegesParRangee() }, (_, i) => i + 1));
+  protected numeros = computed(() =>
+    Array.from({ length: this.siegesParRangee() }, (_, i) => i + 1),
+  );
 
   protected estPris(siege: string) {
     return this.siegesPris().includes(siege);

@@ -55,6 +55,8 @@ describe('CarnetService', () => {
     service.classer(7, 'a-voir').subscribe();
     service.classer(7, 'a-voir').subscribe();
 
-    httpMock.expectOne({ method: 'POST', url }).flush({ id: 1, userId: 3, tmdbId: 7, statut: 'a-voir', modifieLe: '' });
+    httpMock
+      .expectOne({ method: 'POST', url })
+      .flush({ id: 1, userId: 3, tmdbId: 7, statut: 'a-voir', modifieLe: '' });
   });
 });

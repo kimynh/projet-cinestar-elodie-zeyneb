@@ -1,4 +1,13 @@
-import { PackAchete, couvrirAvecPack, economie, genererCode, normaliserCode, packUtilisable, prixParPlace, trouverPack } from './pack.model';
+import {
+  PackAchete,
+  couvrirAvecPack,
+  economie,
+  genererCode,
+  normaliserCode,
+  packUtilisable,
+  prixParPlace,
+  trouverPack,
+} from './pack.model';
 
 describe('pack.model', () => {
   const pack = (placesRestantes: number, expireLe = '2099-01-01'): PackAchete =>

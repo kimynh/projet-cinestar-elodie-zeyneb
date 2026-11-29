@@ -52,9 +52,7 @@ describe('PaiementService', () => {
 
   it('rembourse', () => {
     let fini = false;
-    service
-      .rembourser({ montant: 23 })
-      .subscribe(() => (fini = true));
+    service.rembourser({ montant: 23 }).subscribe(() => (fini = true));
 
     vi.advanceTimersByTime(500);
 

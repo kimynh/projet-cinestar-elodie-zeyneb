@@ -35,9 +35,14 @@
       <p class="erreur">{{ erreur() }}</p>
     }
 
-    <button type="submit" class="bouton-or" [disabled]="form.invalid || enCours()">Créer mon compte</button>
+    <button type="submit" class="bouton-or" [disabled]="form.invalid || enCours()">
+      Créer mon compte
+    </button>
 
-    <p class="carte-auth__bas">Déjà un compte ? <a routerLink="/connexion" [queryParams]="{ retour: retour() }">Se connecter</a></p>
+    <p class="carte-auth__bas">
+      Déjà un compte ?
+      <a routerLink="/connexion" [queryParams]="{ retour: retour() }">Se connecter</a>
+    </p>
   </form>
 </div>
 

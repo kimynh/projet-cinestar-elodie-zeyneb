@@ -1,7 +1,11 @@
 <article class="billet">
   <div class="billet__principal">
     @if (affiche(); as src) {
-      <img class="billet__affiche" [src]="src" [alt]="'Affiche de ' + (film()?.title ?? 'votre film')" />
+      <img
+        class="billet__affiche"
+        [src]="src"
+        [alt]="'Affiche de ' + (film()?.title ?? 'votre film')"
+      />
     }
     <div class="billet__infos">
       <p class="billet__surtitre">Billet · Ciné Star</p>
@@ -33,7 +37,13 @@
   </div>
 
   <div class="billet__talon">
-    <svg class="code-barres" viewBox="0 0 96 40" preserveAspectRatio="none" role="img" [attr.aria-label]="'Code-barres ' + numero()">
+    <svg
+      class="code-barres"
+      viewBox="0 0 96 40"
+      preserveAspectRatio="none"
+      role="img"
+      [attr.aria-label]="'Code-barres ' + numero()"
+    >
       @for (b of barres(); track b.x) {
         <rect [attr.x]="b.x" y="0" [attr.width]="b.largeur" height="40" />
       }

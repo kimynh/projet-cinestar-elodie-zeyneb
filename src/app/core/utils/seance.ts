@@ -43,7 +43,8 @@ export function delaiAvantSeance(seance: Seance, maintenant = new Date()): strin
 
 // Moins d'une heure avant la séance : il est temps d'y aller
 export function seanceImminente(seance: Seance, maintenant = new Date()): boolean {
-  const minutes = (new Date(`${seance.date}T${seance.heure}`).getTime() - maintenant.getTime()) / 60000;
+  const minutes =
+    (new Date(`${seance.date}T${seance.heure}`).getTime() - maintenant.getTime()) / 60000;
   return minutes > 0 && minutes < 60;
 }
 

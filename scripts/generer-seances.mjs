@@ -149,7 +149,11 @@ export function genererSeances({ films, salles = SALLES, debut, jours, graine = 
           (horaires.get(cle(f)) ?? []).some((h) => Math.abs(h - debutSeance) < ECART_MEME_FILM);
 
         let film = rotation[compteur++ % rotation.length];
-        for (let essai = 0; essai < rotation.length && films.length > 1 && tropProche(film); essai++) {
+        for (
+          let essai = 0;
+          essai < rotation.length && films.length > 1 && tropProche(film);
+          essai++
+        ) {
           film = rotation[compteur++ % rotation.length];
         }
         precedent = film.id;
@@ -205,7 +209,9 @@ function lireArguments(argv) {
     }
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(args.debut ?? '') || ajouterJours(args.debut, 0) !== args.debut) {
-    throw new ErreurUtilisateur('--debut doit être une vraie date au format AAAA-MM-JJ (ex. 2026-12-02).');
+    throw new ErreurUtilisateur(
+      '--debut doit être une vraie date au format AAAA-MM-JJ (ex. 2026-12-02).',
+    );
   }
   if (!Number.isInteger(args.jours) || args.jours < 1 || args.jours > 30) {
     throw new ErreurUtilisateur('--jours doit être un nombre entier entre 1 et 30.');
@@ -233,7 +239,7 @@ async function lireConfigurationTmdb() {
   const url = texte.match(/tmdbUrl:\s*['"]([^'"]*)['"]/)?.[1] ?? 'https://api.themoviedb.org/3';
   if (!token || token === 'TON_TOKEN') {
     throw new ErreurUtilisateur(
-      "Token TMDB introuvable. Collez-le dans src/environments/environment.ts (champ tmdbToken).",
+      'Token TMDB introuvable. Collez-le dans src/environments/environment.ts (champ tmdbToken).',
     );
   }
   return { token, url: url.replace(/\/$/, '') };
@@ -251,7 +257,9 @@ async function appelTmdb(config, chemin, params = {}) {
     throw new ErreurUtilisateur('Impossible de joindre TMDB. Vérifiez votre connexion Internet.');
   }
   if (reponse.status === 401) {
-    throw new ErreurUtilisateur('TMDB refuse le token (erreur 401). Vérifiez tmdbToken dans environment.ts.');
+    throw new ErreurUtilisateur(
+      'TMDB refuse le token (erreur 401). Vérifiez tmdbToken dans environment.ts.',
+    );
   }
   if (!reponse.ok) throw new ErreurUtilisateur(`TMDB a répondu avec l'erreur ${reponse.status}.`);
   return reponse.json();
@@ -268,7 +276,9 @@ async function chargerFilmsALAffiche(config) {
   // La liste ne donne pas la durée : on la demande film par film (en parallèle)
   return Promise.all(
     films.map(async (f) => {
-      const detail = await appelTmdb(config, `/movie/${f.id}`, { language: 'fr-FR' }).catch(() => null);
+      const detail = await appelTmdb(config, `/movie/${f.id}`, { language: 'fr-FR' }).catch(
+        () => null,
+      );
       return {
         id: f.id,
         titre: f.title,
@@ -293,8 +303,8 @@ async function main() {
 
   if (!args.forcer && (await apiEnCours())) {
     throw new ErreurUtilisateur(
-      "Un serveur répond sur http://localhost:3000. Arrêtez « npm start » (Ctrl + C) puis relancez cette commande, " +
-        "sinon le serveur écraserait db.json. (--forcer pour ignorer cette vérification)",
+      'Un serveur répond sur http://localhost:3000. Arrêtez « npm start » (Ctrl + C) puis relancez cette commande, ' +
+        'sinon le serveur écraserait db.json. (--forcer pour ignorer cette vérification)',
     );
   }
 
@@ -302,7 +312,9 @@ async function main() {
   try {
     db = JSON.parse(await readFile(FICHIER_DB, 'utf8'));
   } catch {
-    throw new ErreurUtilisateur('db.json introuvable ou illisible. Lancez la commande depuis la racine du projet.');
+    throw new ErreurUtilisateur(
+      'db.json introuvable ou illisible. Lancez la commande depuis la racine du projet.',
+    );
   }
 
   const nbReservations = db.reservations?.length ?? 0;
@@ -330,9 +342,13 @@ async function main() {
   for (const s of seances) parFilm.set(s.tmdbId, (parFilm.get(s.tmdbId) ?? 0) + 1);
   const fin = ajouterJours(args.debut, args.jours - 1);
   console.log(`\n✅ ${seances.length} séances écrites dans db.json, du ${args.debut} au ${fin}.`);
-  console.log(`   ${films.length} films · ${CINEMAS.length} cinéma${CINEMAS.length > 1 ? 's' : ''} · ${SALLES.length} salles\n`);
+  console.log(
+    `   ${films.length} films · ${CINEMAS.length} cinéma${CINEMAS.length > 1 ? 's' : ''} · ${SALLES.length} salles\n`,
+  );
   for (const f of films) {
-    console.log(`   ${String(parFilm.get(f.id) ?? 0).padStart(3)} séances · ${f.titre} (${f.runtime} min)`);
+    console.log(
+      `   ${String(parFilm.get(f.id) ?? 0).padStart(3)} séances · ${f.titre} (${f.runtime} min)`,
+    );
   }
   console.log('\nVous pouvez relancer « npm start ».');
 }

@@ -6,7 +6,9 @@
   } @else if (erreur()) {
     <div class="etat-vide">
       <span class="emoji">📡</span>
-      <p>Impossible de charger vos favoris. Vérifiez que l’application est lancée avec « npm start ».</p>
+      <p>
+        Impossible de charger vos favoris. Vérifiez que l’application est lancée avec « npm start ».
+      </p>
       <button type="button" class="bouton-contour" (click)="charger()">Réessayer</button>
     </div>
   } @else if (favoris().length) {

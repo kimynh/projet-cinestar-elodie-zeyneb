@@ -130,7 +130,8 @@ export function packUtilisable(pack: PackAchete, maintenant = new Date()): boole
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 export function genererCode(aleatoire: () => number = Math.random): string {
-  const bloc = () => Array.from({ length: 4 }, () => ALPHABET[Math.floor(aleatoire() * ALPHABET.length)]).join('');
+  const bloc = () =>
+    Array.from({ length: 4 }, () => ALPHABET[Math.floor(aleatoire() * ALPHABET.length)]).join('');
   return `CS-${bloc()}-${bloc()}`;
 }
 
@@ -138,12 +139,17 @@ export function genererCode(aleatoire: () => number = Math.random): string {
 export function normaliserCode(saisie: string): string {
   const c = saisie.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const sansPrefixe = c.startsWith('CS') ? c.slice(2) : c;
-  return sansPrefixe.length === 8 ? `CS-${sansPrefixe.slice(0, 4)}-${sansPrefixe.slice(4)}` : saisie.trim().toUpperCase();
+  return sansPrefixe.length === 8
+    ? `CS-${sansPrefixe.slice(0, 4)}-${sansPrefixe.slice(4)}`
+    : saisie.trim().toUpperCase();
 }
 
 // Applique un pack à des places : chaque place du pack couvre un siège, quel que soit son tarif.
 // S'il reste moins de places dans le pack que de sièges, il couvre les plus chers (le plus avantageux).
-export function couvrirAvecPack<T extends { prix: number; packId?: number }>(places: T[], pack: PackAchete | null): T[] {
+export function couvrirAvecPack<T extends { prix: number; packId?: number }>(
+  places: T[],
+  pack: PackAchete | null,
+): T[] {
   if (!pack) {
     return places;
   }

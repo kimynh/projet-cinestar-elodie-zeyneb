@@ -6,10 +6,13 @@
     <p class="surtitre">Cartes cadeaux · Noël</p>
     <h1>Offrez du cinéma pour Noël</h1>
     <p class="banniere__texte">
-      Six places valables un an, sur toutes les séances. On l’achète en deux minutes, on l’offre avec un simple code.
+      Six places valables un an, sur toutes les séances. On l’achète en deux minutes, on l’offre
+      avec un simple code.
     </p>
     <div class="banniere__actions">
-      <button type="button" class="bouton-or" (click)="acheter(catalogue[0], true)">Offrir le Pack Noël · {{ catalogue[0].prix | currency: 'EUR' }}</button>
+      <button type="button" class="bouton-or" (click)="acheter(catalogue[0], true)">
+        Offrir le Pack Noël · {{ catalogue[0].prix | currency: 'EUR' }}
+      </button>
     </div>
   </div>
 </section>
@@ -29,7 +32,10 @@
   <header class="entete">
     <p class="surtitre">Packs & cartes</p>
     <h2>Le cinéma à prix doux, toute l’année</h2>
-    <p class="texte-doux">Des places valables un an sur toutes les séances. Gardez-les pour vous, ou offrez-les : un code suffit.</p>
+    <p class="texte-doux">
+      Des places valables un an sur toutes les séances. Gardez-les pour vous, ou offrez-les : un
+      code suffit.
+    </p>
   </header>
 
   <div class="catalogue">
@@ -101,7 +107,9 @@
       <div class="etat-vide">
         <span class="emoji">🔒</span>
         <p>Connectez-vous pour voir vos packs et activer un code cadeau.</p>
-        <a routerLink="/connexion" [queryParams]="{ retour: '/packs' }" class="bouton-or">Se connecter</a>
+        <a routerLink="/connexion" [queryParams]="{ retour: '/packs' }" class="bouton-or"
+          >Se connecter</a
+        >
       </div>
     }
   </section>
@@ -126,15 +134,18 @@
       <app-carte-cadeau class="achete__carte" [pack]="p" />
       <p class="texte-doux">
         @if (p.aOffrir) {
-          Donnez le code <strong>{{ p.code }}</strong> à la personne de votre choix : elle l’active dans « Mes packs »,
-          ou le saisit directement au moment de payer sa réservation.
+          Donnez le code <strong>{{ p.code }}</strong> à la personne de votre choix : elle l’active
+          dans « Mes packs », ou le saisit directement au moment de payer sa réservation.
         } @else {
-          Vos places sont prêtes : choisissez une séance, puis sélectionnez ce pack au moment de payer.
+          Vos places sont prêtes : choisissez une séance, puis sélectionnez ce pack au moment de
+          payer.
         }
       </p>
       <div class="achete__actions">
         <a routerLink="/" class="bouton-or" (click)="fenetre.close()">Choisir un film</a>
-        <button type="button" class="bouton-contour" (click)="fenetre.close()" autofocus>Fermer</button>
+        <button type="button" class="bouton-contour" (click)="fenetre.close()" autofocus>
+          Fermer
+        </button>
       </div>
     </div>
   }

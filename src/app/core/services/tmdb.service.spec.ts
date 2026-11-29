@@ -9,9 +9,16 @@ describe('TmdbService', () => {
   let service: TmdbService;
   let httpMock: HttpTestingController;
 
-  const video = (key: string, type: string, official = true, site = 'YouTube'): Video => ({ key, type, official, site });
+  const video = (key: string, type: string, official = true, site = 'YouTube'): Video => ({
+    key,
+    type,
+    official,
+    site,
+  });
   const requeteVideos = (langue: string | null) =>
-    httpMock.expectOne((r) => r.url.endsWith('/movie/7/videos') && r.params.get('language') === langue);
+    httpMock.expectOne(
+      (r) => r.url.endsWith('/movie/7/videos') && r.params.get('language') === langue,
+    );
 
   beforeEach(() => {
     TestBed.configureTestingModule({

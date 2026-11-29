@@ -20,8 +20,18 @@ export interface CategorieCarnet {
 
 // Les catégories du carnet, dans l'ordre d'affichage
 export const CATEGORIES_CARNET: readonly CategorieCarnet[] = [
-  { id: 'a-voir', emoji: '🍿', libelle: 'À voir', vide: 'Notez ici les films que vous ne voulez pas rater.' },
-  { id: 'adore', emoji: '😍', libelle: 'Adoré', vide: 'Vos coups de cœur de cinéma apparaîtront ici.' },
+  {
+    id: 'a-voir',
+    emoji: '🍿',
+    libelle: 'À voir',
+    vide: 'Notez ici les films que vous ne voulez pas rater.',
+  },
+  {
+    id: 'adore',
+    emoji: '😍',
+    libelle: 'Adoré',
+    vide: 'Vos coups de cœur de cinéma apparaîtront ici.',
+  },
   { id: 'sympa', emoji: '🙂', libelle: 'Sympa', vide: 'Les films agréables, sans plus.' },
   {
     id: 'deconseille',

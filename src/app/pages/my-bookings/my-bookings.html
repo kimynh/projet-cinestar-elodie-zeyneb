@@ -6,7 +6,10 @@
   } @else if (erreur()) {
     <div class="etat-vide">
       <span class="emoji">📡</span>
-      <p>Impossible de charger vos réservations. Vérifiez que l’application est lancée avec « npm start ».</p>
+      <p>
+        Impossible de charger vos réservations. Vérifiez que l’application est lancée avec « npm
+        start ».
+      </p>
       <button type="button" class="bouton-contour" (click)="charger()">Réessayer</button>
     </div>
   } @else {
@@ -52,7 +55,13 @@
         } @empty {
           <div class="etat-vide">
             <span class="emoji">🎟️</span>
-            <p>{{ historique().length ? 'Aucune séance à venir pour le moment.' : 'Aucune réservation pour le moment.' }}</p>
+            <p>
+              {{
+                historique().length
+                  ? 'Aucune séance à venir pour le moment.'
+                  : 'Aucune réservation pour le moment.'
+              }}
+            </p>
             <a routerLink="/" class="bouton-or">Voir les films à l'affiche</a>
           </div>
         }
@@ -84,7 +93,11 @@
           @for (mois of historiqueParMois(); track mois.cle) {
             <h2 class="mois">{{ mois.premierJour | date: 'MMMM y' }}</h2>
             @for (r of mois.reservations; track r.id) {
-              <app-carte-reservation [reservation]="r" [film]="filmDe(r)" (voirBillet)="voirBillet(r)" />
+              <app-carte-reservation
+                [reservation]="r"
+                [film]="filmDe(r)"
+                (voirBillet)="voirBillet(r)"
+              />
             }
           }
         } @else {
@@ -99,7 +112,12 @@
 </div>
 
 @if (aAnnuler(); as r) {
-  <app-annulation [reservation]="r" [film]="filmDe(r)" (annulee)="apresAnnulation($event)" (fermer)="aAnnuler.set(null)" />
+  <app-annulation
+    [reservation]="r"
+    [film]="filmDe(r)"
+    (annulee)="apresAnnulation($event)"
+    (fermer)="aAnnuler.set(null)"
+  />
 }
 
 @if (message(); as texte) {
@@ -107,11 +125,23 @@
 }
 
 <!-- Billet électronique à présenter à l'entrée -->
-<dialog #fenetre class="e-billet" aria-labelledby="titre-e-billet" (close)="billetOuvert.set(null)" (click)="$event.target === fenetre && fenetre.close()">
+<dialog
+  #fenetre
+  class="e-billet"
+  aria-labelledby="titre-e-billet"
+  (close)="billetOuvert.set(null)"
+  (click)="$event.target === fenetre && fenetre.close()"
+>
   @if (billetOuvert(); as r) {
     <div class="e-billet__contenu">
       <p class="e-billet__surtitre" id="titre-e-billet">✦ Billet électronique ✦</p>
-      <app-billet class="e-billet__billet" format="vertical" [reservation]="r" [seance]="r.seance!" [film]="filmDe(r)" />
+      <app-billet
+        class="e-billet__billet"
+        format="vertical"
+        [reservation]="r"
+        [seance]="r.seance!"
+        [film]="filmDe(r)"
+      />
       <p class="texte-doux">Présentez ce code-barres à l’entrée de la salle 🎬</p>
       <button type="button" class="bouton-contour" (click)="fenetre.close()" autofocus>
         <span class="material-symbols-outlined">close</span> Fermer
