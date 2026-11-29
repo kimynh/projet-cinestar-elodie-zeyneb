@@ -19,7 +19,7 @@
   gap: 6px;
   padding: 7px 14px;
   border: 1.5px solid var(--cs-bordure);
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: rgba(9, 8, 10, 0.55);
   color: var(--cs-texte-doux);
   font: 600 0.85rem var(--cs-police);

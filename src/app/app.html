@@ -5,8 +5,38 @@
 </main>
 
 <footer class="pied">
-  <div class="container pied__contenu">
-    <span class="pied__logo">★ Ciné <span class="texte-or">Star</span></span>
-    <span class="texte-doux">Fait avec 💛 et beaucoup de pop-corn · © {{ annee }} · Données films fournies par TMDB</span>
+  <div class="container pied__grille">
+    <div class="pied__marque">
+      <a routerLink="/" class="pied__logo"><span class="texte-or">★</span> Ciné Star</a>
+      <p>Cinéma indépendant, 12 rue de la Roquette, Paris 11ᵉ.<br />Six salles, des séances tous les jours dès 11 h.</p>
+    </div>
+
+    <nav class="pied__colonne" aria-label="Le cinéma">
+      <p class="surtitre">Le cinéma</p>
+      <a routerLink="/">À l’affiche</a>
+      <a routerLink="/recherche">Rechercher un film</a>
+      <a routerLink="/packs">Packs & cartes cadeaux</a>
+    </nav>
+
+    <nav class="pied__colonne" aria-label="Mon compte">
+      <p class="surtitre">Mon compte</p>
+      <a routerLink="/mes-reservations">Mes réservations</a>
+      <a routerLink="/mon-carnet">Mon carnet</a>
+      <a routerLink="/mes-favoris">Mes favoris</a>
+    </nav>
+
+    <div class="pied__colonne">
+      <p class="surtitre">Tarifs</p>
+      <span>Plein tarif · 11,50 €</span>
+      <span>Étudiant · 9,00 €</span>
+      <span>Moins de 14 ans · 6,50 €</span>
+    </div>
+  </div>
+
+  <div class="pied__bas">
+    <div class="container pied__bas-contenu">
+      <span>© {{ annee }} Ciné Star · Projet M1 MIAGE</span>
+      <span>Données films : TMDB · Photos : Unsplash et Pexels</span>
+    </div>
   </div>
 </footer>

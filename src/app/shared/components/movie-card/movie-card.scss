@@ -78,10 +78,9 @@
   padding: 16px;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 35%, var(--lueur), transparent 60%),
     linear-gradient(160deg, var(--fond), var(--cs-noir) 85%);
   color: var(--cs-or-clair);
-  font: italic 700 1.1rem/1.2 var(--cs-police-titre);
+  font: 600 1.1rem/1.2 var(--cs-police-titre);
 
   &[data-teinte='1'] {
     --lueur: rgba(255, 159, 28, 0.35);
@@ -102,7 +101,6 @@
 .affiche-vide__etoile {
   font-size: 2.6rem;
   color: var(--cs-or);
-  text-shadow: var(--cs-lueur);
 }
 
 .note {
@@ -113,7 +111,7 @@
   align-items: center;
   gap: 2px;
   padding: 4px 9px 4px 7px;
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: var(--cs-degrade-or);
   color: #1f1500;
   font-size: 0.78rem;

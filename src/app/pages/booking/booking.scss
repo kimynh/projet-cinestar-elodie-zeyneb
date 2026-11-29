@@ -30,7 +30,6 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(245, 197, 66, 0.12), transparent 60%),
       linear-gradient(90deg, rgba(9, 8, 10, 0.75), transparent 30%, transparent 70%, rgba(9, 8, 10, 0.75));
   }
 }
@@ -93,7 +92,6 @@
 
   h1 {
     font-size: 1.8rem;
-    font-style: italic;
   }
 
   p {
@@ -112,7 +110,6 @@
 
   h2 {
     font-size: 1.5rem;
-    font-style: italic;
     margin-bottom: 20px;
   }
 
@@ -178,7 +175,6 @@ dl {
   margin: 36px 0 14px;
   color: var(--cs-or);
   font-size: 1.1rem;
-  font-style: italic;
 }
 
 .tarifs {
@@ -216,7 +212,7 @@ dl {
 
 .tarifs__prix {
   color: var(--cs-or);
-  font: italic 800 1.3rem/1.2 var(--cs-police-titre);
+  font: 600 1.3rem/1.2 var(--cs-police-titre);
 }
 
 .plan .tarifs__note {
@@ -291,6 +287,6 @@ dl {
 
   strong {
     color: var(--cs-or);
-    font: italic 800 1.5rem/1 var(--cs-police-titre);
+    font: 600 1.5rem/1 var(--cs-police-titre);
   }
 }

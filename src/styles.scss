@@ -1,24 +1,27 @@
-// Thème Ciné Star : noir et doré, ambiance soirée de gala.
+// Thème Ciné Star : noir et doré, sobre comme un site de cinéma d'art et d'essai.
+// Fond noir uni, or utilisé avec parcimonie, angles nets, typographie forte.
 // Les couleurs sont définies une seule fois ici (variables --cs-*) et réutilisées
 // par tous les composants. Angular Material est aligné dessus via theme-overrides.
 @use '@angular/material' as mat;
 
 :root {
-  --cs-noir: #09080a;
-  --cs-noir-2: #141215;
-  --cs-noir-3: #1e1b1f;
-  --cs-bordure: #2d2a2f;
-  --cs-texte: #fbf6ea;
-  --cs-texte-doux: #b3aa9c;
-  --cs-or: #f5c542;
-  --cs-or-clair: #ffe7a0;
-  --cs-or-fonce: #b8860b;
-  --cs-ambre: #ff9f1c;
-  --cs-champagne: #fff4d6;
-  --cs-degrade-or: linear-gradient(120deg, #fff1b8 0%, #f5c542 35%, #e0a526 65%, #ffd76a 100%);
-  --cs-lueur: 0 0 24px rgba(245, 197, 66, 0.45);
-  --cs-rouge: #ff6b6b;
-  --cs-rayon: 18px;
+  --cs-noir: #0b0b0c;
+  --cs-noir-2: #151517;
+  --cs-noir-3: #1f1f22;
+  --cs-bordure: #2a2a2e;
+  --cs-texte: #f4f1ea;
+  --cs-texte-doux: #a29d94;
+  --cs-or: #e8b64c;
+  --cs-or-clair: #f3d48c;
+  --cs-or-fonce: #9a7631;
+  --cs-ambre: #d9822b;
+  --cs-champagne: #f6eedb;
+  // Anciennement un dégradé : l'or est désormais une couleur pleine partout
+  --cs-degrade-or: linear-gradient(var(--cs-or), var(--cs-or));
+  --cs-lueur: 0 0 0 transparent;
+  --cs-rouge: #e5604f;
+  --cs-rayon: 6px;
+  --cs-arrondi: 4px;
   --cs-police-titre: 'Fraunces', Georgia, serif;
   --cs-police: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
@@ -39,20 +42,20 @@ html {
   );
   @include mat.theme-overrides(
     (
-      primary: #f5c542,
-      on-primary: #1f1500,
-      primary-container: #3d2f08,
-      on-primary-container: #ffe7a0,
-      surface: #09080a,
-      on-surface: #fbf6ea,
-      on-surface-variant: #b3aa9c,
-      surface-container: #141215,
-      surface-container-high: #1e1b1f,
-      surface-container-highest: #262228,
-      outline: #4a4448,
-      outline-variant: #2d2a2f,
-      error: #ff6b6b,
-      corner-extra-small: 12px,
+      primary: #e8b64c,
+      on-primary: #0b0b0c,
+      primary-container: #3a2d12,
+      on-primary-container: #f3d48c,
+      surface: #0b0b0c,
+      on-surface: #f4f1ea,
+      on-surface-variant: #a29d94,
+      surface-container: #151517,
+      surface-container-high: #1f1f22,
+      surface-container-highest: #29292d,
+      outline: #4a4a50,
+      outline-variant: #2a2a2e,
+      error: #e5604f,
+      corner-extra-small: 4px,
     )
   );
 }
@@ -60,44 +63,12 @@ html {
 body {
   margin: 0;
   min-height: 100%;
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(245, 197, 66, 0.1), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(255, 159, 28, 0.07), transparent 60%),
-    var(--cs-noir);
-  background-attachment: fixed;
+  background: var(--cs-noir);
   color: var(--cs-texte);
   font-family: var(--cs-police);
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-}
-
-// Ciel étoilé discret qui scintille derrière toute l'app
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 231, 160, 0.7), transparent),
-    radial-gradient(1px 1px at 28% 72%, rgba(255, 231, 160, 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 47% 33%, rgba(255, 231, 160, 0.6), transparent),
-    radial-gradient(1px 1px at 63% 88%, rgba(255, 231, 160, 0.5), transparent),
-    radial-gradient(2px 2px at 78% 24%, rgba(255, 231, 160, 0.6), transparent),
-    radial-gradient(1px 1px at 91% 61%, rgba(255, 231, 160, 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 6% 52%, rgba(255, 231, 160, 0.4), transparent),
-    radial-gradient(1px 1px at 37% 9%, rgba(255, 231, 160, 0.5), transparent);
-  animation: scintiller 5s ease-in-out infinite alternate;
-}
-
-@keyframes scintiller {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 *,
@@ -108,7 +79,7 @@ body::before {
 
 ::selection {
   background: var(--cs-or);
-  color: #1f1500;
+  color: var(--cs-noir);
 }
 
 a {
@@ -125,10 +96,19 @@ h1,
 h2,
 h3 {
   font-family: var(--cs-police-titre);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
   margin: 0;
+}
+
+// Petit libellé en capitales espacées, au-dessus des titres
+.surtitre {
+  margin: 0 0 10px;
+  color: var(--cs-or);
+  font: 700 0.72rem var(--cs-police);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
 // ---------- Mise en page ----------
@@ -148,43 +128,24 @@ h3 {
   padding-block: 40px 72px;
 }
 
-// Titre de section avec une petite étoile et un filet doré
+// Titre de section : grand titre, puis un filet fin sur toute la largeur
 .titre-section {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1.75rem;
-  margin-bottom: 24px;
-
-  &::before {
-    content: '✦';
-    color: var(--cs-or);
-    font-size: 1.1rem;
-    text-shadow: var(--cs-lueur);
-  }
+  align-items: baseline;
+  gap: 20px;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin-bottom: 28px;
 
   &::after {
     content: '';
     flex: 1;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--cs-or), rgba(245, 197, 66, 0.15) 40%, transparent);
+    height: 1px;
+    background: var(--cs-bordure);
   }
 }
 
 .texte-or {
-  background: var(--cs-degrade-or);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: reflet-or 6s linear infinite;
-}
-
-@keyframes reflet-or {
-  to {
-    background-position: 200% center;
-  }
+  color: var(--cs-or);
 }
 
 .texte-doux {
@@ -203,148 +164,121 @@ h3 {
 }
 
 .carte {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%), var(--cs-noir-2);
+  background: var(--cs-noir-2);
   border: 1px solid var(--cs-bordure);
   border-radius: var(--cs-rayon);
 }
 
 // Message affiché quand une liste est vide ou qu'une erreur survient
 .etat-vide {
+  padding: 56px 24px;
+  border: 1px dashed var(--cs-bordure);
+  border-radius: var(--cs-rayon);
   text-align: center;
-  padding: 64px 16px;
   color: var(--cs-texte-doux);
 
   .emoji {
     display: block;
-    font-size: 3.2rem;
-    margin-bottom: 12px;
-    animation: flotter 3s ease-in-out infinite;
+    margin-bottom: 14px;
+    font-size: 2rem;
+    filter: grayscale(1);
+    opacity: 0.7;
   }
 
   p {
     margin: 0 0 24px;
-    font-size: 1.05rem;
-  }
-}
-
-@keyframes flotter {
-  50% {
-    transform: translateY(-8px) rotate(-4deg);
+    font-size: 1rem;
   }
 }
 
 // ---------- Boutons ----------
 
-// Bouton doré principal, avec un reflet qui passe au survol
+// Bouton principal : or plein, angles nets
 .bouton-or {
-  position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 26px;
-  border: none;
-  border-radius: 999px;
-  background: var(--cs-degrade-or);
-  color: #1f1500;
-  font: 700 0.95rem var(--cs-police);
-  letter-spacing: 0.01em;
+  padding: 13px 24px;
+  border: 1px solid var(--cs-or);
+  border-radius: var(--cs-arrondi);
+  background: var(--cs-or);
+  color: var(--cs-noir);
+  font: 700 0.9rem var(--cs-police);
+  letter-spacing: 0.03em;
   cursor: pointer;
-  box-shadow:
-    0 4px 18px rgba(245, 197, 66, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transition:
-    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.2s ease,
-    opacity 0.2s;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -80%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.7), transparent);
-    transform: skewX(-20deg);
-    transition: left 0.6s ease;
-  }
+    background 0.15s,
+    border-color 0.15s,
+    opacity 0.15s;
 
   &:hover:not(:disabled) {
-    transform: translateY(-2px) scale(1.03);
-    box-shadow:
-      0 10px 32px rgba(245, 197, 66, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5);
-
-    &::after {
-      left: 130%;
-    }
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.97);
+    background: var(--cs-or-clair);
+    border-color: var(--cs-or-clair);
   }
 
   &:disabled {
     opacity: 0.35;
     cursor: not-allowed;
-    box-shadow: none;
   }
 }
 
+// Bouton secondaire : simple contour clair
 .bouton-contour {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 22px;
-  border: 1.5px solid rgba(245, 197, 66, 0.55);
-  border-radius: 999px;
-  background: rgba(245, 197, 66, 0.04);
-  color: var(--cs-or-clair);
-  font: 600 0.92rem var(--cs-police);
+  padding: 12px 22px;
+  border: 1px solid rgba(244, 241, 234, 0.35);
+  border-radius: var(--cs-arrondi);
+  background: transparent;
+  color: var(--cs-texte);
+  font: 600 0.9rem var(--cs-police);
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition:
-    background 0.2s,
-    border-color 0.2s,
-    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background 0.15s,
+    border-color 0.15s;
 
-  &:hover {
-    background: rgba(245, 197, 66, 0.12);
-    border-color: var(--cs-or);
-    transform: translateY(-2px);
+  &:hover:not(:disabled) {
+    border-color: var(--cs-texte);
+    background: rgba(244, 241, 234, 0.06);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 }
 
-// Pastilles (genres, filtres)
+// Pastilles (filtres, jours, catégories)
 .pastille {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  border: 1.5px solid var(--cs-bordure);
-  border-radius: 999px;
-  background: var(--cs-noir-2);
+  padding: 8px 14px;
+  border: 1px solid var(--cs-bordure);
+  border-radius: var(--cs-arrondi);
+  background: transparent;
   color: var(--cs-texte-doux);
-  font: 600 0.88rem var(--cs-police);
+  font: 600 0.85rem var(--cs-police);
   white-space: nowrap;
   cursor: pointer;
   transition:
-    all 0.2s,
-    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
 
   &:hover {
-    border-color: var(--cs-or-fonce);
+    border-color: var(--cs-texte-doux);
     color: var(--cs-texte);
-    transform: translateY(-2px);
   }
 
   &.active {
-    background: var(--cs-degrade-or);
-    border-color: transparent;
-    color: #1f1500;
-    box-shadow: 0 4px 16px rgba(245, 197, 66, 0.35);
+    background: var(--cs-texte);
+    border-color: var(--cs-texte);
+    color: var(--cs-noir);
   }
 }
 
@@ -358,15 +292,15 @@ h3 {
   white-space: nowrap;
 }
 
-// Petit billet doré (numéro de siège)
+// Numéro de siège
 .ticket {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
-  border-radius: 8px;
-  background: rgba(245, 197, 66, 0.12);
-  border: 1px dashed var(--cs-or);
-  color: var(--cs-or-clair);
+  padding: 3px 10px;
+  border-radius: var(--cs-arrondi);
+  background: transparent;
+  border: 1px solid var(--cs-or-fonce);
+  color: var(--cs-or);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -390,39 +324,19 @@ h3 {
   padding: 48px 16px;
 }
 
-// Carte avec une bordure dorée qui tourne doucement
+// Carte de connexion / inscription : sobre, avec un liseré doré en haut
 .carte-auth {
-  position: relative;
   width: 100%;
   max-width: 420px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 40px 28px 28px;
-  border-radius: 24px;
+  padding: 40px 32px 32px;
+  border: 1px solid var(--cs-bordure);
+  border-top: 3px solid var(--cs-or);
+  border-radius: var(--cs-rayon);
   background: var(--cs-noir-2);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   text-align: center;
-  isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    z-index: -1;
-    border-radius: 26px;
-    background: conic-gradient(from var(--angle), var(--cs-or), transparent 30%, var(--cs-ambre) 50%, transparent 70%, var(--cs-or));
-    animation: tourner-bordure 6s linear infinite;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 24px;
-    background: var(--cs-noir-2);
-  }
 
   h1 {
     font-size: 2rem;
@@ -448,22 +362,9 @@ h3 {
   }
 }
 
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes tourner-bordure {
-  to {
-    --angle: 360deg;
-  }
-}
-
 .carte-auth__emoji {
-  font-size: 2.4rem;
   margin-bottom: 6px;
-  animation: flotter 3s ease-in-out infinite;
+  font-size: 2rem;
 }
 
 .carte-auth > .carte-auth__bas {

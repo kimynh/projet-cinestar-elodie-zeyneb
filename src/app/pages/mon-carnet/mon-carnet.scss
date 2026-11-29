@@ -14,7 +14,7 @@
 .compteur {
   min-width: 20px;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: rgba(255, 255, 255, 0.1);
   font-size: 0.72rem;
   text-align: center;

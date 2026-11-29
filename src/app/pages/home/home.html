@@ -9,51 +9,34 @@
   >
     <!-- @for sur un seul film : le bloc est recréé quand le film change, ce qui relance l'animation d'apparition -->
     @for (f of [film]; track f.id) {
-      @if (image(f.backdrop_path, 'w1280'); as fond) {
+      @if (image(f.backdrop_path, 'original'); as fond) {
         <img class="hero__fond" [src]="fond" alt="" />
       }
       <div class="hero__voile"></div>
-      <!-- Deux projecteurs qui balaient le fond -->
-      <div class="projecteur projecteur--gauche"></div>
-      <div class="projecteur projecteur--droite"></div>
 
       <div class="container hero__contenu">
-        <a class="hero__affiche" [routerLink]="['/film', f.id]">
-          @if (image(f.poster_path, 'w500'); as affiche) {
-            <img [src]="affiche" [alt]="'Affiche de ' + f.title" />
-          }
+        <p class="surtitre">À l’affiche cette semaine</p>
+        <h1 class="hero__titre">{{ f.title }}</h1>
+
+        <!-- Infos du film sur une ligne, séparées par des points -->
+        <p class="hero__infos">
           @if (f.vote_average) {
             <span class="hero__note">★ {{ f.vote_average | number: '1.1-1' }}</span>
           }
-        </a>
-
-        <div class="hero__texte">
-          <span class="badge">🍿 Ce soir, on se fait une toile ?</span>
-
-          <!-- Fronton de cinéma avec ses ampoules -->
-          <div class="fronton">
-            <p class="fronton__surtitre">✦ À l'affiche cette semaine ✦</p>
-            <h1 class="fronton__titre">{{ f.title }}</h1>
-          </div>
-
-          <div class="hero__infos">
-            @if (f.release_date) {
-              <span class="pastille">📅 Sortie le {{ f.release_date | date: 'd MMMM y' }}</span>
-            }
-            @for (nom of nomsGenres(f); track nom) {
-              <span class="pastille">{{ nom }}</span>
-            }
-          </div>
-
-          @if (f.overview) {
-            <p class="hero__resume">{{ f.overview }}</p>
+          @if (f.release_date) {
+            <span>Sortie le {{ f.release_date | date: 'd MMMM y' }}</span>
           }
-          <div class="hero__actions">
-            <a class="bouton-or" [routerLink]="['/film', f.id]">
-              <span class="material-symbols-outlined">local_activity</span> Réserver mes places
-            </a>
-            <a class="bouton-contour" [routerLink]="['/film', f.id]">Voir la fiche</a>
-          </div>
+          @if (nomsGenres(f).length) {
+            <span>{{ nomsGenres(f).join(', ') }}</span>
+          }
+        </p>
+
+        @if (f.overview) {
+          <p class="hero__resume">{{ f.overview }}</p>
+        }
+        <div class="hero__actions">
+          <a class="bouton-or" [routerLink]="['/film', f.id]" fragment="seances">Réserver mes places</a>
+          <a class="bouton-contour" [routerLink]="['/film', f.id]">Voir la fiche</a>
         </div>
       </div>
     }
@@ -69,6 +52,7 @@
             [attr.aria-label]="v.title"
             (click)="indexVedette.set(i)"
           >
+            <span class="vignette__numero">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
             <img [src]="image(v.poster_path, 'w154')" alt="" loading="lazy" />
             @if (i === indexVedette()) {
               <!-- Quand la barre est pleine, on passe au film suivant -->
@@ -95,7 +79,7 @@
   } @else {
     <div class="genres" role="group" aria-label="Filtrer par genre">
       <button type="button" class="pastille" [class.active]="genreChoisi() === null" (click)="genreChoisi.set(null)">
-        🎬 Tous
+        Tous
       </button>
       @for (genre of genres(); track genre.id) {
         <button
@@ -104,7 +88,7 @@
           [class.active]="genreChoisi() === genre.id"
           (click)="genreChoisi.set(genre.id)"
         >
-          {{ emojis[genre.id] ?? '🎬' }} {{ genre.name }}
+          {{ genre.name }}
         </button>
       }
     </div>

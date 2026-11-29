@@ -17,7 +17,7 @@
   }
 
   &::backdrop {
-    background: radial-gradient(ellipse at 50% 30%, rgba(245, 197, 66, 0.18), rgba(9, 8, 10, 0.92) 60%);
+    background: rgba(11, 11, 12, 0.88);
     backdrop-filter: blur(6px);
   }
 }
@@ -33,7 +33,6 @@
   position: absolute;
   top: -40px;
   color: var(--cs-or);
-  text-shadow: 0 0 8px rgba(245, 197, 66, 0.7);
   animation: tomber linear both;
 }
 
@@ -53,7 +52,6 @@
   h2 {
     margin-top: 16px;
     font-size: clamp(2rem, 6vw, 2.8rem);
-    font-style: italic;
     background: var(--cs-degrade-or);
     -webkit-background-clip: text;
     background-clip: text;
@@ -121,7 +119,7 @@
   margin: 18px 0 0;
   padding: 8px 16px;
   border: 1px solid var(--cs-or);
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: rgba(245, 197, 66, 0.1);
   color: var(--cs-or-clair);
   font-size: 0.9rem;

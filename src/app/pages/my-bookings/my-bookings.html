@@ -20,7 +20,7 @@
         [class.actif]="onglet() === 'a-venir'"
         (click)="onglet.set('a-venir')"
       >
-        🎟️ À venir <span class="compteur">{{ aVenir().length }}</span>
+        À venir <span class="compteur">{{ aVenir().length }}</span>
       </button>
       <button
         type="button"
@@ -31,7 +31,7 @@
         [class.actif]="onglet() === 'historique'"
         (click)="onglet.set('historique')"
       >
-        🕰️ Historique <span class="compteur">{{ historique().length }}</span>
+        Historique <span class="compteur">{{ historique().length }}</span>
       </button>
     </div>
 

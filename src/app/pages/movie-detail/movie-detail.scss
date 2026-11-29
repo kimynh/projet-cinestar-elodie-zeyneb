@@ -3,7 +3,7 @@
   padding-block: 40px;
   background:
     linear-gradient(180deg, rgba(10, 10, 11, 0.55), var(--cs-noir) 95%),
-    var(--fond, radial-gradient(ellipse at 70% 0%, rgba(245, 197, 66, 0.25), transparent 60%)),
+    var(--fond, none),
     #120f07;
   background-size: cover;
   background-position: center top;
@@ -29,11 +29,8 @@
   aspect-ratio: 2 / 3;
   border-radius: var(--cs-rayon);
   overflow: hidden;
-  border: 2px solid var(--cs-or);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.7),
-    0 0 40px rgba(245, 197, 66, 0.25);
-  transform: rotate(-2deg);
+  border: 1px solid rgba(244, 241, 234, 0.15);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 
   @media (min-width: 768px) {
     width: 100%;
@@ -51,16 +48,13 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 50% 40%, rgba(245, 197, 66, 0.35), transparent 60%),
     linear-gradient(160deg, #1f1a10, var(--cs-noir) 85%);
   color: var(--cs-or);
   font-size: 4rem;
-  text-shadow: var(--cs-lueur);
 }
 
 h1 {
   font-size: clamp(2rem, 5.5vw, 3.4rem);
-  font-style: italic;
 }
 
 .meta {
@@ -132,7 +126,7 @@ h1 {
 .jours__nombre {
   min-width: 20px;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: rgba(255, 255, 255, 0.1);
   font-size: 0.72rem;
   text-align: center;

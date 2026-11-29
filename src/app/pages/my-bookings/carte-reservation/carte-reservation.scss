@@ -8,7 +8,6 @@
   flex-direction: column;
   border-radius: var(--cs-rayon);
   background:
-    radial-gradient(circle at 0% 0%, rgba(245, 197, 66, 0.14), transparent 50%),
     var(--cs-noir-2);
   border: 1.5px solid rgba(245, 197, 66, 0.35);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
@@ -37,7 +36,7 @@
   place-items: center;
   overflow: hidden;
   border-radius: 12px;
-  background: radial-gradient(circle at 50% 35%, rgba(245, 197, 66, 0.35), transparent 65%), #1f1a10;
+  background: var(--cs-noir-3);
   box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.35), 0 8px 20px rgba(0, 0, 0, 0.5);
   color: var(--cs-or);
   font-size: 1.8rem;
@@ -70,7 +69,6 @@
 .billet__infos {
   h2 {
     font-size: 1.35rem;
-    font-style: italic;
     color: var(--cs-texte);
     margin-bottom: 6px;
   }
@@ -168,7 +166,7 @@
 }
 
 .talon__nombre {
-  font: italic 800 2.2rem/1 var(--cs-police-titre);
+  font: 600 2.2rem/1 var(--cs-police-titre);
   color: var(--cs-or);
 }
 
@@ -185,7 +183,7 @@
   margin-top: 8px;
   padding: 7px 14px;
   border: 1.5px solid rgba(255, 107, 107, 0.5);
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: transparent;
   color: var(--cs-rouge);
   font: 600 0.85rem var(--cs-police);
@@ -260,7 +258,7 @@
   border-radius: 6px;
   background: rgba(9, 8, 10, 0.6);
   color: var(--cs-or);
-  font: italic 800 0.95rem var(--cs-police-titre);
+  font: 600 0.95rem var(--cs-police-titre);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   rotate: -14deg;
@@ -284,7 +282,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: var(--cs-arrondi);
   background: rgba(245, 197, 66, 0.12);
   border: 1px solid rgba(245, 197, 66, 0.4);
   color: var(--cs-or-clair);

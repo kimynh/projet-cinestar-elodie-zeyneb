@@ -9,20 +9,60 @@
 }
 
 .pied {
-  border-top: 1px solid rgba(245, 197, 66, 0.2);
-  padding-block: 24px;
-  font-size: 0.82rem;
+  margin-top: 48px;
+  border-top: 1px solid var(--cs-bordure);
+  background: var(--cs-noir-2);
+  font-size: 0.88rem;
 }
 
-.pied__contenu {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.pied__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+  padding-block: 48px 36px;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
 }
 
 .pied__logo {
-  font: italic 700 1.2rem var(--cs-police-titre);
-  color: var(--cs-or);
+  color: var(--cs-texte);
+  font: 600 1.5rem var(--cs-police-titre);
+}
+
+.pied__marque p {
+  margin: 12px 0 0;
+  max-width: 34ch;
+  color: var(--cs-texte-doux);
+}
+
+.pied__colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--cs-texte-doux);
+
+  a {
+    color: var(--cs-texte-doux);
+    transition: color 0.15s;
+
+    &:hover {
+      color: var(--cs-texte);
+    }
+  }
+}
+
+.pied__bas {
+  border-top: 1px solid var(--cs-bordure);
+}
+
+.pied__bas-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 18px;
+  color: var(--cs-texte-doux);
+  font-size: 0.8rem;
 }
