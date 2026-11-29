@@ -7,6 +7,7 @@
     (focusin)="enPause.set(true)"
     (focusout)="enPause.set(false)"
   >
+    <div class="grain" aria-hidden="true"></div>
     <!-- @for sur un seul film : le bloc est recréé quand le film change, ce qui relance l'animation d'apparition -->
     @for (f of [film]; track f.id) {
       @if (image(f.backdrop_path, 'w1280'); as fond) {
@@ -80,6 +81,18 @@
     }
   </section>
 }
+
+<!-- Enseigne lumineuse qui fait défiler les infos du cinéma -->
+<div class="defilant" aria-hidden="true">
+  <div class="defilant__piste">
+    @for (tour of [1, 2]; track tour) {
+      @for (info of infosDefilantes; track info) {
+        <span>{{ info }}</span>
+        <span class="defilant__etoile">★</span>
+      }
+    }
+  </div>
+</div>
 
 <section class="container page">
   <h2 class="titre-section">Films à l'affiche</h2>

@@ -16,6 +16,9 @@
           <span class="visuellement-cache">Mon carnet : {{ c.libelle }}</span>
         </span>
       }
+      <span class="carte-film__seances" aria-hidden="true">
+        <span class="material-symbols-outlined">local_activity</span> Voir les séances
+      </span>
       @if (movie().vote_average) {
         <span class="note">
           <span class="material-symbols-outlined">star</span>

@@ -26,6 +26,16 @@ export class Home {
 
   protected genreChoisi = signal<number | null>(null);
 
+  // Textes du bandeau qui défile sous le film à la une
+  protected infosDefilantes = [
+    'Séances tous les jours dès 11 h',
+    'Pack Noël : 6 places pour 54 €',
+    'Tarif étudiant 9 €',
+    'Offrez une carte cadeau',
+    'Bandes-annonces sur chaque fiche film',
+    'Moins de 14 ans 6,50 €',
+  ];
+
 
   // Les 5 premiers films qui ont une image de fond et une affiche défilent en haut de page
   protected vedettes = computed(() =>

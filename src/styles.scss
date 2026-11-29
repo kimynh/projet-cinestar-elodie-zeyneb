@@ -377,6 +377,116 @@ h3 {
   }
 }
 
+// ---------- Décors de cinéma ----------
+
+// Grain de pellicule qui frémit par-dessus les grandes images (comme une vieille projection).
+// À poser comme élément vide dans un bloc en position: relative.
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: grain 0.9s steps(5) infinite;
+}
+
+@keyframes grain {
+  0% {
+    background-position: 0 0;
+  }
+  20% {
+    background-position: -40px 25px;
+  }
+  40% {
+    background-position: 30px -50px;
+  }
+  60% {
+    background-position: -70px -15px;
+  }
+  80% {
+    background-position: 55px 60px;
+  }
+}
+
+// Bande de pellicule perforée qui défile lentement (décor de séparation)
+.pellicule {
+  height: 30px;
+  border-block: 1px solid var(--cs-bordure);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8px, rgba(244, 241, 234, 0.16) 8px 20px, transparent 20px 28px) 0 5px / 28px 6px repeat-x,
+    repeating-linear-gradient(90deg, transparent 0 8px, rgba(244, 241, 234, 0.16) 8px 20px, transparent 20px 28px) 0 calc(100% - 5px) / 28px 6px repeat-x,
+    #111113;
+  animation: pellicule 6s linear infinite;
+}
+
+@keyframes pellicule {
+  to {
+    background-position:
+      28px 5px,
+      28px calc(100% - 5px),
+      0 0;
+  }
+}
+
+// Bandeau d'informations qui défile, comme l'enseigne lumineuse d'un cinéma.
+// Le contenu est répété deux fois : à mi-course, la seconde copie prend exactement la place de la première.
+.defilant {
+  overflow: hidden;
+  border-block: 1px solid var(--cs-or-fonce);
+  background: var(--cs-noir-2);
+  white-space: nowrap;
+
+  &:hover .defilant__piste {
+    animation-play-state: paused;
+  }
+}
+
+.defilant__piste {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-block: 13px;
+  padding-right: 28px;
+  color: var(--cs-texte);
+  font: 600 0.82rem var(--cs-police);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: defiler 45s linear infinite;
+}
+
+.defilant__etoile {
+  color: var(--cs-or);
+}
+
+@keyframes defiler {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+// Les blocs glissent en place quand ils entrent à l'écran pendant le défilement.
+// (navigateurs récents ; sans cette fonction, ils sont simplement affichés)
+@supports (animation-timeline: view()) {
+  .grille-films > *,
+  .catalogue > *,
+  .grille-packs > *,
+  app-carte-reservation,
+  .titre-section {
+    animation: apparaitre-au-defilement linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@keyframes apparaitre-au-defilement {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+
 // Les animations sont coupées pour les personnes qui le demandent dans leur système
 // Changement de page : l'ancienne s'efface pendant que la nouvelle monte légèrement.
 // La barre de navigation ne bouge pas (elle a sa propre transition, vide).

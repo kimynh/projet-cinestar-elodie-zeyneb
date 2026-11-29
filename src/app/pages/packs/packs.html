@@ -1,6 +1,7 @@
 <!-- Bannière de saison : le Pack Noël mis en avant -->
 <section class="banniere">
   <img class="banniere__photo" src="images/packs/banniere-noel.jpg" alt="" />
+  <div class="grain" aria-hidden="true"></div>
   <div class="container banniere__contenu">
     <p class="surtitre">Cartes cadeaux · Noël</p>
     <h1>Offrez du cinéma pour Noël</h1>
@@ -13,6 +14,17 @@
     </div>
   </div>
 </section>
+
+<div class="defilant" aria-hidden="true">
+  <div class="defilant__piste">
+    @for (tour of [1, 2]; track tour) {
+      @for (p of catalogue; track p.id) {
+        <span>{{ p.nom }} · {{ p.places }} places · {{ p.prix | currency: 'EUR' }}</span>
+        <span class="defilant__etoile">★</span>
+      }
+    }
+  </div>
+</div>
 
 <div class="container page">
   <header class="entete" id="catalogue">

@@ -15,6 +15,7 @@
 }
 
 <section class="bandeau" [style.--fond]="fond() ? 'url(' + fond() + ')' : null">
+  <div class="grain" aria-hidden="true"></div>
   <div class="container bandeau__contenu">
     <div class="affiche">
       @if (affiche(); as src) {

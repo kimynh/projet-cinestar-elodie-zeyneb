@@ -34,6 +34,19 @@
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
+  // Zoom très lent, comme un travelling avant
+  animation: travelling 24s ease-in-out infinite alternate;
+}
+
+@keyframes travelling {
+  to {
+    scale: 1.08;
+  }
+}
+
+.banniere__contenu {
+  position: relative;
+  z-index: 1;
 }
 
 .banniere__texte {
