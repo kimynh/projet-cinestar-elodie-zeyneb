@@ -7,10 +7,6 @@
     (focusin)="enPause.set(true)"
     (focusout)="enPause.set(false)"
   >
-    <!-- Deux faisceaux de projecteur qui balaient l'écran (hors du @for : ils ne repartent pas de zéro à chaque film) -->
-    <div class="projecteur projecteur--gauche" aria-hidden="true"></div>
-    <div class="projecteur projecteur--droite" aria-hidden="true"></div>
-
     <!-- @for sur un seul film : le bloc est recréé quand le film change, ce qui relance l'animation d'apparition -->
     @for (f of [film]; track f.id) {
       @if (image(f.backdrop_path, 'original'); as fond) {
@@ -19,8 +15,11 @@
       <div class="hero__voile"></div>
 
       <div class="container hero__contenu">
-        <p class="surtitre">À l’affiche cette semaine</p>
-        <h1 class="hero__titre">{{ f.title }}</h1>
+        <!-- Fronton de cinéma : le titre entouré d'ampoules qui clignotent -->
+        <div class="fronton">
+          <p class="surtitre">À l’affiche cette semaine</p>
+          <h1 class="hero__titre">{{ f.title }}</h1>
+        </div>
 
         <!-- Infos du film sur une ligne, séparées par des points -->
         <p class="hero__infos">

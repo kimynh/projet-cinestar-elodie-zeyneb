@@ -32,65 +32,46 @@
     linear-gradient(0deg, var(--cs-noir) 0%, rgba(11, 11, 12, 0) 45%);
 }
 
-// Faisceaux de lumière chaude, en cône depuis le haut, qui se balancent lentement.
-// « screen » éclaircit l'image dessous au lieu de la recouvrir : on voit le film à travers.
-.projecteur {
-  position: absolute;
-  top: -15%;
-  z-index: 0;
-  width: 34%;
-  height: 135%;
-  background: linear-gradient(180deg, rgba(255, 232, 180, 0.3) 0%, rgba(255, 232, 180, 0.08) 45%, transparent 75%);
-  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
-  filter: blur(6px);
-  mix-blend-mode: screen;
-  transform-origin: 50% 0;
-  pointer-events: none;
-  animation: balayer 11s ease-in-out infinite alternate;
+// Fronton de cinéma : cadre sombre bordé d'ampoules qui clignotent en alternance
+.fronton {
+  position: relative;
+  width: fit-content;
+  max-width: min(100%, 860px) !important;
+  padding: 26px clamp(22px, 4vw, 40px) 28px;
+  border: 1px solid var(--cs-or-fonce);
+  border-radius: 10px;
+  background: rgba(11, 11, 12, 0.72);
+  backdrop-filter: blur(3px);
 
-  &--gauche {
-    left: 4%;
-    rotate: -16deg;
+  // Deux rangées d'ampoules superposées, décalées d'une demi-ampoule :
+  // quand l'une s'allume, l'autre s'éteint, comme une vraie enseigne
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 5px dotted #ffe3a3;
+    border-radius: 6px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 3px #ffd36b) drop-shadow(0 0 8px rgba(255, 196, 80, 0.55));
+    animation: ampoules 1.2s steps(1) infinite;
   }
 
-  &--droite {
-    right: 4%;
-    rotate: 16deg;
-    animation-delay: -5.5s;
+  &::after {
+    inset: 9px;
+    border-color: #f7c45c;
+    filter: drop-shadow(0 0 2px #ffcc66);
+    animation-delay: -0.6s;
+  }
+
+  .surtitre {
+    margin-bottom: 12px;
   }
 }
 
-@keyframes balayer {
-  from {
-    transform: rotate(-9deg);
-  }
-  to {
-    transform: rotate(9deg);
-  }
-}
-
-// Légère variation de lumière, comme le scintillement d'un projecteur
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 232, 180, 0.12), transparent 70%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: scintiller 3.5s steps(6) infinite;
-}
-
-@keyframes scintiller {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  35% {
-    opacity: 0.75;
-  }
-  60% {
-    opacity: 0.95;
+@keyframes ampoules {
+  50% {
+    opacity: 0.25;
   }
 }
 
